@@ -368,41 +368,15 @@ function lastIngest(){const r=LOG.find(x=>x[1]==="ingest"&&x[2].includes("source
   const p=/新增\s*(\d+)\s*個 PageSpec/.exec(seg);if(p)spec=+p[1]});
  return{r,src,file,add,mod,notes,spec,index:/index\.md/.test(body)}}
 function home(){
- const pages=[...BREEDS,...FOODS,...CONCEPTS,...PETL];
- const nSrc=new Set(pages.flatMap(p=>p.src||[])).size;
- const nLinks=Object.values(OUT).reduce((a,v)=>a+v.length,0);
- const nIngest=LOG.filter(r=>r[1]==="ingest").length;
- const nTrack=SCHEMA.pages.filter(p=>p.track).length;
- const pb=(href,k,num,unit,desc,go,cls="")=>`<a class="pbox ${cls}" href="${href}"><span class="k">${k}</span><b>${num}<small>${unit}</small></b><p>${desc}</p><span class="go">${go} ›</span></a>`;
- const L=lastIngest();
- const tagList=(ids,cls="")=>ids.map(id=>`<span class="tag ${cls}">${wl(id)}</span>`).join("");
- const latest=!L?"":`<section class="hx-latest li" aria-label="最新一次 Ingest">
-  <div class="li-h"><b>最新一次 Ingest</b><span class="rec y">ingest</span><span class="muted" style="font-size:14px">${esc(L.r[0])}</span></div>
-  ${L.add.length||L.mod.length?`<div class="li-grid">
-   <div class="li-src"><span class="k">新來源</span><h3>${esc(L.src)}</h3>${L.file?`<code>${esc(L.file)}</code>`:""}</div>
-   <div class="li-arrow" aria-hidden="true">→</div>
-   <div class="li-res"><div class="li-nums"><span><b>${L.add.length}</b>頁新增</span><span><b>${L.mod.length}</b>頁修改</span>${L.spec!==null?`<span><b>${L.spec}</b>個 PageSpec 加入 schema.json</span>`:""}</div>
-    ${L.add.length?`<div class="li-row"><span class="lbl">新增</span><div class="tags">${tagList(L.add,"add")}</div></div>`:""}
-    <div class="li-row"><span class="lbl">修改</span><div class="tags">${tagList(L.mod)}${L.index?`<span class="tag">${wl("index.md")}</span>`:""}<span class="tag">${wl("log.md")}</span></div></div>
-    ${L.notes.map(([ids,t])=>`<p class="li-note">${ids.map(id=>wl(id)).join("、")}：${inline(t)}</p>`).join("")}</div></div>`
-  :`<p>${inline(L.r[2])}</p>`}
-  <div class="acts"><a class="btn fill" href="#/ingest">逐步看這次 Ingest</a><a class="btn" href="#/howto">照著做一次</a><a class="btn" href="#/log">log.md（${LOG.length} 筆紀錄）</a></div></section>`;
  $("#app").innerHTML=`<section class="hx">
- <div class="hx-text"><p class="eyebrow">生成式 AI 期末專案・LLM Wiki 實作</p>
-  <h1>喵基百科 <span>MeowPedia</span></h1>
-  <p class="pitch">由 <b>LLM 讀來源、編譯並持續維護</b>的貓咪知識庫（LLM Wiki）。</p>
-  <p class="sub">參考 Andrej Karpathy 的 LLM Wiki：人類放入來源、核准要收錄的頁面；LLM 把來源編譯成互相連結的 Markdown 頁面，每來一筆新來源，就回頭更新所有相關頁面並記進 log。首版範圍刻意縮小：台灣常見 ${BREEDS.length} 個品種 × CFA、TICA，加上 ${FOODS.length} 項飲食禁忌。</p>
-  <div class="cta"><a class="btn fill big" href="#/ingest">看來源更新示範</a><a class="btn big" href="#/howto">新增資料怎麼做</a><span class="sec"><a href="#/food">飲食禁忌</a><span aria-hidden="true">・</span><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
- <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖曳轉我・點我會跳")}<div class="gsay"><b>我是導覽員拉鐵，</b>跟我看看新增一筆來源會發生什麼 → <a href="#/ingest">走一次</a></div></aside>
- <section class="hx-pipe" aria-label="LLM Wiki 流程"><div class="sec-h"><b>它怎麼運作</b><span class="muted">三層架構＋三個操作，點每一格看實際的檔案</span></div>
-  <div class="pipe">${pb("#/howto","sources/",nSrc,"份來源","原始資料（PDF、清單、紀錄），放進來就不再改；人類負責找來源","怎麼新增")}${pb("#/ingest","LLM・Ingest",nIngest,"次 ingest","讀來源 → 抽主張 → 找出受影響頁面 → 逐頁修改","看示範","llm")}${pb("#/index","wiki/",pages.length,"頁 Markdown",`頁面之間以 [[連結]] 互相引用，共 ${nLinks} 條；另有 index.md、log.md`,"看 index.md")}${pb("#/schema","schema.json",SCHEMA.pages.length,"個 PageSpec",`人類管理：track:true 才發佈（目前 ${nTrack} 頁），LLM 只能提議新頁面`,"看 Schema")}${pb("#/about","網站",1,"個 HTML 檔","python build.py 依 schema 從 wiki 產生；可瀏覽、搜尋、問答","看做法")}</div>
-  <div class="ops"><span class="muted">三個操作</span><a class="op" href="#/ingest"><b>Ingest</b>新來源 → 更新相關頁面</a><a class="op" href="#/ask"><b>Query</b>先讀 index.md 再回答</a><a class="op" href="#/lint"><b>Lint</b>檢查斷鏈、缺欄位、待查證</a></div></section>
- ${latest}</section>
- <h2>收錄範圍</h2><p class="muted" style="margin-top:0">依助教建議，首版先做小而完整的範圍。每一頁都是 wiki/ 裡的一個 Markdown 檔，頁面底部可以「檢視 Markdown 原始檔」。</p>
- <div class="stats scope"><div class="stat"><b>${BREEDS.length}</b><span>常見品種</span></div><a class="stat" href="#/c/associations"><b>2</b><span>協會（CFA、TICA）›</span></a><a class="stat" href="#/food"><b>${FOODS.length}</b><span>飲食禁忌 ›</span></a><a class="stat" href="#/concepts"><b>${CONCEPTS.length}</b><span>概念頁 ›</span></a></div>
- <h3 class="sh">常見品種 × CFA／TICA 認可</h3><div class="grid bgrid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
- <h3 class="sh">最危險的東西</h3><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
- ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>拉鐵與 Mui・${DUO_CAP}</figcaption></figure>`:""}<div><p class="muted" style="margin-top:0">同一套 schema 也能套用到自家的貓：拉鐵與 Mui 的個人頁由「家裡的日常紀錄」ingest 而來，欄位格式跟品種頁相同，來源沒寫的欄位標「待補」、不猜測。</p><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
+ <div class="hx-text"><h1>喵基百科 <span>MeowPedia</span></h1>
+  <p class="pitch">由 <b>LLM 自動整理、撰寫並持續維護</b>的中文貓咪知識庫。</p>
+  <p class="sub">台灣常見 ${BREEDS.length} 個品種 × CFA、TICA 兩協會認可對照，加上 ${FOODS.length} 項貓咪不能吃的東西。</p>
+  <div class="cta"><a class="btn fill big" href="#/food">貓咪不能吃什麼</a><a class="btn big" href="#/ingest">來源更新示範</a><span class="sec"><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
+ <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖曳轉我・點我會跳")}<div class="gsay"><b>嗨，我是拉鐵。</b>點我一下，我會跳起來跟你說話。</div></aside></section>
+ <h2>常見品種</h2><div class="grid bgrid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
+ <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
+ ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>拉鐵與 Mui・${DUO_CAP}</figcaption></figure>`:""}<div><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
  mountGuide("homeStage",{rotY:-0.25,label:"3D 導覽員拉鐵：拖曳可以旋轉，點一下他會跳"});
  $("#goSearch").onclick=()=>{window.scrollTo(0,0);$("#q").focus()}}
 const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${plain(f.why.split("。")[0])}。</p>${f.latte?`<div class="lt"><span class="av">${LATTE_SVG}</span><span>拉鐵：${plain(f.latte)}</span></div>`:""}</a>`;
