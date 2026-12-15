@@ -152,6 +152,7 @@ nav{align-items:center}
 .more summary:hover,.more.on summary,.more[open] summary{background:var(--accent-soft);color:var(--accent)}
 .more .menu{position:absolute;left:0;top:calc(100% + 6px);z-index:6;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:2px}
 .more .menu a{border-radius:8px;padding:5px 10px}
+.more .bmenu{min-width:230px}.more .bmenu a{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}.more .bmenu small{color:var(--muted);font-size:12px}
 /* ---- 新增資料示範（#/howto）---- */
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 6px}
 .role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -261,7 +262,7 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 <header><div class="bar">
 <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
 <nav id="nav">
-<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ingest" data-k="ingest">來源更新示範</a><a href="#/howto" data-k="howto">新增資料</a><a href="#/concepts" data-k="concepts">概念</a><a href="#/ask" data-k="ask">問答</a><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
+<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/howto" data-k="howto">新增資料</a><a href="#/ask" data-k="ask">問答</a><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
 </nav>
 <div class="search"><input id="q" placeholder="搜尋品種、食物、拉鐵" autocomplete="off"><div class="sr" id="sr"></div></div>
 </div></header>
@@ -372,7 +373,7 @@ function home(){
  <div class="hx-text"><h1>喵基百科 <span>MeowPedia</span></h1>
   <p class="pitch">由 <b>LLM 自動整理、撰寫並持續維護</b>的中文貓咪知識庫。</p>
   <p class="sub">台灣常見 ${BREEDS.length} 個品種 × CFA、TICA 兩協會認可對照，加上 ${FOODS.length} 項貓咪不能吃的東西。</p>
-  <div class="cta"><a class="btn fill big" href="#/food">貓咪不能吃什麼</a><a class="btn big" href="#/ingest">來源更新示範</a><span class="sec"><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
+  <div class="cta"><a class="btn fill big" href="#/food">貓咪不能吃什麼</a><a class="btn big" href="#/cat/latte">認識拉鐵</a><span class="sec"><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
  <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖曳轉我・點我會跳")}<div class="gsay"><b>嗨，我是拉鐵。</b>點我一下，我會跳起來跟你說話。</div></aside></section>
  <h2>常見品種</h2><div class="grid bgrid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
  <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
@@ -616,17 +617,19 @@ git push</pre>
  document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>zoom(b.dataset.zoom))}
 function notFound(id){$("#app").innerHTML=`<h1>頁面尚未建立</h1><p>「${esc(id)}」還沒有對應的 wiki 頁面。</p>`}
 function route(){unmountAll();closeZoom();const h=location.hash.slice(2).split("#")[0];const[p,a]=h.split("/");
- const k=p==="breed"?"":p==="c"?"concepts":p==="cats"?"cat":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
- const more=$("#more");if(more){more.open=false;more.classList.toggle("on",!!more.querySelector("a.on"))}
+ const k=p==="breed"?"breed:"+a:p==="c"?"concepts":p==="cats"?"cat":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
+ document.querySelectorAll("#nav details.more").forEach(m=>{m.open=false;m.classList.toggle("on",!!m.querySelector("a.on"))});
  ({"":home,breed:()=>breed(a),cat:()=>a?pet(a):cats(),cats,food:()=>a?food(a):foodList(),c:()=>concept(a),concepts,index:indexmd,log:logmd,lint,schema:schemaPage,ask:askPage,ingest,howto,about}[p]||(()=>notFound(h)))();
  if(!location.hash.split("#")[2])window.scrollTo(0,0)}
 $("#navav").innerHTML=LATTE_SVG;
+document.querySelectorAll("#nav details.more").forEach(m=>m.addEventListener("toggle",()=>{if(m.open)document.querySelectorAll("#nav details.more").forEach(o=>{if(o!==m)o.open=false})}));
+$("#breedMenu .menu").innerHTML=BREEDS.map(b=>`<a href="#/breed/${b.id}" data-k="breed:${b.id}">${esc(b.zh)}<small>${esc(b.en)}</small></a>`).join("");
 addEventListener("hashchange",route);route();
 const q=$("#q"),sr=$("#sr");
 q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){sr.style.display="none";return}
  const hits=[...PETL.filter(p=>[p.zh,p.en,...(p.alias||[]),...p.traits,p.role,p.temper,...(p.likes||[]),...(p.stories||[]),...(p.health||[])].join(" ").toLowerCase().includes(s)).map(p=>[`#/cat/${p.id}`,p.zh,"家裡的貓"]),...BREEDS.filter(b=>(b.zh+b.en+b.alias.join()+b.health.join()).toLowerCase().includes(s)).map(b=>[`#/breed/${b.id}`,b.zh,b.en]),...FOODS.filter(f=>(f.zh+f.why+f.tw+f.cat).toLowerCase().includes(s)).map(f=>[`#/food/${f.id}`,f.zh,"飲食禁忌"]),...CONCEPTS.filter(c=>(c.title+c.body).toLowerCase().includes(s)).map(c=>[`#/c/${c.id}`,c.title,"概念頁"])].slice(0,12);
  sr.innerHTML=hits.length?hits.map(h=>`<a href="${h[0]}">${esc(h[1])} <small>${esc(h[2])}</small></a>`).join(""):`<a href="#/ask">找不到，改用問答？</a>`;sr.style.display="block"};
-sr.onclick=()=>{sr.style.display="none";q.value=""};document.addEventListener("click",e=>{if(!e.target.closest(".search"))sr.style.display="none";const m=$("#more");if(m&&m.open&&!e.target.closest("#more summary"))m.open=false});
+sr.onclick=()=>{sr.style.display="none";q.value=""};document.addEventListener("click",e=>{if(!e.target.closest(".search"))sr.style.display="none";document.querySelectorAll("#nav details.more").forEach(m=>{if(m.open&&!m.querySelector("summary").contains(e.target))m.open=false})});
 </script>
 </body>
 </html>
