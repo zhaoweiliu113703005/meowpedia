@@ -4,6 +4,7 @@
 
 | 時間 | 動作 | 變更內容 |
 |---|---|---|
+| 2026-12-15 20:00 | ingest | 匯入「家裡的日常紀錄」照片 2 張 → [[mui]] 補上本人照片（原本照片待提供）；[[latte]]、[[mui]] 加入兩貓合照 |
 | 2026-12-15 19:30 | ingest | 匯入 FDA「Lovely Lilies and Curious Cats: A Dangerous Combination」（sources/2026-12-15-fda-lilies.pdf）→ schema.json 新增 5 個 PageSpec；新增 [[true-lily]]、[[food:lily-of-the-valley]]、[[food:gloriosa]]、[[food:calla-peace-lily]]、[[food:peruvian-lily]]；修改 [[food:lily]]：補上 0–12／12–24／24–72 小時時間軸、18 小時治療期限、整株有毒、狗不會腎衰竭，來源由未核對的 Cornell 改為 FDA；同步更新 index.md |
 | 2026-12-15 19:00 | schema | 改為 LLM Wiki 三層架構：sources/（不可變來源）→ wiki/（每頁一個 Markdown，LLM 維護）→ schema.json（PageSpec，track:true 才發佈）；26 頁由原本的 data.js 搬到 wiki/，內容不變；網站與 index.md 改由 build.py 依 schema 產生 |
 | 2026-12-15 18:30 | ingest | 匯入「家裡的日常紀錄」第二批（拉鐵的生日與喜好）→ 修改 [[latte]]：補上生日 2016-04-11、愛吃的肉泥與貓鮮魚肉、愛玩的玩具、喜歡梳毛、怕生但熟了黏人；照顧重點加入線與塑膠繩的安全提醒；[[food:salty]]、[[food:allium]] 的拉鐵提醒改為「本來就不吃人的食物」；同步更新 index.md |

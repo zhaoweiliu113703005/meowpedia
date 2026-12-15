@@ -6,7 +6,7 @@
 <title>喵基百科 MeowPedia</title>
 <link rel="icon" type="image/png" href="/*IMG:favicon.png*/">
 <link rel="apple-touch-icon" href="/*IMG:apple-touch-icon.png*/">
-<meta name="description" content="由貓大哥拉鐵帶路、以 LLM Wiki 模式打造的中文貓咪品種與飲食禁忌知識庫">
+<meta name="description" content="以 LLM Wiki 模式打造：由 LLM 讀來源、編譯並持續維護的中文貓咪品種與飲食禁忌知識庫，導覽員是貓大哥拉鐵">
 <style>
 :root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070}}
@@ -182,12 +182,86 @@ kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Con
 @media (min-width:761px) and (max-width:1180px){.logo small{display:none}}
 @media (max-width:760px){.ftable th:nth-child(3),.ftable td:nth-child(3){display:none}.roles{grid-template-columns:1fr}.hstep{grid-template-columns:32px minmax(0,1fr);gap:10px}.hnum{width:32px;height:32px;font-size:15px}.hstep:not(:last-child)::before{left:15px;top:36px}.hstep h2{margin-top:2px;font-size:18px}.more .menu{left:auto;right:0}}
 </style>
+<style>
+/* ---- 首頁：LLM Wiki 主軸（標題 → 流程 → 最新 ingest），拉鐵是旁邊的導覽員 ---- */
+.hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"text guide" "pipe pipe" "latest latest";gap:14px 36px;margin-bottom:6px}
+.hx-text{grid-area:text;align-self:center;min-width:0}.hx-guide{grid-area:guide;min-width:0}.hx-pipe{grid-area:pipe;min-width:0}.hx-latest{grid-area:latest;min-width:0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 12px;border-radius:999px;margin:0 0 10px}
+.hx h1{font-size:38px;margin:0 0 6px}.hx h1 span{font-weight:500;color:var(--muted);font-size:24px}
+.pitch{font-size:20px;line-height:1.55;margin:0 0 8px}
+.hx .sub{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 16px;max-width:680px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.big{padding:8px 18px;font-size:16px;font-weight:700;border-radius:10px}
+.btn:hover{text-decoration:none}.btn:not(.fill):hover{background:var(--accent-soft)}
+.cta .sec{font-size:14px;color:var(--muted);margin-left:6px;display:inline-flex;gap:2px;align-items:center}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--link);cursor:pointer}.lnk:hover{text-decoration:underline}
+.hx-guide .stage3d{height:214px}
+.hx-guide .bubble{font-size:14px}
+.gsay{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.55;margin-top:6px}
+.gsay::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-6px;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.sec-h{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:6px 0 10px}.sec-h b{font-size:17px}.sec-h span{font-size:13px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.pbox{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink)}
+.pbox:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pbox:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800;font-size:18px;line-height:1}
+.pbox .k{align-self:flex-start;font:700 12px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:6px;white-space:nowrap}
+.pbox b{font-size:26px;line-height:1.2;margin-top:6px}.pbox b small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.pbox p{margin:4px 0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);flex:1}
+.pbox .go{font-size:12.5px;color:var(--link);font-weight:600}
+.pbox.llm{background:var(--accent);border-color:var(--accent);color:#fff}.pbox.llm .k{background:rgba(255,255,255,.22);color:#fff}.pbox.llm b small,.pbox.llm p,.pbox.llm .go{color:rgba(255,255,255,.92)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px}
+.op{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px}.op:hover{border-color:var(--accent);text-decoration:none}.op b{color:var(--accent);margin-right:6px}
+.li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 18px 14px}
+.li-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.li-h b{font-size:17px}
+.li-grid{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.9fr);gap:12px;align-items:start}
+.li .k{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:6px}
+.li-src h3{margin:6px 0 4px;font-size:16px;line-height:1.45}.li-src code{font-size:12px;color:var(--muted);word-break:break-all}
+.li-arrow{color:var(--accent);font-weight:800;font-size:20px;align-self:center;text-align:center}
+.li-nums{display:flex;gap:4px 18px;flex-wrap:wrap;margin-bottom:6px;font-size:13px;color:var(--muted)}.li-nums b{font-size:22px;color:var(--ink);margin-right:4px}
+.li-row{display:flex;gap:8px;align-items:baseline;margin:4px 0}.li-row .lbl{flex:none;font-size:12px;color:var(--muted);width:30px}
+.li .tags{gap:5px}.li .tag{font-size:12.5px;padding:1px 9px}.li .tag a{color:inherit}
+.tag.add{background:var(--ok-soft);color:var(--ok)}
+.li-note{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.li .acts{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.stats.scope{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 4px}
+a.stat{color:var(--ink)}a.stat:hover{border-color:var(--accent);text-decoration:none}a.stat span{color:var(--link)}
+h3.sh{font-size:17px;margin:24px 0 10px}
+.fam{display:grid;grid-template-columns:206px minmax(0,1fr);gap:22px;align-items:start}
+.duo{margin:0}.duo img{display:block;width:206px;height:206px;border-radius:12px;object-fit:cover}.duo figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pmini{align-items:center}.pmini p{font-size:13px}
+.pav{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.petgrid{grid-template-columns:repeat(auto-fill,minmax(200px,240px))}
+.petfig{margin:0 0 12px;text-align:center}.petfig img{display:block;width:100%;max-width:206px;height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;object-fit:cover}
+.petfig figcaption{font-size:13px;color:var(--muted);margin-top:6px}.petfig .thumbs{justify-content:center}
+.showcase .main.lowres{object-fit:scale-down;background:var(--accent-soft)}
+@media (max-width:1000px) and (min-width:761px){.pipe{gap:22px}.pbox{padding:9px 10px}.pbox b{font-size:22px}}
+@media (max-width:760px){
+ .hx{grid-template-columns:1fr;grid-template-areas:"text" "pipe" "guide" "latest";gap:16px}
+ .hx h1{font-size:29px}.hx h1 span{font-size:18px}.pitch{font-size:17px}.hx .sub{font-size:14px}
+ .btn.big{padding:7px 14px;font-size:15px}.cta .sec{margin-left:2px}
+ .hx-guide{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center}
+ .hx-guide .stage3d{height:150px}.hx-guide .hint{display:none}
+ .hx-guide .bubble{font-size:12px;padding:3px 9px;top:4px;right:2px;max-width:92%}
+ .gsay{margin-top:0}.gsay::before{top:50%;left:-7px;margin:-6px 0 0;border-top:0;border-bottom:1px solid var(--line)}
+ .pipe{grid-template-columns:1fr;gap:20px}
+ .pbox{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:2px 10px;padding:9px 12px}
+ .pbox b{margin:0;font-size:20px}.pbox .go{grid-column:3;grid-row:1;justify-self:end}.pbox p{grid-column:1/-1;margin:2px 0 0}
+ .pbox:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}
+ .li{padding:12px 14px}.li-grid{grid-template-columns:1fr;gap:8px}.li-arrow{display:none}
+ .stats.scope{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fam{grid-template-columns:1fr;gap:12px}.duo img{width:160px;height:160px}
+ .minis{grid-template-columns:1fr}
+ .petgrid,.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bgrid .cbody{padding:8px 10px 10px}.bgrid .card h4{font-size:15px}.bgrid .card p{font-size:12px}
+}
+</style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
 <nav id="nav">
-<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">品種</a><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ingest" data-k="ingest">來源更新示範</a><a href="#/howto" data-k="howto">新增資料</a><a href="#/concepts" data-k="concepts">概念</a><a href="#/ask" data-k="ask">問答</a><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
+<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ingest" data-k="ingest">來源更新示範</a><a href="#/howto" data-k="howto">新增資料</a><a href="#/concepts" data-k="concepts">概念</a><a href="#/ask" data-k="ask">問答</a><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
 </nav>
 <div class="search"><input id="q" placeholder="搜尋品種、食物、拉鐵" autocomplete="off"><div class="sr" id="sr"></div></div>
 </div></header>
@@ -218,6 +292,13 @@ const LATTE_SVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6.5 25 8.
 // 拉鐵本人照片：build.py 會把下面的 IMG 佔位符換成 base64 data URI（單一檔案網站）
 const LATTE_PICS=[["/*IMG:latte_show.jpg*/","坐在沙發上"],["/*IMG:latte_face.jpg*/","臉部特寫"],["/*IMG:latte_body.jpg*/","躺在地板上"]].filter(x=>x[0].startsWith("data:"));
 const lattePic=LATTE_PICS.length?LATTE_PICS[0][0]:null;
+// Mui 本人照、兩貓合照：原圖只有 206×206，只用在小尺寸（卡片、頭像、資訊框），不放大
+const img0=s=>s.startsWith("data:")?s:null;
+const muiPic=img0("/*IMG:mui.jpg*/"),duoPic=img0("/*IMG:latte_mui.jpg*/");
+const DUO_CAP="Mui（左）與拉鐵（右）";
+const PET_PIC={latte:lattePic,mui:muiPic};
+// 個人頁的照片切換：[src, 圖說, 是否為小圖（小圖在大框裡不放大）]
+const PET_PICS={latte:[...LATTE_PICS.map(([s,c])=>[s,"拉鐵本人・"+c,0]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])],mui:[...(muiPic?[[muiPic,"Mui 本人",1]]:[]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])]};
 const meAv=(cls="")=>lattePic?`<span class="me ${cls}" style="background-image:url('${lattePic}')" role="img" aria-label="拉鐵本人"></span>`:`<span class="av ${cls}" style="width:${cls?22:46}px;height:${cls?22:46}px">${LATTE_SVG}</span>`;
 // 生日 → 今天幾歲（每次開頁面重新計算）
 function ageOf(b){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(b||"");if(!m)return null;const n=new Date();let a=n.getFullYear()-+m[1];if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[3]))a--;return a}
@@ -269,19 +350,62 @@ function mountGuide(id,opts={}){const el=document.getElementById(id),b=document.
  MOUNTS.push(h);return h}
 function unmountAll(){MOUNTS.forEach(m=>{try{m.dispose()}catch(e){}});MOUNTS=[]}
 const petAv=(p,cls="")=>p.id==="latte"?`<span class="av ${cls}">${LATTE_SVG}</span>`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
-const petPhoto=(p,cls)=>p.id==="latte"&&lattePic?`<img class="${cls}" src="${lattePic}" alt="拉鐵本人照片" style="object-position:55% 22%">`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
-const petCard=p=>`<a class="card pcard" href="#/cat/${p.id}">${petPhoto(p,"cimg")}<div class="cbody"><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).map(plain).join("・")}</p>${p.id==="latte"&&lattePic?"":`<p style="font-size:12px">照片待提供</p>`}</div></a>`;
+const petPhoto=(p,cls)=>PET_PIC[p.id]?`<img class="${cls}" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}本人照片" style="object-position:${p.id==="latte"?"55% 22%":"50% 35%"}">`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
+const petCard=p=>`<a class="card pcard" href="#/cat/${p.id}">${petPhoto(p,"cimg")}<div class="cbody"><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).map(plain).join("・")}</p>${PET_PIC[p.id]?"":`<p style="font-size:12px">照片待提供</p>`}</div></a>`;
+// 首頁用的精簡卡片：圓形頭像＋名字＋身分
+const petMini=p=>`<a class="card pmini" href="#/cat/${p.id}">${p.id==="latte"&&lattePic?meAv():PET_PIC[p.id]?`<img class="pav" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}本人照片">`:petAv(p)}<div><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).slice(0,3).map(plain).join("・")}</p></div></a>`;
+const thumbsHtml=pics=>pics.length>1?`<div class="thumbs">${pics.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="看照片：${esc(cap)}"><img src="${src}" alt=""></button>`).join("")}</div>`:"";
 
+// ---- 首頁：主軸是 LLM Wiki（來源 → LLM → wiki → schema → 網站），拉鐵是導覽員 ----
+// 最新一次「公開來源」的 ingest（含 sources/ 檔案的那一列；家裡照片這類小 ingest 不上首頁）→ 拆出來源、新增／修改的頁面
+function lastIngest(){const r=LOG.find(x=>x[1]==="ingest"&&x[2].includes("sources/"))||LOG.find(x=>x[1]==="ingest");if(!r)return null;
+ const[head,...rest]=r[2].split("→"),body=rest.join("→");
+ const file=(head.match(/（(sources\/[^）]+)）/)||[])[1]||"";
+ const src=head.replace(/^匯入\s*/,"").replace(/（sources\/[^）]+）/,"").trim();
+ const add=[],mod=[],notes=[];let spec=null;
+ body.split("；").forEach(seg=>{seg=seg.trim();const m=/^(新增|修改)\s*((?:\[\[[\w:.-]+\]\][、，,\s]*)+)(?:：(.*))?$/.exec(seg);
+  if(m){const ids=(m[2].match(/\[\[([\w:.-]+)\]\]/g)||[]).map(x=>x.slice(2,-2));(m[1]==="新增"?add:mod).push(...ids);if(m[3])notes.push([ids,m[3]]);return}
+  const p=/新增\s*(\d+)\s*個 PageSpec/.exec(seg);if(p)spec=+p[1]});
+ return{r,src,file,add,mod,notes,spec,index:/index\.md/.test(body)}}
 function home(){
- $("#app").innerHTML=`<section class="hero guide">${stage("homeStage","拖曳可以轉我・點我會跳")}<div>
- <div class="speech"><div class="hello">${meAv()}<b class="hi">${esc(LINES[0])}</b></div><p>我是這個家的<b>貓大哥</b>${P.latte&&ageOf(P.latte.born)!==null?`（今年 ${ageOf(P.latte.born)} 歲）`:""}：灰白雙色、半長毛、綠眼睛，身材圓圓的。這本貓咪百科由本大哥帶你逛：常見品種、貓咪<b>不能吃</b>的東西，還有${P.mui?`我和 ${wl("mui")} `:"我"}的個人頁。</p><p class="muted" style="font-size:14px">點我一下，我會跳起來跟你說話。</p></div>
- <h1>喵基百科 MeowPedia</h1><p>由 <b>LLM 自動整理、撰寫並持續維護</b>的中文貓咪知識庫，參考 Andrej Karpathy 提出的 <b>LLM Wiki</b> 模式。</p><p>首版聚焦<b>台灣最常見的 ${BREEDS.length} 個品種</b>，比對 <b>CFA 與 TICA</b> 兩個協會的資料，並整理<b>貓咪不能吃的東西</b>。</p><p class="muted">新增一筆來源時，LLM 會回頭更新所有相關頁面，而不是只新增一篇孤立的文章 → <a href="#/ingest">看示範</a></p><p style="margin-top:12px"><a class="btn fill" href="#/food">貓咪不能吃什麼</a> <a class="btn" href="#/ingest">來源更新示範</a>${P.latte?` <a class="btn" href="#/cat/latte">認識拉鐵</a>`:""}</p></div></section>
- <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="stat"><b>${BREEDS.length}</b><span>常見品種</span></div><div class="stat"><b>${FOODS.length}</b><span>飲食禁忌</span></div><div class="stat"><b>2</b><span>協會（CFA、TICA）</span></div><div class="stat"><b>${new Set(BREEDS.flatMap(b=>b.src).concat(FOODS.flatMap(f=>f.src))).size}</b><span>引用來源</span></div></div>
- ${PETL.length?`<h2>家裡的貓</h2><div class="grid">${PETL.map(petCard).join("")}</div>`:""}
- <h2>常見品種</h2><div class="grid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
- <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項 →</a></p>`;
- mountGuide("homeStage",{rotY:-0.25});if(lineK===0)lineK=1;say($("#homeStageB"),LINES[0],2600)}
-const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${esc(f.why.split("。")[0])}。</p>${f.latte?`<div class="lt"><span class="av">${LATTE_SVG}</span><span>拉鐵：${plain(f.latte)}</span></div>`:""}</a>`;
+ const pages=[...BREEDS,...FOODS,...CONCEPTS,...PETL];
+ const nSrc=new Set(pages.flatMap(p=>p.src||[])).size;
+ const nLinks=Object.values(OUT).reduce((a,v)=>a+v.length,0);
+ const nIngest=LOG.filter(r=>r[1]==="ingest").length;
+ const nTrack=SCHEMA.pages.filter(p=>p.track).length;
+ const pb=(href,k,num,unit,desc,go,cls="")=>`<a class="pbox ${cls}" href="${href}"><span class="k">${k}</span><b>${num}<small>${unit}</small></b><p>${desc}</p><span class="go">${go} ›</span></a>`;
+ const L=lastIngest();
+ const tagList=(ids,cls="")=>ids.map(id=>`<span class="tag ${cls}">${wl(id)}</span>`).join("");
+ const latest=!L?"":`<section class="hx-latest li" aria-label="最新一次 Ingest">
+  <div class="li-h"><b>最新一次 Ingest</b><span class="rec y">ingest</span><span class="muted" style="font-size:14px">${esc(L.r[0])}</span></div>
+  ${L.add.length||L.mod.length?`<div class="li-grid">
+   <div class="li-src"><span class="k">新來源</span><h3>${esc(L.src)}</h3>${L.file?`<code>${esc(L.file)}</code>`:""}</div>
+   <div class="li-arrow" aria-hidden="true">→</div>
+   <div class="li-res"><div class="li-nums"><span><b>${L.add.length}</b>頁新增</span><span><b>${L.mod.length}</b>頁修改</span>${L.spec!==null?`<span><b>${L.spec}</b>個 PageSpec 加入 schema.json</span>`:""}</div>
+    ${L.add.length?`<div class="li-row"><span class="lbl">新增</span><div class="tags">${tagList(L.add,"add")}</div></div>`:""}
+    <div class="li-row"><span class="lbl">修改</span><div class="tags">${tagList(L.mod)}${L.index?`<span class="tag">${wl("index.md")}</span>`:""}<span class="tag">${wl("log.md")}</span></div></div>
+    ${L.notes.map(([ids,t])=>`<p class="li-note">${ids.map(id=>wl(id)).join("、")}：${inline(t)}</p>`).join("")}</div></div>`
+  :`<p>${inline(L.r[2])}</p>`}
+  <div class="acts"><a class="btn fill" href="#/ingest">逐步看這次 Ingest</a><a class="btn" href="#/howto">照著做一次</a><a class="btn" href="#/log">log.md（${LOG.length} 筆紀錄）</a></div></section>`;
+ $("#app").innerHTML=`<section class="hx">
+ <div class="hx-text"><p class="eyebrow">生成式 AI 期末專案・LLM Wiki 實作</p>
+  <h1>喵基百科 <span>MeowPedia</span></h1>
+  <p class="pitch">由 <b>LLM 讀來源、編譯並持續維護</b>的貓咪知識庫（LLM Wiki）。</p>
+  <p class="sub">參考 Andrej Karpathy 的 LLM Wiki：人類放入來源、核准要收錄的頁面；LLM 把來源編譯成互相連結的 Markdown 頁面，每來一筆新來源，就回頭更新所有相關頁面並記進 log。首版範圍刻意縮小：台灣常見 ${BREEDS.length} 個品種 × CFA、TICA，加上 ${FOODS.length} 項飲食禁忌。</p>
+  <div class="cta"><a class="btn fill big" href="#/ingest">看來源更新示範</a><a class="btn big" href="#/howto">新增資料怎麼做</a><span class="sec"><a href="#/food">飲食禁忌</a><span aria-hidden="true">・</span><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
+ <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖曳轉我・點我會跳")}<div class="gsay"><b>我是導覽員拉鐵，</b>跟我看看新增一筆來源會發生什麼 → <a href="#/ingest">走一次</a></div></aside>
+ <section class="hx-pipe" aria-label="LLM Wiki 流程"><div class="sec-h"><b>它怎麼運作</b><span class="muted">三層架構＋三個操作，點每一格看實際的檔案</span></div>
+  <div class="pipe">${pb("#/howto","sources/",nSrc,"份來源","原始資料（PDF、清單、紀錄），放進來就不再改；人類負責找來源","怎麼新增")}${pb("#/ingest","LLM・Ingest",nIngest,"次 ingest","讀來源 → 抽主張 → 找出受影響頁面 → 逐頁修改","看示範","llm")}${pb("#/index","wiki/",pages.length,"頁 Markdown",`頁面之間以 [[連結]] 互相引用，共 ${nLinks} 條；另有 index.md、log.md`,"看 index.md")}${pb("#/schema","schema.json",SCHEMA.pages.length,"個 PageSpec",`人類管理：track:true 才發佈（目前 ${nTrack} 頁），LLM 只能提議新頁面`,"看 Schema")}${pb("#/about","網站",1,"個 HTML 檔","python build.py 依 schema 從 wiki 產生；可瀏覽、搜尋、問答","看做法")}</div>
+  <div class="ops"><span class="muted">三個操作</span><a class="op" href="#/ingest"><b>Ingest</b>新來源 → 更新相關頁面</a><a class="op" href="#/ask"><b>Query</b>先讀 index.md 再回答</a><a class="op" href="#/lint"><b>Lint</b>檢查斷鏈、缺欄位、待查證</a></div></section>
+ ${latest}</section>
+ <h2>收錄範圍</h2><p class="muted" style="margin-top:0">依助教建議，首版先做小而完整的範圍。每一頁都是 wiki/ 裡的一個 Markdown 檔，頁面底部可以「檢視 Markdown 原始檔」。</p>
+ <div class="stats scope"><div class="stat"><b>${BREEDS.length}</b><span>常見品種</span></div><a class="stat" href="#/c/associations"><b>2</b><span>協會（CFA、TICA）›</span></a><a class="stat" href="#/food"><b>${FOODS.length}</b><span>飲食禁忌 ›</span></a><a class="stat" href="#/concepts"><b>${CONCEPTS.length}</b><span>概念頁 ›</span></a></div>
+ <h3 class="sh">常見品種 × CFA／TICA 認可</h3><div class="grid bgrid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
+ <h3 class="sh">最危險的東西</h3><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
+ ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>拉鐵與 Mui・${DUO_CAP}</figcaption></figure>`:""}<div><p class="muted" style="margin-top:0">同一套 schema 也能套用到自家的貓：拉鐵與 Mui 的個人頁由「家裡的日常紀錄」ingest 而來，欄位格式跟品種頁相同，來源沒寫的欄位標「待補」、不猜測。</p><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
+ mountGuide("homeStage",{rotY:-0.25,label:"3D 導覽員拉鐵：拖曳可以旋轉，點一下他會跳"});
+ $("#goSearch").onclick=()=>{window.scrollTo(0,0);$("#q").focus()}}
+const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${plain(f.why.split("。")[0])}。</p>${f.latte?`<div class="lt"><span class="av">${LATTE_SVG}</span><span>拉鐵：${plain(f.latte)}</span></div>`:""}</a>`;
 function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id]||[])];
  $("#app").innerHTML=`<div class="crumb"><a href="#/">品種</a> › ${b.zh}</div><div class="layout"><article>
  <h1>${b.zh} <span class="muted" style="font-weight:500">${b.en}</span></h1>
@@ -305,7 +429,8 @@ function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]|
  const todo=look.filter(x=>!has(x[1])).map(x=>x[0]);
  const list=a=>has(a)?`<ul>${a.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul>`:`<p>${pend}（來源沒有寫，不猜測）</p>`;
  const is3d=p.id==="latte";
- const show=is3d?`<div class="showcase">${lattePic?`<figure><img class="main" id="mainPic" src="${lattePic}" alt="拉鐵本人：${LATTE_PICS[0][1]}"><figcaption><b>拉鐵本人</b>・<span id="picCap">${LATTE_PICS[0][1]}</span></figcaption>${LATTE_PICS.length>1?`<div class="thumbs">${LATTE_PICS.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="看照片：${cap}"><img src="${src}" alt=""></button>`).join("")}</div>`:""}</figure>`:""}<figure>${stage("petStage","拖曳轉我・點我會跳")}<figcaption><b>3D 拉鐵</b>・照著本人照片，用 Three.js 程序化建模</figcaption></figure></div>`:"";
+ const pics=PET_PICS[p.id]||[];
+ const show=is3d?`<div class="showcase">${lattePic?`<figure><img class="main" id="mainPic" src="${lattePic}" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:""}<figure>${stage("petStage","拖曳轉我・點我會跳")}<figcaption><b>3D 拉鐵</b>・照著本人照片，用 Three.js 程序化建模</figcaption></figure></div>`:"";
  $("#app").innerHTML=`<div class="crumb"><a href="#/cats">家裡的貓</a> › ${esc(p.zh)}</div><div class="layout"><article>
  <h1>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500">${esc(p.en)}</span>`:""}</h1>
  ${has(p.role)?`<p class="muted" style="margin-top:0">${inline(p.role)}</p>`:""}
@@ -321,13 +446,13 @@ function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]|
  <h2>反向連結</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
  <h2>資料來源</h2><ul>${p.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
  ${srcView(id)}
- </article><aside class="infobox">${is3d?"":`${petAv(p,"iimg")}<p class="credit">照片待提供</p>`}<dl>
+ </article><aside class="infobox">${is3d?"":pics.length?`<figure class="petfig"><img id="mainPic" src="${pics[0][0]}" width="206" height="206" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:`${petAv(p,"iimg")}<p class="credit">照片待提供</p>`}<dl>
  <dt>英文名</dt><dd>${val(p.en)}</dd><dt>別名</dt><dd>${(p.alias||[]).length?p.alias.map(esc).join("、"):"—"}</dd><dt>身分</dt><dd>${has(p.role)?plain(p.role):pend}</dd><dt>品種</dt><dd>${val(p.breed)}</dd><dt>毛色</dt><dd>${val(p.colors)}</dd><dt>毛長</dt><dd>${val(p.coat)}</dd><dt>眼睛</dt><dd>${val(p.eyes)}</dd><dt>生日</dt><dd>${bornTxt(p)}</dd><dt>體重</dt><dd>${val(p.weight)}</dd><dt>出身</dt><dd>${val(p.origin)}</dd>${ageOf(p.born)===null?`<dt>年代</dt><dd>${val(p.era)}</dd>`:""}
  </dl></aside></div>`;
  srcToggle();
- document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap]=LATTE_PICS[+b.dataset.pic];$("#mainPic").src=src;$("#mainPic").alt="拉鐵本人："+cap;$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
+ document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap,small]=pics[+b.dataset.pic],m=$("#mainPic");m.src=src;m.alt=cap;m.classList.toggle("lowres",!!small);$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
  if(is3d)mountGuide("petStage",{rotY:-0.2})}
-function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">本站主角拉鐵和 Mui 的個人頁，欄位格式與品種頁相同。內容來自家裡的日常紀錄；來源沒寫到的欄位標示「待補」，不猜測。</p><div class="grid">${PETL.map(petCard).join("")}</div>`}
+function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">本站導覽員拉鐵和 Mui 的個人頁，欄位格式與品種頁相同。內容來自家裡的日常紀錄；來源沒寫到的欄位標示「待補」，不猜測。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
 function foodList(){const cats=[...new Set(FOODS.map(f=>f.cat))];
  $("#app").innerHTML=`<h1>貓咪不能吃什麼</h1><p class="muted">依危險程度排序。<span class="lv lv3">危急</span> 少量就可能致命，誤食請立刻就醫；<span class="lv lv2">高風險</span> 會造成中毒；<span class="lv lv1">避免</span> 會造成腸胃不適或長期營養問題。</p>${emergencyBox}
  ${[3,2,1].map(l=>`<h2>${LV[l]}</h2><div class="grid">${FOODS.filter(f=>f.lv===l).map(foodCard).join("")}</div>`).join("")}
@@ -413,7 +538,7 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),...(P.mui
  const h3d=mountGuide("askStage",{rotY:-0.25,label:"3D 拉鐵：點一下他會跳"});
  const go=q=>{$("#aq").value=q;const r=ask(q);if(!r)return;$("#ans").innerHTML=`<div class="fade"><p class="voice">${r.v}</p>${r.h}</div>`;h3d&&h3d.jump()};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML frontmatter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可拖曳、點了會跳＋說話）",1],["家裡的貓：拉鐵、Mui 個人頁（與品種頁同一套欄位，未知欄位標示待補）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片、拉鐵與 Mui 待補欄位",0],["問答：串接 LLM API 的後端",0],["每頁與原始資料人工比對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+function about(){const done=[["定義 wiki schema（YAML frontmatter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可拖曳、點了會跳＋說話）",1],["家裡的貓：拉鐵、Mui 個人頁（與品種頁同一套欄位，未知欄位標示待補）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片（本人照＋與拉鐵的合照）",1],["拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端",0],["每頁與原始資料人工比對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：以 LLM Wiki 打造貓咪品種與照護知識庫</b><br><span class="muted">政大 資科三 劉昭緯 · 生成式 AI：文字與圖像生成的原理與實務 期末專案</span></p>
  <h2>動機</h2><p>貓咪品種資料分散在各大貓協會、維基百科與寵物網站，說法不一、中文資料少；飼主常問的「貓可以吃這個嗎？」答案也散落各處。</p>
