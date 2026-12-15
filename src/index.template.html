@@ -365,20 +365,21 @@ function lint(){const rows=[];
  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0"><div class="stat"><b>${(ok/tot*100).toFixed(1)}%</b><span>必填欄位完整率</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="err").length}</b><span>錯誤</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="warn").length}</b><span>待查證</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="info").length}</b><span>提示</span></div></div>
  ${rows.map(r=>`<div class="lint-row"><span class="lvl rec ${col[r[0]][0]}">${col[r[0]][1]}</span><div>${wl(r[1])}：${esc(r[2])}</div></div>`).join("")||"<p>沒有問題。</p>"}`}
 // ---- Ingest demo ----
-function ingest(){
- $("#app").innerHTML=`<h1>來源更新示範</h1><p class="muted">LLM Wiki 的核心：新增一筆來源時，LLM 不是只新增一篇文章，而是讀完來源、抽出主張、找出所有受影響的頁面，逐頁修改並寫入 log。選一個來源，按「下一步」看整個流程。</p>
- <p class="muted" style="font-size:14px;margin-top:-4px">想看實際操作的截圖？→ <a href="#/howto">新增資料示範</a>（以一筆 FDA 來源為例，從存檔、核准到上線）</p>
- <div class="filters">${DEMOS.map((d,i)=>`<button class="chip ${i?"":"on"}" data-d="${d.id}">${esc(d.title)}</button>`).join("")}</div><div id="demo"></div>`;
- document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));run(DEMOS.find(d=>d.id===b.dataset.d))});run(DEMOS[0])}
+function ingest(){const d=DEMOS.find(x=>x.id==="fda")||DEMOS[0];
+ $("#app").innerHTML=`<h1>來源更新示範</h1><p class="muted">LLM Wiki 的核心：新增一筆來源時，LLM 不是只新增一篇文章，而是讀完來源、抽出主張、找出所有受影響的頁面，逐頁修改並寫入 log。以下用實際新增的 FDA 百合來源，按「下一步」看整個流程（每一步都附實際操作截圖，點圖可放大）。</p>
+ <p class="muted" style="font-size:14px;margin-top:-4px">每一步怎麼操作的詳細說明 → <a href="#/howto">新增資料示範</a></p>
+ <h2 style="margin-top:8px">${esc(d.title)}</h2><div id="demo"></div>`;run(d)}
+const STEP_SHOTS=[["source","pdf","save"],["flow"],["tick","done","ask"],[],[]];
 function run(d){let s=0;const S=["1. 讀取來源","2. 抽取主張","3. 找出受影響頁面","4. 逐頁修改","5. 寫入 log.md"];
+ const shots=i=>(typeof SHOTS!=="undefined"&&STEP_SHOTS[i]||[]).filter(k=>SHOTS[k]).map(shot).join("");
  const render=()=>{let h=`<div class="steps">${S.map((t,i)=>`<span class="step ${i===s?"on":i<s?"done":""}">${t}</span>`).join("")}</div><div class="fade">`;
-  if(s===0)h+=`<p>來源：<b>${esc(d.source)}</b></p><p class="muted">原始文件放在 sources/ 資料夾（不可變層：LLM 只讀不改）。</p>`;
-  if(s>=1)h+=`<h3>從來源抽出的主張</h3><ul class="claims">${d.claims.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
-  if(s>=2)h+=`<h3>受影響的頁面（${d.changes.length}）</h3><div class="tags">${d.changes.map(c=>`<span class="tag">${c.kind}｜${wl(c.page)}</span>`).join("")}</div>`;
+  if(s===0)h+=`<p>來源：<b>${esc(d.source)}</b></p><p class="muted">在網頁上按 Ctrl+P 另存為 PDF，存進 sources/ 資料夾（不可變層：LLM 只讀不改）。</p>${shots(0)}`;
+  if(s>=1)h+=`<h3>從來源抽出的主張</h3><ul class="claims">${d.claims.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>${s===1?shots(1):""}`;
+  if(s>=2)h+=`<h3>受影響的頁面（${d.changes.length}）</h3><div class="tags">${d.changes.map(c=>`<span class="tag">${c.kind}｜${wl(c.page)}</span>`).join("")}</div>${s===2?`<p class="muted">新頁面先寫進 <a href="#/schema">schema.json</a> 成為 PageSpec，track 改成 true 就會建立並發佈：</p>${shots(2)}`:""}`;
   if(s>=3){const list=s===3?d.changes.filter(c=>c.page!=="log.md"):d.changes;h+=`<h3>修改內容</h3>${list.map(c=>`<div class="diff"><div class="h">${c.kind}　${title(c.page)||c.page}</div>${c.diff.map(([k,t])=>`<div class="${k==="+"?"a":"d"}">${k} ${inline(t)}</div>`).join("")}</div>`).join("")}`}
-  if(s===4)h+=`<p><b>完成。</b>一筆來源 → 修改 ${d.changes.length} 個頁面。所有修改都記錄在 ${wl("log.md")} 與 Git commit，可以比較差異或回復。</p>`;
+  if(s===4)h+=`<p><b>完成。</b>一筆來源 → 新增與修改 ${d.changes.length} 個頁面。所有修改都記錄在 ${wl("log.md")} 與 Git commit，可以比較差異或回復。</p>`;
   h+=`</div><p>${s>0?`<button class="btn" id="prev">上一步</button> `:""}${s<4?`<button class="btn fill" id="next">下一步</button>`:`<button class="btn" id="again">重新播放</button>`}</p>`;
-  $("#demo").innerHTML=h;$("#next")&&($("#next").onclick=()=>{s++;render()});$("#prev")&&($("#prev").onclick=()=>{s--;render()});$("#again")&&($("#again").onclick=()=>{s=0;render()})};render()}
+  $("#demo").innerHTML=h;document.querySelectorAll("#demo [data-zoom]").forEach(b=>b.onclick=()=>zoom(b.dataset.zoom));$("#next")&&($("#next").onclick=()=>{s++;render()});$("#prev")&&($("#prev").onclick=()=>{s--;render()});$("#again")&&($("#again").onclick=()=>{s=0;render()})};render()}
 // ---- Q&A ----
 const V="本大哥查了 <a href=\"#/index\">index.md</a>：";
 function petAns(p,q){const me=p.id==="latte",name=me?"我":esc(p.zh),ref=`<p class="muted">參考頁面：${wl(p.id)}</p>`;
