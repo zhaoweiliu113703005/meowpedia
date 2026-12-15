@@ -6,7 +6,7 @@
 <title>喵基百科 MeowPedia</title>
 <link rel="icon" type="image/png" href="/*IMG:favicon.png*/">
 <link rel="apple-touch-icon" href="/*IMG:apple-touch-icon.png*/">
-<meta name="description" content="以 LLM Wiki 模式打造：由 LLM 讀來源、編譯並持續維護的中文貓咪品種與飲食禁忌知識庫，導覽員是貓大哥拉鐵">
+<meta name="description" content="用 LLM Wiki 模式做的中文貓咪知識庫：LLM 讀來源、整理成互相連結的頁面並持續更新，內容包括常見品種與飲食禁忌。導覽員是貓大哥拉鐵。">
 <style>
 :root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070}}
@@ -267,7 +267,7 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 <div class="search"><input id="q" placeholder="搜尋品種、食物、拉鐵" autocomplete="off"><div class="sr" id="sr"></div></div>
 </div></header>
 <main id="app"></main>
-<footer>MeowPedia · 政大 資科三 劉昭緯 · 生成式 AI 期末專案 · 導覽員：拉鐵（3D 以 Three.js 程序化建模）<br>內容由 LLM 依標示來源整理，僅供參考，不能取代獸醫診斷。貓咪誤食請立刻聯絡動物醫院。<br>品種照片來自 Wikimedia Commons，依各檔案標示之 CC 授權使用。</footer>
+<footer>MeowPedia · 政大 資科三 劉昭緯 · 生成式 AI 期末專案 · 導覽員：拉鐵（Three.js 3D 建模）<br>內容由 LLM 依各頁標示的來源整理，僅供參考，不能取代獸醫診斷。貓咪誤食請馬上聯絡動物醫院。<br>品種照片取自 Wikimedia Commons，依各檔案的 CC 授權使用。</footer>
 <script>/*THREE*/</script>
 <script>/*LATTE3D*/</script>
 <script>
@@ -300,7 +300,7 @@ const DUO_CAP="Mui（左）與拉鐵（右）";
 const PET_PIC={latte:lattePic,mui:muiPic};
 // 個人頁的照片切換：[src, 圖說, 是否為小圖（小圖在大框裡不放大）]
 const PET_PICS={latte:[...LATTE_PICS.map(([s,c])=>[s,"拉鐵本人・"+c,0]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])],mui:[...(muiPic?[[muiPic,"Mui 本人",1]]:[]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])]};
-const meAv=(cls="")=>lattePic?`<span class="me ${cls}" style="background-image:url('${lattePic}')" role="img" aria-label="拉鐵本人"></span>`:`<span class="av ${cls}" style="width:${cls?22:46}px;height:${cls?22:46}px">${LATTE_SVG}</span>`;
+const meAv=(cls="")=>lattePic?`<span class="me ${cls}" style="background-image:url('${lattePic}')" role="img" aria-label="拉鐵的照片"></span>`:`<span class="av ${cls}" style="width:${cls?22:46}px;height:${cls?22:46}px">${LATTE_SVG}</span>`;
 // 生日 → 今天幾歲（每次開頁面重新計算）
 function ageOf(b){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(b||"");if(!m)return null;const n=new Date();let a=n.getFullYear()-+m[1];if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[3]))a--;return a}
 const bornTxt=p=>has(p.born)?esc(p.born)+(ageOf(p.born)!==null?`（${ageOf(p.born)} 歲）`:""):pend;
@@ -315,7 +315,7 @@ const photo=(b,cls)=>photoUrl(b.id)?`<img class="${cls}" src="${photoUrl(b.id)}"
 const credit=b=>PHOTOS[b.id]?`<p class="credit">照片：<a href="${filePage(b.id)}" target="_blank" rel="noopener">${esc(PHOTOS[b.id][1])}</a>，${PHOTOS[b.id][2]}，via Wikimedia Commons</p>`:"";
 function title(id){if(id.startsWith("food:"))return F[id.slice(5)]?.zh;if(B[id])return B[id].zh;if(P[id])return P[id].zh;if(C[id])return C[id].title;if(ANCHOR[id]&&C[ANCHOR[id][0]])return ANCHOR[id][1];if(id==="index.md"||id==="log.md")return id;return null}
 function href(id){if(id.startsWith("food:"))return F[id.slice(5)]?"#/food/"+id.slice(5):null;if(B[id])return"#/breed/"+id;if(P[id])return"#/cat/"+id;if(C[id])return"#/c/"+id;if(ANCHOR[id]&&C[ANCHOR[id][0]])return"#/c/"+ANCHOR[id][0];if(id==="index.md")return"#/index";if(id==="log.md")return"#/log";return null}
-function wl(id,label){const h=href(id);return h?`<a href="${h}">${esc(label||title(id))}</a>`:`<a class="broken" title="頁面尚未建立" href="#/lint">${esc(label||id)}</a>`}
+function wl(id,label){const h=href(id);return h?`<a href="${h}">${esc(label||title(id))}</a>`:`<a class="broken" title="這頁還沒建立" href="#/lint">${esc(label||id)}</a>`}
 function inline(s){return esc(s).replace(/\[\[([\w:.-]+)\]\]/g,(m,id)=>wl(id)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
 // 卡片本身是 <a>，裡面不能再放連結：把 [[id]] 換成頁面名稱、去掉粗體
 const plain=s=>esc(String(s).replace(/\[\[([\w:.-]+)\]\]/g,(m,id)=>title(id)||id).replace(/\*\*(.+?)\*\*/g,"$1"));
@@ -335,7 +335,7 @@ function links(obj,self){const out=new Set((JSON.stringify(obj).match(/\[\[([\w:
 const OUT={};BREEDS.forEach(b=>OUT[b.id]=links(b,b.id));PETL.forEach(p=>OUT[p.id]=links(p,p.id));FOODS.forEach(f=>OUT["food:"+f.id]=links(f,"food:"+f.id));CONCEPTS.forEach(c=>OUT[c.id]=links(c,c.id));
 const IN={};for(const[k,v]of Object.entries(OUT))v.forEach(t=>{const tt=ANCHOR[t]?ANCHOR[t][0]:t;(IN[tt]=IN[tt]||new Set()).add(k)});
 const recBadge=(v,i)=>`<span class="rec ${v===1?"y":v===0?"n":"q"}">${ASSOC[i]} ${v===1?"✓ 認可":v===0?"✗ 不認可":"待查證"}</span>`;
-const emergencyBox=`<div class="alert"><b>貓咪誤食了？</b>記下吃了什麼、多少、什麼時候，立刻聯絡動物醫院（晚上找 24 小時急診）。不要自己催吐。→ ${wl("emergency")}</div>`;
+const emergencyBox=`<div class="alert"><b>貓咪誤食了？</b>記下吃了什麼、大概多少、什麼時候吃的，馬上聯絡動物醫院（夜間找 24 小時急診）。不要在家自行催吐。→ ${wl("emergency")}</div>`;
 
 // ---- 3D 拉鐵：每次換頁先釋放上一頁的 WebGL context（#app 會整個被換掉）----
 let MOUNTS=[],lineK=0;
@@ -351,11 +351,11 @@ function mountGuide(id,opts={}){const el=document.getElementById(id),b=document.
  MOUNTS.push(h);return h}
 function unmountAll(){MOUNTS.forEach(m=>{try{m.dispose()}catch(e){}});MOUNTS=[]}
 const petAv=(p,cls="")=>p.id==="latte"?`<span class="av ${cls}">${LATTE_SVG}</span>`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
-const petPhoto=(p,cls)=>PET_PIC[p.id]?`<img class="${cls}" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}本人照片" style="object-position:${p.id==="latte"?"55% 22%":"50% 35%"}">`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
+const petPhoto=(p,cls)=>PET_PIC[p.id]?`<img class="${cls}" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}的照片" style="object-position:${p.id==="latte"?"55% 22%":"50% 35%"}">`:`<div class="mono ${cls}" style="background:#8b8f96">${esc(p.zh[0])}</div>`;
 const petCard=p=>`<a class="card pcard" href="#/cat/${p.id}">${petPhoto(p,"cimg")}<div class="cbody"><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).map(plain).join("・")}</p>${PET_PIC[p.id]?"":`<p style="font-size:12px">照片待提供</p>`}</div></a>`;
 // 首頁用的精簡卡片：圓形頭像＋名字＋身分
-const petMini=p=>`<a class="card pmini" href="#/cat/${p.id}">${p.id==="latte"&&lattePic?meAv():PET_PIC[p.id]?`<img class="pav" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}本人照片">`:petAv(p)}<div><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).slice(0,3).map(plain).join("・")}</p></div></a>`;
-const thumbsHtml=pics=>pics.length>1?`<div class="thumbs">${pics.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="看照片：${esc(cap)}"><img src="${src}" alt=""></button>`).join("")}</div>`:"";
+const petMini=p=>`<a class="card pmini" href="#/cat/${p.id}">${p.id==="latte"&&lattePic?meAv():PET_PIC[p.id]?`<img class="pav" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}的照片">`:petAv(p)}<div><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).slice(0,3).map(plain).join("・")}</p></div></a>`;
+const thumbsHtml=pics=>pics.length>1?`<div class="thumbs">${pics.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="切換照片：${esc(cap)}"><img src="${src}" alt=""></button>`).join("")}</div>`:"";
 
 // ---- 首頁：主軸是 LLM Wiki（來源 → LLM → wiki → schema → 網站），拉鐵是導覽員 ----
 // 最新一次「公開來源」的 ingest（含 sources/ 檔案的那一列；家裡照片這類小 ingest 不上首頁）→ 拆出來源、新增／修改的頁面
@@ -371,14 +371,14 @@ function lastIngest(){const r=LOG.find(x=>x[1]==="ingest"&&x[2].includes("source
 function home(){
  $("#app").innerHTML=`<section class="hx">
  <div class="hx-text"><h1>喵基百科 <span>MeowPedia</span></h1>
-  <p class="pitch">由 <b>LLM 自動整理、撰寫並持續維護</b>的中文貓咪知識庫。</p>
-  <p class="sub">台灣常見 ${BREEDS.length} 個品種 × CFA、TICA 兩協會認可對照，加上 ${FOODS.length} 項貓咪不能吃的東西。</p>
+  <p class="pitch">由 <b>LLM 整理、撰寫並持續更新</b>的中文貓咪知識庫。</p>
+  <p class="sub">收錄台灣常見的 ${BREEDS.length} 個品種，對照 CFA、TICA 兩大協會是否認可；另外整理了 ${FOODS.length} 種貓咪不能吃的東西。</p>
   <div class="cta"><a class="btn fill big" href="#/food">貓咪不能吃什麼</a><a class="btn big" href="#/cat/latte">認識拉鐵</a><span class="sec"><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
- <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖曳轉我・點我會跳")}<div class="gsay"><b>嗨，我是拉鐵。</b>點我一下，我會跳起來跟你說話。</div></aside></section>
+ <aside class="hx-guide" aria-label="導覽員拉鐵">${stage("homeStage","拖著轉轉看・點我會跳")}<div class="gsay"><b>嗨，我是拉鐵！</b>這裡我最熟，戳我一下試試看。</div></aside></section>
  <h2>常見品種</h2><div class="grid bgrid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
  <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
- ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>拉鐵與 Mui・${DUO_CAP}</figcaption></figure>`:""}<div><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
- mountGuide("homeStage",{rotY:-0.25,label:"3D 導覽員拉鐵：拖曳可以旋轉，點一下他會跳"});
+ ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>${DUO_CAP}</figcaption></figure>`:""}<div><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
+ mountGuide("homeStage",{rotY:-0.25,label:"3D 導覽員拉鐵：拖曳可以旋轉，點一下他會跳起來"});
  $("#goSearch").onclick=()=>{window.scrollTo(0,0);$("#q").focus()}}
 const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${plain(f.why.split("。")[0])}。</p>${f.latte?`<div class="lt"><span class="av">${LATTE_SVG}</span><span>拉鐵：${plain(f.latte)}</span></div>`:""}</a>`;
 function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id]||[])];
@@ -387,11 +387,11 @@ function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id
  <div class="tags">${b.traits.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  ${b.note?`<div class="note">${inline(b.note)}</div>`:""}
  <h2>外觀</h2><p>${esc(b.size)}，體重${esc(b.weight)}。毛質：${esc(b.coat)}。常見毛色：${esc(b.colors)}。</p>
- <h2>性格與適合的飼養環境</h2><p>${inline(b.temper)}</p>
- <h2>照顧重點</h2><p>${inline(b.care)}</p><p class="muted" style="font-size:14px">所有品種都適用的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
+ <h2>個性與適合的環境</h2><p>${inline(b.temper)}</p>
+ <h2>照顧重點</h2><p>${inline(b.care)}</p><p class="muted" style="font-size:14px">每隻貓都要注意的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
  <h2>常見遺傳疾病</h2><ul>${b.health.map(h=>`<li>${inline(h)}</li>`).join("")}</ul>
  <h2>相關品種</h2><div class="tags">${b.related.map(r=>`<span class="tag">${wl(r)}</span>`).join("")}</div>
- <h2>反向連結</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
+ <h2>連到這頁的頁面</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
  <h2>資料來源</h2><ul>${b.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
  ${srcView(id)}
  </article><aside class="infobox">${photo(b,"iimg")}${credit(b)}<dl>
@@ -402,23 +402,23 @@ function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id
 function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]||[])];
  const look=[["體型",p.size],["體重",p.weight],["毛質",p.coat],["毛色",p.colors],["眼睛",p.eyes],["品種",p.breed]];
  const todo=look.filter(x=>!has(x[1])).map(x=>x[0]);
- const list=a=>has(a)?`<ul>${a.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul>`:`<p>${pend}（來源沒有寫，不猜測）</p>`;
+ const list=a=>has(a)?`<ul>${a.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul>`:`<p>${pend}（紀錄裡還沒寫到）</p>`;
  const is3d=p.id==="latte";
  const pics=PET_PICS[p.id]||[];
- const show=is3d?`<div class="showcase">${lattePic?`<figure><img class="main" id="mainPic" src="${lattePic}" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:""}<figure>${stage("petStage","拖曳轉我・點我會跳")}<figcaption><b>3D 拉鐵</b>・照著本人照片，用 Three.js 程序化建模</figcaption></figure></div>`:"";
+ const show=is3d?`<div class="showcase">${lattePic?`<figure><img class="main" id="mainPic" src="${lattePic}" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:""}<figure>${stage("petStage","拖著轉轉看・點我會跳")}<figcaption><b>3D 拉鐵</b>・參考照片，用 Three.js 程序化建模</figcaption></figure></div>`:"";
  $("#app").innerHTML=`<div class="crumb"><a href="#/cats">家裡的貓</a> › ${esc(p.zh)}</div><div class="layout"><article>
  <h1>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500">${esc(p.en)}</span>`:""}</h1>
  ${has(p.role)?`<p class="muted" style="margin-top:0">${inline(p.role)}</p>`:""}
  <div class="tags">${p.traits.filter(has).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  ${show}
- <h2>外觀</h2><p>${look.filter(x=>has(x[1])).map(([k,v])=>`${k}：${esc(v)}`).join("。")||pend}。</p>${todo.length?`<p class="muted" style="font-size:14px">尚待補充：${todo.join("、")}（來源沒有寫，不猜測）</p>`:""}
+ <h2>外觀</h2><p>${look.filter(x=>has(x[1])).map(([k,v])=>`${k}：${esc(v)}`).join("。")||pend}。</p>${todo.length?`<p class="muted" style="font-size:14px">待補：${todo.join("、")}（紀錄裡還沒寫到）</p>`:""}
  <h2>個性</h2><p>${has(p.temper)?inline(p.temper):pend}</p>
  <h2>喜歡的東西</h2>${list(p.likes)}
  <h2>日常故事</h2>${list(p.stories)}
- <h2>健康</h2>${list(p.health)}<p class="muted" style="font-size:14px">這裡只記錄發生過的事，不做診斷；身體有狀況請找獸醫。</p>
- <h2>照顧重點</h2><p>${has(p.care)?inline(p.care):pend}</p><p class="muted" style="font-size:14px">所有貓都適用的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
+ <h2>健康</h2>${list(p.health)}<p class="muted" style="font-size:14px">這裡只記錄發生過的事，不是診斷。</p>
+ <h2>照顧重點</h2><p>${has(p.care)?inline(p.care):pend}</p><p class="muted" style="font-size:14px">每隻貓都要注意的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
  <h2>相關頁面</h2><div class="tags">${(p.related||[]).map(r=>`<span class="tag">${wl(r)}</span>`).join("")||"（無）"}</div>
- <h2>反向連結</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
+ <h2>連到這頁的頁面</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
  <h2>資料來源</h2><ul>${p.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
  ${srcView(id)}
  </article><aside class="infobox">${is3d?"":pics.length?`<figure class="petfig"><img id="mainPic" src="${pics[0][0]}" width="206" height="206" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:`${petAv(p,"iimg")}<p class="credit">照片待提供</p>`}<dl>
@@ -427,76 +427,76 @@ function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]|
  srcToggle();
  document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap,small]=pics[+b.dataset.pic],m=$("#mainPic");m.src=src;m.alt=cap;m.classList.toggle("lowres",!!small);$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
  if(is3d)mountGuide("petStage",{rotY:-0.2})}
-function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">本站導覽員拉鐵和 Mui 的個人頁，欄位格式與品種頁相同。內容來自家裡的日常紀錄；來源沒寫到的欄位標示「待補」，不猜測。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
+function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">導覽員拉鐵和 Mui 的個人頁，欄位跟品種頁一樣。內容來自家裡的日常紀錄，還沒寫到的欄位標「待補」。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
 function foodList(){const cats=[...new Set(FOODS.map(f=>f.cat))];
- $("#app").innerHTML=`<h1>貓咪不能吃什麼</h1><p class="muted">依危險程度排序。<span class="lv lv3">危急</span> 少量就可能致命，誤食請立刻就醫；<span class="lv lv2">高風險</span> 會造成中毒；<span class="lv lv1">避免</span> 會造成腸胃不適或長期營養問題。</p>${emergencyBox}
+ $("#app").innerHTML=`<h1>貓咪不能吃什麼</h1><p class="muted">依危險程度分成三級：<span class="lv lv3">危急</span> 少量就可能致命，誤食要馬上就醫；<span class="lv lv2">高風險</span> 可能中毒；<span class="lv lv1">避免</span> 可能腸胃不適，或長期下來營養失衡。</p>${emergencyBox}
  ${[3,2,1].map(l=>`<h2>${LV[l]}</h2><div class="grid">${FOODS.filter(f=>f.lv===l).map(foodCard).join("")}</div>`).join("")}
  <h2>依類別</h2>${cats.map(c=>`<p><b>${c}</b>：${FOODS.filter(f=>f.cat===c).map(f=>wl("food:"+f.id)).join("、")}</p>`).join("")}`}
 function food(id){const f=F[id];if(!f)return notFound(id);
  $("#app").innerHTML=`<div class="crumb"><a href="#/food">飲食禁忌</a> › ${esc(f.zh)}</div><h1>${esc(f.zh)}</h1><p><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="tag">${f.cat}</span></p>
  ${f.lv===3?emergencyBox:""}
  ${f.latte?`<div class="latte-tip"><span class="av">${LATTE_SVG}</span><div><b>拉鐵提醒</b><p>${inline(f.latte)}</p></div></div>`:""}
- <h2>為什麼不能吃</h2><p>${inline(f.why)}</p><h2>中毒症狀</h2><p>${inline(f.sym)}</p><h2>劑量與注意</h2><p>${inline(f.amount)}</p><h2>生活中要注意</h2><p>${inline(f.tw)}</p>
+ <h2>為什麼不能吃</h2><p>${inline(f.why)}</p><h2>中毒症狀</h2><p>${inline(f.sym)}</p><h2>劑量與注意事項</h2><p>${inline(f.amount)}</p><h2>生活中要注意</h2><p>${inline(f.tw)}</p>
  <h2>資料來源</h2><ul>${f.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
- <p class="muted" style="font-size:14px">誤食處理：${wl("emergency")}${(IN["food:"+id]||new Set()).size?`　｜　反向連結：${[...IN["food:"+id]].map(x=>wl(x)).join("、")}`:""}</p>${srcView("food:"+id)}`;srcToggle()}
+ <p class="muted" style="font-size:14px">誤食怎麼辦：${wl("emergency")}${(IN["food:"+id]||new Set()).size?`　｜　連到這頁：${[...IN["food:"+id]].map(x=>wl(x)).join("、")}`:""}</p>${srcView("food:"+id)}`;srcToggle()}
 function concept(id){const c=C[id];if(!c)return notFound(id);
- $("#app").innerHTML=`<div class="crumb"><a href="#/concepts">概念</a> › ${c.title}</div><h1>${c.title}</h1><p class="muted">${c.sum}</p>${md(c.body)}<h2>反向連結</h2><p>${[...(IN[id]||[])].map(x=>wl(x)).join("、")||"—"}</p>${srcView(id)}`;srcToggle();
+ $("#app").innerHTML=`<div class="crumb"><a href="#/concepts">概念</a> › ${c.title}</div><h1>${c.title}</h1><p class="muted">${c.sum}</p>${md(c.body)}<h2>連到這頁的頁面</h2><p>${[...(IN[id]||[])].map(x=>wl(x)).join("、")||"—"}</p>${srcView(id)}`;srcToggle();
  const a=location.hash.split("#")[2];if(a)document.getElementById(a)?.scrollIntoView()}
 function concepts(){$("#app").innerHTML=`<h1>概念頁</h1><div class="grid">${CONCEPTS.map(c=>`<a class="food" href="#/c/${c.id}"><h4>${c.title}</h4><p>${c.sum}</p></a>`).join("")}</div>
- <h2>CFA vs TICA 認可對照</h2><div class="tablewrap"><table><tr><th>品種</th><th>CFA</th><th>TICA</th></tr>${BREEDS.map(b=>`<tr><td>${wl(b.id)}</td>${b.rec.map((v,i)=>`<td>${recBadge(v,i)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+ <h2>CFA、TICA 認可對照</h2><div class="tablewrap"><table><tr><th>品種</th><th>CFA</th><th>TICA</th></tr>${BREEDS.map(b=>`<tr><td>${wl(b.id)}</td>${b.rec.map((v,i)=>`<td>${recBadge(v,i)}</td>`).join("")}</tr>`).join("")}</table></div>`}
 function indexmd(){const tr=SCHEMA.pages.filter(p=>p.track);
- $("#app").innerHTML=`<h1>index.md</h1><p class="muted">由 build.py 依 <a href="#/schema">schema.json</a> 自動產生：每個 track:true 的頁面＋一句話描述（desc）。問答功能會先讀這份目錄，找出相關頁面再回答。</p>
+ $("#app").innerHTML=`<h1>index.md</h1><p class="muted">全站目錄，由 build.py 依 <a href="#/schema">schema.json</a> 自動產生，列出每個 track:true 的頁面和一句話描述（desc）。問答會先讀這份目錄，找到相關頁面再回答。</p>
  ${Object.entries(SCHEMA.page_types).map(([k,t])=>{const ps=tr.filter(p=>p.type===k);return ps.length?`<h2>${esc(t.label)}（${ps.length}）</h2><ul>${ps.map(p=>`<li>${wl(p.slug,p.title)} <span class="muted">— ${esc(p.desc)}</span>${p.status==="missing"?` <span class="rec n">待建立</span>`:""}</li>`).join("")}</ul>`:""}).join("")}
  <p><button class="btn" id="srcbtn">檢視 Markdown 原始檔</button> <code class="muted" style="font-size:13px">wiki/index.md</code></p><pre id="src" hidden>${esc(INDEX_MD)}</pre>`;srcToggle()}
-function logmd(){$("#app").innerHTML=`<h1>log.md</h1><p class="muted">每次 ingest／lint 的時間與變更紀錄（同步記錄於 Git commit）。</p><div class="tablewrap"><table><tr><th>時間</th><th>動作</th><th>變更內容</th></tr>${LOG.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td><span class="rec ${r[1]==="ingest"?"y":"q"}">${r[1]}</span></td><td>${inline(r[2])}</td></tr>`).join("")}</table></div>`}
+function logmd(){$("#app").innerHTML=`<h1>log.md</h1><p class="muted">每次 ingest（匯入新來源）和 lint（檢查）的時間與變更內容。Git commit 裡也有同樣的紀錄。</p><div class="tablewrap"><table><tr><th>時間</th><th>動作</th><th>變更內容</th></tr>${LOG.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td><span class="rec ${r[1]==="ingest"?"y":"q"}">${r[1]}</span></td><td>${inline(r[2])}</td></tr>`).join("")}</table></div>`}
 function lint(){const rows=[];
  BREEDS.forEach(b=>{b.rec.forEach((v,i)=>{if(v===null)rows.push(["warn",b.id,`${ASSOC[i]} 認可狀態待查證`])});OUT[b.id].forEach(t=>{if(!href(t))rows.push(["err",b.id,`斷鏈：[[${t}]]`])});if(b.src.length<2)rows.push(["info",b.id,"資料來源少於 2 個"])});
  const PREQ=[["breed","品種"],["origin","出身"],["born","生日"],["size","體型"],["weight","體重"],["coat","毛長"],["colors","毛色"],["eyes","眼睛"],["temper","個性"],["likes","喜歡的東西"],["care","照顧重點"]];
  PETL.forEach(p=>{OUT[p.id].forEach(t=>{if(!href(t))rows.push(["err",p.id,`斷鏈：[[${t}]]`])});const miss=PREQ.filter(([k])=>!has(p[k])).map(x=>x[1]);if(miss.length)rows.push(["warn",p.id,`欄位待補：${miss.join("、")}`])});
  CONCEPTS.forEach(c=>{OUT[c.id].forEach(t=>{if(!href(t))rows.push(["err",c.id,`斷鏈：[[${t}]]`])})});
- FOODS.forEach(f=>{OUT["food:"+f.id].forEach(t=>{if(!href(t))rows.push(["err","food:"+f.id,`斷鏈：[[${t}]]`])});if(f.src.length<2)rows.push(["info","food:"+f.id,"只有 1 個來源，建議再找一個交叉比對"])});
+ FOODS.forEach(f=>{OUT["food:"+f.id].forEach(t=>{if(!href(t))rows.push(["err","food:"+f.id,`斷鏈：[[${t}]]`])});if(f.src.length<2)rows.push(["info","food:"+f.id,"只有 1 個來源，可以再找一個交叉比對"])});
  const req=["zh","en","origin","era","size","weight","coat","colors","temper","care"];let ok=0,tot=0;BREEDS.forEach(b=>{req.forEach(k=>{tot++;if(b[k])ok++});b.rec.forEach(v=>{tot++;if(v!==null)ok++})});
  FOODS.forEach(f=>["why","sym","amount","tw"].forEach(k=>{tot++;if(f[k])ok++}));PETL.forEach(p=>PREQ.forEach(([k])=>{tot++;if(has(p[k]))ok++}));
- rows.forEach(r=>{const m=/^斷鏈：\[\[(.+)\]\]$/.exec(r[2]);if(m&&["proposed","hidden"].includes(SPEC[m[1]]?.status))r[2]+="（schema.json 中為 track:false）"});
- const todo=SCHEMA.pages.filter(p=>p.status==="missing").map(p=>["err",p.slug,"待建立：schema.json 已追蹤（track:true），但 wiki/ 還沒有這個檔案"]);rows.unshift(...todo);
- SCHEMA.pages.forEach(p=>{if(p.status==="hidden")rows.push(["info",p.slug,"未發佈：schema.json 設為 track:false，wiki/ 有檔案但不會出現在網站上"]);if(p.status==="proposed")rows.push(["info",p.slug,`待核准：LLM 提議的新頁面（track:false）${p.proposed_by?`，來源 ${p.proposed_by}`:""}；人類在 schema.json 改成 true 後才會建立`])});
+ rows.forEach(r=>{const m=/^斷鏈：\[\[(.+)\]\]$/.exec(r[2]);if(m&&["proposed","hidden"].includes(SPEC[m[1]]?.status))r[2]+="（schema.json 設為 track:false）"});
+ const todo=SCHEMA.pages.filter(p=>p.status==="missing").map(p=>["err",p.slug,"待建立：schema.json 設為 track:true，但 wiki/ 還沒有這個檔案"]);rows.unshift(...todo);
+ SCHEMA.pages.forEach(p=>{if(p.status==="hidden")rows.push(["info",p.slug,"未發佈：schema.json 設為 track:false，wiki/ 有檔案，但網站上不顯示"]);if(p.status==="proposed")rows.push(["info",p.slug,`新頁面提議：LLM 讀來源時提議的頁面${p.proposed_by?`（來源：${p.proposed_by}）`:""}，目前 track:false，不發佈；改成 true 就會建立`])});
  const col={err:["n","錯誤"],warn:["q","待查證"],info:["y","提示"]};
- $("#app").innerHTML=`<h1>Lint 報告</h1><p class="muted">LLM 定期檢查整個 wiki：必填欄位、斷鏈、待查證欄位、來源數量，產生待辦清單（家裡的貓標示「待補」的欄位也會列入），並比對 <a href="#/schema">schema.json</a>：track:true 但還沒建立的頁面、track:false 的待核准提議。</p>
+ $("#app").innerHTML=`<h1>Lint 報告</h1><p class="muted">Lint 是 wiki 的定期檢查：找出缺漏的必填欄位、斷掉的連結、待查證的資料，以及來源太少的頁面（家裡的貓標「待補」的欄位也算在內）。另外會對照 <a href="#/schema">schema.json</a>，列出 track:true 但還沒建立的頁面，以及 track:false 的新頁面提議。</p>
  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0"><div class="stat"><b>${(ok/tot*100).toFixed(1)}%</b><span>必填欄位完整率</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="err").length}</b><span>錯誤</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="warn").length}</b><span>待查證</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="info").length}</b><span>提示</span></div></div>
  ${rows.map(r=>`<div class="lint-row"><span class="lvl rec ${col[r[0]][0]}">${col[r[0]][1]}</span><div>${wl(r[1])}：${esc(r[2])}</div></div>`).join("")||"<p>沒有問題。</p>"}`}
 // ---- Ingest demo ----
 function ingest(){const d=DEMOS.find(x=>x.id==="fda")||DEMOS[0];
- $("#app").innerHTML=`<h1>來源更新示範</h1><p class="muted">LLM Wiki 的核心：新增一筆來源時，LLM 不是只新增一篇文章，而是讀完來源、抽出主張、找出所有受影響的頁面，逐頁修改並寫入 log。以下用實際新增的 FDA 百合來源，按「下一步」看整個流程（每一步都附實際操作截圖，點圖可放大）。</p>
- <p class="muted" style="font-size:14px;margin-top:-4px">每一步怎麼操作的詳細說明 → <a href="#/howto">新增資料示範</a></p>
+ $("#app").innerHTML=`<h1>來源更新示範</h1><p class="muted">LLM Wiki 的重點：加進一筆新來源時，LLM 不只是多寫一篇文章，而是讀完來源、抽出重點，找出所有相關的頁面逐一更新，最後記進 log.md。下面以實際加入的 FDA 百合來源為例，按「下一步」看完整流程；每一步都附操作截圖，點圖可放大。</p>
+ <p class="muted" style="font-size:14px;margin-top:-4px">想看每一步實際怎麼操作 → <a href="#/howto">新增資料示範</a></p>
  <h2 style="margin-top:8px">${esc(d.title)}</h2><div id="demo"></div>`;run(d)}
 const STEP_SHOTS=[["source","pdf","save"],["flow"],["tick","done","ask"],[],[]];
-function run(d){let s=0;const S=["1. 讀取來源","2. 抽取主張","3. 找出受影響頁面","4. 逐頁修改","5. 寫入 log.md"];
+function run(d){let s=0;const S=["1. 讀取來源","2. 抽出重點","3. 找出相關頁面","4. 逐頁修改","5. 寫入 log.md"];
  const shots=i=>(typeof SHOTS!=="undefined"&&STEP_SHOTS[i]||[]).filter(k=>SHOTS[k]).map(shot).join("");
  const render=()=>{let h=`<div class="steps">${S.map((t,i)=>`<span class="step ${i===s?"on":i<s?"done":""}">${t}</span>`).join("")}</div><div class="fade">`;
-  if(s===0)h+=`<p>來源：<b>${esc(d.source)}</b></p><p class="muted">在網頁上按 Ctrl+P 另存為 PDF，存進 sources/ 資料夾（不可變層：LLM 只讀不改）。</p>${shots(0)}`;
-  if(s>=1)h+=`<h3>從來源抽出的主張</h3><ul class="claims">${d.claims.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>${s===1?shots(1):""}`;
-  if(s>=2)h+=`<h3>受影響的頁面（${d.changes.length}）</h3><div class="tags">${d.changes.map(c=>`<span class="tag">${c.kind}｜${wl(c.page)}</span>`).join("")}</div>${s===2?`<p class="muted">新頁面先寫進 <a href="#/schema">schema.json</a> 成為 PageSpec，track 改成 true 就會建立並發佈：</p>${shots(2)}`:""}`;
+  if(s===0)h+=`<p>來源：<b>${esc(d.source)}</b></p><p class="muted">在網頁上按 Ctrl+P 另存成 PDF，放進 sources/ 資料夾。這裡的檔案放進來就不再修改，LLM 只讀不改。</p>${shots(0)}`;
+  if(s>=1)h+=`<h3>來源裡的重點</h3><ul class="claims">${d.claims.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>${s===1?shots(1):""}`;
+  if(s>=2)h+=`<h3>要更新的頁面（${d.changes.length}）</h3><div class="tags">${d.changes.map(c=>`<span class="tag">${c.kind}｜${wl(c.page)}</span>`).join("")}</div>${s===2?`<p class="muted">新頁面會先在 <a href="#/schema">schema.json</a> 加一筆 PageSpec（頁面設定），track 設為 true 的頁面會建立並發佈：</p>${shots(2)}`:""}`;
   if(s>=3){const list=s===3?d.changes.filter(c=>c.page!=="log.md"):d.changes;h+=`<h3>修改內容</h3>${list.map(c=>`<div class="diff"><div class="h">${c.kind}　${title(c.page)||c.page}</div>${c.diff.map(([k,t])=>`<div class="${k==="+"?"a":"d"}">${k} ${inline(t)}</div>`).join("")}</div>`).join("")}`}
-  if(s===4)h+=`<p><b>完成。</b>一筆來源 → 新增與修改 ${d.changes.length} 個頁面。所有修改都記錄在 ${wl("log.md")} 與 Git commit，可以比較差異或回復。</p>`;
+  if(s===4)h+=`<p><b>完成！</b>一筆來源，共新增、修改了 ${d.changes.length} 個頁面。每次修改都記在 ${wl("log.md")} 和 Git commit 裡，隨時可以比對或還原。</p>`;
   h+=`</div><p>${s>0?`<button class="btn" id="prev">上一步</button> `:""}${s<4?`<button class="btn fill" id="next">下一步</button>`:`<button class="btn" id="again">重新播放</button>`}</p>`;
   $("#demo").innerHTML=h;document.querySelectorAll("#demo [data-zoom]").forEach(b=>b.onclick=()=>zoom(b.dataset.zoom));$("#next")&&($("#next").onclick=()=>{s++;render()});$("#prev")&&($("#prev").onclick=()=>{s--;render()});$("#again")&&($("#again").onclick=()=>{s=0;render()})};render()}
 // ---- Q&A ----
-const V="本大哥查了 <a href=\"#/index\">index.md</a>：";
+const V="我翻了一下 <a href=\"#/index\">index.md</a>：";
 function petAns(p,q){const me=p.id==="latte",name=me?"我":esc(p.zh),ref=`<p class="muted">參考頁面：${wl(p.id)}</p>`;
- if(/喜歡|愛|興趣|最愛/.test(q))return has(p.likes)?{v:me?"問本大哥喜歡什麼？我查了自己的頁面：":`本大哥查了 ${esc(p.zh)} 的頁面：`,h:`<p>${name}喜歡的東西：</p><ul>${p.likes.filter(has).map(x=>`<li>${inline(x)}</li>`).join("")}</ul>${ref}`}
-  :{v:"這題本大哥不亂猜：",h:`<p>${esc(p.zh)} 喜歡什麼，家裡的紀錄還沒寫到（${pend}）。等新的來源 ingest 進來，${wl(p.id)} 這頁就會更新。</p>`};
- if(/健康|生病|病|手術|醫生|看醫/.test(q))return{v:me?"我的健康紀錄在這裡（本大哥不是獸醫喔）：":`${esc(p.zh)} 的健康紀錄（本大哥不是獸醫喔）：`,h:`<ul>${p.health.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul><p class="muted">這裡只記錄發生過的事，不做診斷；身體有狀況請找獸醫。</p>${ref}`};
- return{v:me?"問的就是本大哥本人：":`本大哥介紹一下 ${esc(p.zh)}：`,h:`<p><b>${esc(p.zh)}</b>${has(p.role)?`：${inline(p.role)}`:""}。${[p.colors,p.coat,p.eyes].filter(has).map(esc).join("、")}${[p.colors,p.coat,p.eyes].some(has)?"。":""}</p>${has(p.temper)?`<p>個性：${inline(p.temper)}</p>`:""}${has(p.likes)?`<p>喜歡：${p.likes.filter(has).map(inline).join("、")}</p>`:""}${ref}`}}
+ if(/喜歡|愛|興趣|最愛/.test(q))return has(p.likes)?{v:me?"問我喜歡什麼？那可多了：":`${esc(p.zh)} 喜歡的東西，我幫你查了：`,h:`<p>${name}喜歡的東西：</p><ul>${p.likes.filter(has).map(x=>`<li>${inline(x)}</li>`).join("")}</ul>${ref}`}
+  :{v:"這題我不亂猜：",h:`<p>家裡的紀錄還沒寫到 ${esc(p.zh)} 喜歡什麼（${pend}）。之後有新紀錄匯入，${wl(p.id)} 這頁就會補上。</p>`};
+ if(/健康|生病|病|手術|醫生|看醫/.test(q))return{v:me?"我的健康紀錄在這裡，不過我不是獸醫喔：":`這是 ${esc(p.zh)} 的健康紀錄，不過我不是獸醫喔：`,h:`<ul>${p.health.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul><p class="muted">這裡只記錄發生過的事，不是診斷。</p>${ref}`};
+ return{v:me?"問我就對了，本大哥本人在此：":`我來介紹一下 ${esc(p.zh)}：`,h:`<p><b>${esc(p.zh)}</b>${has(p.role)?`：${inline(p.role)}`:""}。${[p.colors,p.coat,p.eyes].filter(has).map(esc).join("、")}${[p.colors,p.coat,p.eyes].some(has)?"。":""}</p>${has(p.temper)?`<p>個性：${inline(p.temper)}</p>`:""}${has(p.likes)?`<p>喜歡：${p.likes.filter(has).map(inline).join("、")}</p>`:""}${ref}`}}
 function diarrheaAns(pets){const who=pets.find(p=>p.id!=="latte")||pets[0];
- return{v:who&&who.id!=="latte"?`${esc(who.zh)} 的事本大哥知道一點，不過我不是獸醫：`:"本大哥不是獸醫，先說清楚：",
-  h:`<p>拉肚子的原因很多（吃的東西、壓力、寄生蟲、腸胃疾病…），wiki 沒辦法判斷原因，<b>也不做診斷</b>。</p><p>如果拉肚子持續超過一兩天、反覆發生、便便帶血，或同時嘔吐、沒精神、不吃東西，請<b>帶去給獸醫檢查</b>。</p>${who?`<p>${wl(who.id)} 的健康紀錄：${who.health.map(x=>x===TBD?pend:inline(x)).join("；")}。</p>`:""}${F.milk?`<p>飲食上可以先確認的一件事：多數成貓消化不了乳糖，人喝的牛奶會讓貓拉肚子 → ${wl("food:milk")}</p>`:""}<p class="muted">參考頁面：${[...(who?[wl(who.id)]:[]),...(F.milk?[wl("food:milk")]:[]),wl("emergency")].join("、")}</p>`}}
+ return{v:who&&who.id!=="latte"?`${esc(who.zh)} 的事我知道一些，不過我不是獸醫：`:"先說好，我不是獸醫喔：",
+  h:`<p>拉肚子的原因很多，像是吃的東西、壓力、寄生蟲或腸胃疾病，光看這裡沒辦法判斷是哪一種。</p><p>拉了一兩天還沒好、反覆發生、便便帶血，或同時有嘔吐、沒精神、不吃東西的情況，就該<b>帶去給獸醫看</b>了。</p>${who?`<p>${wl(who.id)} 的健康紀錄：${who.health.map(x=>x===TBD?pend:inline(x)).join("；")}。</p>`:""}${F.milk?`<p>另外，多數成貓消化不了乳糖，人喝的牛奶容易讓貓拉肚子 → ${wl("food:milk")}</p>`:""}<p class="muted">參考頁面：${[...(who?[wl(who.id)]:[]),...(F.milk?[wl("food:milk")]:[]),wl("emergency")].join("、")}</p>`}}
 function ask(q){q=q.trim();if(!q)return null;const ql=q.toLowerCase();
  const pets=PETL.filter(p=>[p.zh,p.en,...(p.alias||[])].some(n=>n&&ql.includes(n.toLowerCase())));
  const hitsF=FOODS.filter(f=>f.zh.split(/[、（）／]/).some(w=>w.length>=2&&q.includes(w.replace(/[（）]/g,"")))||(f.id==="acetaminophen"&&/普拿疼|止痛|退燒/.test(q))||(f.id==="chocolate"&&/奶茶|咖啡|茶/.test(q))||(f.id==="allium"&&/蔥|蒜|韭/.test(q))||(f.id==="milk"&&/奶/.test(q)&&!/奶茶/.test(q))||(f.id==="raw-fish"&&/生魚/.test(q))||(f.id==="lily"&&/花/.test(q)));
- if(hitsF.length)return{v:V,h:hitsF.slice(0,3).map(f=>`<p><b>${esc(f.zh)}</b>：<span class="lv lv${f.lv}">${LV[f.lv]}</span> ${f.lv>=2?"不能給貓吃。":"建議避免。"}${inline(f.why)}</p><p class="muted">症狀：${esc(f.sym)}</p>${f.latte?`<div class="latte-tip"><span class="av">${LATTE_SVG}</span><div><b>拉鐵提醒</b><p>${inline(f.latte)}</p></div></div>`:""}`).join("")+`<p class="muted">參考頁面：${hitsF.slice(0,3).map(f=>wl("food:"+f.id)).join("、")}、${wl("emergency")}</p>`};
+ if(hitsF.length)return{v:V,h:hitsF.slice(0,3).map(f=>`<p><b>${esc(f.zh)}</b>：<span class="lv lv${f.lv}">${LV[f.lv]}</span> ${f.lv>=2?"不能給貓吃。":"最好別給貓吃。"}${inline(f.why)}</p><p class="muted">症狀：${esc(f.sym)}</p>${f.latte?`<div class="latte-tip"><span class="av">${LATTE_SVG}</span><div><b>拉鐵提醒</b><p>${inline(f.latte)}</p></div></div>`:""}`).join("")+`<p class="muted">參考頁面：${hitsF.slice(0,3).map(f=>wl("food:"+f.id)).join("、")}、${wl("emergency")}</p>`};
  if(/拉肚子|腹瀉|軟便|拉稀/.test(q))return diarrheaAns(pets);
  if(pets.length)return petAns(pets[0],q);
- if(/能吃|可以吃|不能吃|禁忌|有毒|中毒/.test(q))return{v:V,h:`<p>貓咪最危險的是：${FOODS.filter(f=>f.lv===3).map(f=>wl("food:"+f.id)).join("、")}（少量就可能致命），其次是 ${FOODS.filter(f=>f.lv===2).map(f=>wl("food:"+f.id)).join("、")}。</p><p class="muted">完整清單：<a href="#/food">飲食禁忌</a>。如果問的食物不在清單裡，代表 wiki 還沒收錄，請先問獸醫。</p>`};
+ if(/能吃|可以吃|不能吃|禁忌|有毒|中毒/.test(q))return{v:V,h:`<p>最危險的是 ${FOODS.filter(f=>f.lv===3).map(f=>wl("food:"+f.id)).join("、")}，少量就可能致命；其次是 ${FOODS.filter(f=>f.lv===2).map(f=>wl("food:"+f.id)).join("、")}。</p><p class="muted">完整清單在<a href="#/food">飲食禁忌</a>。清單裡沒有的食物，只代表這裡還沒收錄；不確定能不能吃，問獸醫最保險。</p>`};
  const direct=BREEDS.filter(b=>q.includes(b.zh.replace(/貓$/,""))||b.alias.some(a=>q.includes(a.split("（")[0]))||q.toLowerCase().includes(b.en.toLowerCase()));
  if(direct.length>=2){const[a,b]=direct;return{v:V,h:`<div class="tablewrap"><table><tr><th></th><th>${wl(a.id)}</th><th>${wl(b.id)}</th></tr>${[["體重","weight"],["毛質","coat"],["性格","temper"],["照顧","care"]].map(([l,k])=>`<tr><th>${l}</th><td>${esc(a[k])}</td><td>${esc(b[k])}</td></tr>`).join("")}<tr><th>協會認可</th><td>${a.rec.map(recBadge).join(" ")}</td><td>${b.rec.map(recBadge).join(" ")}</td></tr><tr><th>疾病</th><td>${a.health.map(inline).join("<br>")}</td><td>${b.health.map(inline).join("<br>")}</td></tr></table></div><p class="muted">參考頁面：${wl(a.id)}、${wl(b.id)}</p>`}}
  if(direct.length===1){const b=direct[0];return{v:V,h:`<p><b>${b.zh}（${b.en}）</b>原產於${esc(b.origin)}。${esc(b.size)}，體重${esc(b.weight)}。</p><p>性格：${esc(b.temper)}</p><p>照顧：${esc(b.care)}</p><p>要注意：${b.health.map(inline).join("；")}。</p><p>協會認可：${b.rec.map(recBadge).join(" ")}</p><p class="muted">參考頁面：${wl(b.id)}</p>`}}
@@ -504,31 +504,31 @@ function ask(q){q=q.trim();if(!q)return null;const ql=q.toLowerCase();
  let terms=[];for(const[k,v]of Object.entries(KEY))if(q.includes(k))terms.push(...v);
  const score=b=>terms.reduce((s,k)=>s+((b.temper+b.size+b.coat+b.care+b.health.join()).toLowerCase().includes(k)?1:0),0);
  const top=BREEDS.map(b=>[b,score(b)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
- if(!top.length)return{v:"嗯……本大哥翻遍 index.md 也沒找到。",h:`<p>wiki 裡目前找不到相關資料。這個問題會被記錄下來，作為下一次 ingest 的資料蒐集方向。</p>`};
+ if(!top.length)return{v:"嗯……我把 index.md 翻遍了，還是找不到。",h:`<p>wiki 裡目前沒有相關資料。換個問法，或點上面的範例問題試試看。</p>`};
  return{v:V,h:`<p>找到 ${top.length} 個相關頁面：</p><ul>${top.map(([b])=>`<li>${wl(b.id)}：${esc(b.temper)}</li>`).join("")}</ul>`}}
 function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),...(P.mui?["Mui 為什麼常拉肚子？"]:[]),"貓可以吃洋蔥嗎？","貓可以喝奶茶嗎？","貓不能吃什麼？","哪些貓適合住公寓？","布偶貓和緬因貓差在哪？","曼赤肯"];
- $("#app").innerHTML=`<h1>問答：問拉鐵</h1><p class="muted">由拉鐵回答。流程：讀 <a href="#/index">index.md</a> → 找出相關頁面 → 根據頁面內容回答，並附上 wiki 連結。<br>目前 demo 版在瀏覽器端做檢索與範本回答；串接 LLM API 的後端開發中。</p>
+ $("#app").innerHTML=`<h1>問拉鐵</h1><p class="muted">拉鐵會先讀 <a href="#/index">index.md</a>，找出相關頁面，再根據頁面內容回答，並附上連結。<br>目前是示範版：在瀏覽器裡比對關鍵字、套用回答範本；串接 LLM API 的版本還在開發中。</p>
  <form class="ask" id="af"><input id="aq" placeholder="例如：貓可以吃洋蔥嗎？"><button class="btn fill">提問</button></form><div class="examples">${ex.map(e=>`<button class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
- <div class="chat">${stage("askStage")}<div><div class="who">${meAv("sm")}拉鐵</div><div class="answer" id="ans"><p class="voice">問我吧！</p><p>本大哥會先翻 <a href="#/index">index.md</a>，找出相關頁面再回答，答案都附連結。</p></div></div></div>`;
+ <div class="chat">${stage("askStage")}<div><div class="who">${meAv("sm")}拉鐵</div><div class="answer" id="ans"><p class="voice">問我吧！</p><p>吃的、品種、我們家的貓都可以問。我會先翻 <a href="#/index">index.md</a>，回答都附上頁面連結。</p></div></div></div>`;
  const h3d=mountGuide("askStage",{rotY:-0.25,label:"3D 拉鐵：點一下他會跳"});
  const go=q=>{$("#aq").value=q;const r=ask(q);if(!r)return;$("#ans").innerHTML=`<div class="fade"><p class="voice">${r.v}</p>${r.h}</div>`;h3d&&h3d.jump()};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML frontmatter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可拖曳、點了會跳＋說話）",1],["家裡的貓：拉鐵、Mui 個人頁（與品種頁同一套欄位，未知欄位標示待補）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片（本人照＋與拉鐵的合照）",1],["拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端",0],["每頁與原始資料人工比對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端",0],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
- $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：以 LLM Wiki 打造貓咪品種與照護知識庫</b><br><span class="muted">政大 資科三 劉昭緯 · 生成式 AI：文字與圖像生成的原理與實務 期末專案</span></p>
- <h2>動機</h2><p>貓咪品種資料分散在各大貓協會、維基百科與寵物網站，說法不一、中文資料少；飼主常問的「貓可以吃這個嗎？」答案也散落各處。</p>
- <h2>範圍調整</h2><p>原本規劃收錄全球 70–100 個品種，依助教建議，首版改為：<b>台灣常見 8 個品種 × CFA、TICA 兩個協會</b>，加上飼主最需要的<b>飲食禁忌</b>，並把重點放在展示「新增一筆來源後，頁面如何被更新」。</p>
- <h2>主角：拉鐵</h2><p>網站由家裡的貓大哥<b>拉鐵</b>（灰白雙色、半長毛、綠眼）帶路：首頁的 3D 拉鐵是用 Three.js 以球體、圓錐程序化建模，可以拖曳旋轉，點他會跳起來說話；問答由他回答，飲食禁忌每一項都有一句「拉鐵提醒」。拉鐵和 Mui 也有自己的個人頁，欄位格式與品種頁相同，示範同一套 wiki schema 也能套用到自家的貓。</p>
- <h2>做法：LLM Wiki 三層架構</h2><div class="tablewrap"><table><tr><th>層</th><th>內容</th><th>誰負責</th></tr><tr><td><b>sources/</b></td><td>原始來源（公開資料；家裡的日常紀錄放 sources/private/，不進 Git），不可變</td><td>人類放入，LLM 只讀不改</td></tr><tr><td><b>wiki/</b></td><td>每頁一個 Markdown 檔：YAML front matter＋本文，用 [[slug]] 互相連結；index.md 自動產生、log.md 記錄每次變更</td><td>LLM 撰寫與維護</td></tr><tr><td><b>schema.json</b></td><td>規則、頁面類型欄位、PageSpec 清單：track:true 才發佈；LLM 以 track:false 提議新頁面，人類核准（<a href="#/schema">看 Schema</a>）</td><td>人類管理</td></tr></table></div><p>網站由 <code>python build.py</code> 產生：讀 schema.json → 載入每個 track:true 頁面的 wiki 檔 → 檢查欄位與斷鏈 → 重建 index.md → 輸出單一 HTML 檔。三個操作：</p><div class="tablewrap"><table><tr><th>操作</th><th>說明</th></tr><tr><td><b>Ingest</b></td><td>讀入新來源 → 抽取主張 → 找出受影響頁面 → 逐頁修改 → 寫入 log.md（<a href="#/ingest">示範</a>）</td></tr><tr><td><b>Query</b></td><td>先讀 index.md 找出相關頁面，再根據頁面回答並附連結（<a href="#/ask">試試看</a>）</td></tr><tr><td><b>Lint</b></td><td>檢查缺漏欄位、斷鏈、待查證、來源不足（<a href="#/lint">報告</a>）</td></tr></table></div>
+ $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">政大 資科三 劉昭緯 · 「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
+ <h2>動機</h2><p>貓咪品種的資料散在各貓協會、維基百科和寵物網站，說法不一，中文資料又少；飼主最常問的「貓可以吃這個嗎？」，答案也東一篇、西一篇。</p>
+ <h2>範圍調整</h2><p>原本打算收錄全球 70–100 個品種。依助教建議，第一版縮小成<b>台灣常見的 8 個品種</b>，對照 <b>CFA、TICA</b> 兩個協會，再加上飼主最需要的<b>飲食禁忌</b>；重點放在示範「新增一筆來源後，頁面怎麼跟著更新」。</p>
+ <h2>主角：拉鐵</h2><p>帶路的是家裡的貓大哥<b>拉鐵</b>（灰白雙色、半長毛、綠眼睛）。首頁的 3D 拉鐵用 Three.js 以球體和圓錐組成，可以拖曳旋轉，點他會跳起來說話。問答由他回答，每項飲食禁忌也附一句「拉鐵提醒」。拉鐵和 Mui 還有自己的個人頁，欄位跟品種頁一樣，說明同一套 wiki schema 也能用在自家的貓身上。</p>
+ <h2>做法：LLM Wiki 三層架構</h2><div class="tablewrap"><table><tr><th>層</th><th>內容</th><th>誰負責</th></tr><tr><td><b>sources/</b></td><td>原始資料：公開來源存成 PDF；家裡的日常紀錄放 sources/private/，不進 Git。放進來就不再修改</td><td>人放入，LLM 只讀不改</td></tr><tr><td><b>wiki/</b></td><td>每頁一個 Markdown 檔：YAML front matter＋本文，用 [[slug]] 互相連結；index.md 自動產生，log.md 記錄每次變更</td><td>LLM 撰寫和維護</td></tr><tr><td><b>schema.json</b></td><td>規則、各頁面類型的欄位，以及 PageSpec（每頁一筆設定）：track:true 的頁面會發佈，track:false 的不發佈；LLM 提議的新頁面先設為 track:false（<a href="#/schema">看 Schema</a>）</td><td>人決定要收錄哪些頁面</td></tr></table></div><p>網站用 <code>python build.py</code> 產生：讀 schema.json → 載入 track:true 頁面的 wiki 檔 → 檢查欄位和斷鏈 → 重建 index.md → 輸出成單一 HTML 檔。平常的維護分成三種操作：</p><div class="tablewrap"><table><tr><th>操作</th><th>說明</th></tr><tr><td><b>Ingest</b></td><td>匯入新來源：讀來源 → 抽出重點 → 找出相關頁面 → 逐頁修改 → 寫入 log.md（<a href="#/ingest">示範</a>）</td></tr><tr><td><b>Query</b></td><td>問答：先讀 index.md 找出相關頁面，再根據頁面內容回答並附連結（<a href="#/ask">試試看</a>）</td></tr><tr><td><b>Lint</b></td><td>定期檢查：找出缺漏的欄位、斷鏈、待查證的資料和來源不足的頁面（<a href="#/lint">報告</a>）</td></tr></table></div>
  <h2>目前進度：約 ${pct}%</h2><div class="prog"><i style="width:${pct}%"></i></div><ul class="check">${done.map(([t,v])=>`<li>${v===1?"✅":v>0?"🟡":"⬜"} ${esc(t)}</li>`).join("")}</ul>
- <h2>評估方式</h2><p>必填欄位完整率、Lint 問題數量的下降、每次 ingest 正確更新的頁面比例、隨機抽頁與原始資料比對的正確率。</p>`}
+ <h2>評估方式</h2><p>必填欄位完整率、Lint 問題數是否持續減少、每次 ingest 正確更新的頁面比例，以及隨機抽頁與原始資料比對的正確率。</p>`}
 function schemaPage(){const S=SCHEMA,T=S.page_types,prop=S.pages.filter(p=>p.status==="proposed");
- const st={ok:["y","✓"],missing:["n","✓ 待建立"],proposed:["q","✗ 待核准"],hidden:["n","✗ 未發佈"]};
+ const st={ok:["y","✓"],missing:["n","✓ 待建立"],proposed:["q","✗ 提議・未發佈"],hidden:["n","✗ 未發佈"]};
  const layer=(n,t,d)=>`<div class="food"><span class="tag">第 ${n} 層</span><h4>${t}</h4><p>${d}</p></div>`;
- $("#app").innerHTML=`<h1>Schema：三層架構</h1><p class="muted">參考 Karpathy 的 LLM Wiki，把資料分成三層。網站是 <code>python build.py</code> 依 schema.json 從 wiki/ 產生的。</p>
- <div class="grid">${layer(1,"sources/　原始來源","不可變：人類放入，LLM 只讀不改。公開來源放 sources/；家裡的日常紀錄放 sources/private/，不進 Git。")}${layer(2,"wiki/　Markdown 頁面","LLM 撰寫與維護，人類只讀。每頁一個 .md：YAML front matter（欄位見下方 page_types）＋本文，用 [[slug]] 互相連結；index.md 自動產生，log.md 記錄每次變更。")}${layer(3,"schema.json　治理層","人類唯一要改的檔案：規則、頁面類型、PageSpec 清單。track:true＝這頁要存在並發佈；LLM 只能用 track:false 提議新頁面，人類改成 true 才算核准。")}</div>
- <h2>流程</h2><ol><li>新來源放進 sources/。</li><li>LLM ingest：更新 wiki/ 相關頁面、在 log.md 加一列；需要新頁面時，在 schema.json 加一筆 track:false 的 PageSpec。</li><li>人類審核：把 track 改成 true（核准），或改成 false 讓頁面下架。</li><li>LLM 建立已核准的頁面；<code>python build.py</code> 讀 schema → 載入 track:true 頁面 → 檢查欄位 → 重建 index.md 與網站。</li><li><a href="#/lint">Lint</a> 列出斷鏈、待建立、待核准。</li></ol>
- ${prop.length?`<div class="note"><b>待核准（${prop.length}）</b>：LLM 根據新來源提議了下列頁面，目前 track:false，網站上還看不到；人類在 schema.json 改成 true 才會建立。<ul>${prop.map(p=>`<li><b>${esc(p.title)}</b> <code>${esc(p.slug)}</code>${p.proposed_by?` <span class="muted">— 提議來源：${esc(p.proposed_by)}</span>`:""}</li>`).join("")}</ul></div>`:""}
+ $("#app").innerHTML=`<h1>Schema：三層架構</h1><p class="muted">參考 Karpathy 的 LLM Wiki，資料分成三層。網站由 <code>python build.py</code> 依照 schema.json，把 wiki/ 裡的頁面組成。</p>
+ <div class="grid">${layer(1,"sources/　原始來源","放進來就不再修改，LLM 只讀不改。公開來源放 sources/；家裡的日常紀錄放 sources/private/，不進 Git。")}${layer(2,"wiki/　Markdown 頁面","由 LLM 撰寫和維護。每頁一個 .md 檔，開頭是 YAML front matter（欄位見下方 page_types），接著是本文，用 [[slug]] 互相連結。index.md 是自動產生的目錄，log.md 記錄每次變更。")}${layer(3,"schema.json　頁面清單與規則","記錄規則、頁面類型和 PageSpec（每頁一筆設定）。track:true 的頁面會發佈，track:false 的不發佈；LLM 提議的新頁面會先以 track:false 加進來。")}</div>
+ <h2>流程</h2><ol><li>新來源放進 sources/。</li><li>LLM 做 ingest：更新 wiki/ 裡的相關頁面，在 log.md 加一列紀錄；需要新頁面時，在 schema.json 加一筆 track:false 的 PageSpec。</li><li>決定要收錄的頁面：把 track 改成 true；想下架的頁面改成 false。</li><li>LLM 撰寫 track:true 但還沒有檔案的頁面；接著 <code>python build.py</code> 讀 schema → 載入 track:true 的頁面 → 檢查欄位 → 重建 index.md 和網站。</li><li><a href="#/lint">Lint</a> 列出斷鏈、待建立的頁面和 track:false 的新頁面提議。</li></ol>
+ ${prop.length?`<div class="note"><b>新頁面提議（${prop.length}）</b>：LLM 讀新來源時提議了下列頁面。目前是 track:false，不會發佈；改成 true 就會建立。<ul>${prop.map(p=>`<li><b>${esc(p.title)}</b> <code>${esc(p.slug)}</code>${p.proposed_by?` <span class="muted">— 提議來源：${esc(p.proposed_by)}</span>`:""}</li>`).join("")}</ul></div>`:""}
  <h2>PageSpec（${S.pages.length} 筆，其中 track:true ${S.pages.filter(p=>p.track).length} 筆）</h2><div class="tablewrap"><table><tr><th>slug</th><th>type</th><th>title</th><th>desc</th><th>track</th></tr>${S.pages.map(p=>`<tr><td>${p.status==="ok"?wl(p.slug,p.slug):`<code>${esc(p.slug)}</code>`}</td><td>${esc(p.type)}</td><td>${esc(p.title)}</td><td>${esc(p.desc)}${p.proposed_by?`<br><span class="muted" style="font-size:12px">提議來源：${esc(p.proposed_by)}</span>`:""}</td><td style="white-space:nowrap"><span class="rec ${(st[p.status]||st.proposed)[0]}">${(st[p.status]||st.proposed)[1]}</span></td></tr>`).join("")}</table></div>
  <h2>頁面類型（page_types）</h2><div class="tablewrap"><table><tr><th>type</th><th>檔案位置</th><th>欄位</th></tr>${Object.entries(T).map(([k,t])=>`<tr><td><b>${esc(k)}</b><br><span class="muted">${esc(t.label)}</span></td><td><code>wiki/${esc(t.dir)}/&lt;id&gt;.md</code></td><td>${[...S.common_fields,...t.fields.filter(f=>!S.common_fields.includes(f))].map(esc).join("、")}${t.notes?`<br><span class="muted" style="font-size:12px">${esc(t.notes)}</span>`:""}</td></tr>`).join("")}</table></div>
  <h2>規則（rules）</h2><ul>${Object.entries(S.rules).map(([k,v])=>`<li><b>${esc(k)}</b>：${esc(v)}</li>`).join("")}</ul>`}
@@ -539,9 +539,9 @@ const SHOTS={
  source:["/*IMG:howto/1_source.jpg*/",1100,377,"FDA 原文頁面：網址是 fda.gov（政府網站），右側標示 Content current as of 09/16/2021"],
  pdf:["/*IMG:howto/2_print_pdf.jpg*/",1100,723,"Ctrl+P 列印畫面：目的地「另存為 PDF」、頁面「全部」、配置「直向」，按「儲存」",820],
  save:["/*IMG:howto/3_save_sources.jpg*/",940,590,"存檔視窗切到 meowpedia/sources/（裡面的 private/ 放家裡的資料，不上傳 GitHub）",720],
- flow:["/*IMG:howto/4_flow.jpg*/",415,460,"LLM 在對話中說明的 ingest 五個步驟"],
+ flow:["/*IMG:howto/4_flow.jpg*/",415,460,"LLM 在對話中說明 ingest 的五個步驟"],
  tick:["/*IMG:howto/5_schema_tick.jpg*/",1100,166,"在 schema.json 把 \"track\": false 改成 true：打 t 時 VS Code 會跳出 true，按 Enter 選取"],
- done:["/*IMG:howto/6_approved.jpg*/",1080,125,"改完的樣子：true＝核准、要建立這頁；還是 false 的就是尚未核准"],
+ done:["/*IMG:howto/6_approved.jpg*/",1080,125,"改完的樣子：true 的頁面會建立並發佈，false 的不發佈"],
  ask:["/*IMG:howto/7_request.jpg*/",392,50,"存檔後在對話框告訴 LLM"]};
 const shot=k=>{const[src,w,h,cap,max]=SHOTS[k];return src.startsWith("data:")?`<figure class="shot"><button type="button" data-zoom="${k}" aria-label="放大圖片：${esc(cap)}"><img src="${src}" width="${w}" height="${h}"${max?` style="width:${max}px"`:""} alt="${esc(cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}・點圖放大</figcaption></figure>`:""};
 function zoom(k){const[src,,,cap]=SHOTS[k];closeZoom();const d=document.createElement("div");d.className="lb";d.id="lb";d.setAttribute("role","dialog");d.setAttribute("aria-label",cap);
@@ -551,71 +551,71 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
 const K=(...k)=>k.map(x=>`<kbd>${esc(x)}</kbd>`).join("+");
 function howto(){const props=SCHEMA.pages.filter(p=>p.proposed_by===HOWTO_SRC),yes=props.filter(p=>p.track);
  const file=p=>`wiki/${SCHEMA.page_types[p.type]?.dir||"?"}/${p.slug.replace(/^food:/,"")}.md`;
- const badge=p=>!p.track?`<span class="rec q">✗ 待核准</span>`:p.status==="ok"?`<span class="rec y">✓ 已發佈</span>`:`<span class="rec q">✓ 已核准・待建立</span>`;
+ const badge=p=>!p.track?`<span class="rec q">✗ 不發佈</span>`:p.status==="ok"?`<span class="rec y">✓ 已發佈</span>`:`<span class="rec q">✓ 待建立</span>`;
  const card=p=>`<div class="prop${p.track?"":" off"}">${badge(p)} <span class="muted" style="font-size:12px">${esc(SCHEMA.page_types[p.type]?.label||p.type)}</span><h4>${p.track?wl(p.slug,p.title):esc(p.title)}</h4><p>${esc(p.desc)}</p><code>${esc(p.slug)}</code></div>`;
  const result=[...yes.map(p=>p.slug),"food:lily"];
  const row=LOG.find(r=>r.join(" ").includes("FDA"));
  const step=(n,t,body,who="")=>`<section class="hstep" id="step${n}"><div class="hnum">${n}</div><div><h2>${t}${who?`<small>${who}</small>`:""}</h2>${body}</div></section>`;
  const ol=items=>`<ol class="sub">${items.map(x=>`<li>${x}</li>`).join("")}</ol>`;
- const fields=[["slug","頁面代號，也是 [[連結]] 用的名字；飲食禁忌加 food: 前綴","food:gloriosa"],["type","頁面類型，決定檔案放哪、要有哪些欄位","food、concept、breed、pet"],["title","頁面標題","嘉蘭（火焰百合）"],["desc","一句話描述，會出現在 index.md","根與塊莖的毒素…"],["track","true＝要建立並發佈；false＝只是提議，網站上看不到","false → true"],["proposed_by","是哪一份來源建議新增這頁（LLM 填）",HOWTO_SRC]];
- $("#app").innerHTML=`<h1>新增資料示範</h1><p class="muted" style="margin-top:0">以一筆 FDA 來源為例：從找來源、存 PDF、核准，到網站更新。照著做就能重現。</p>
- <p>喵基百科分成三層：<b>sources/</b> 放原始來源（放進來就不再改）、<b>wiki/</b> 是 LLM 撰寫的 Markdown 頁面、<b>schema.json</b> 是人類管理的頁面清單（<code>track: true</code> 的頁面才會發佈）。這一頁用實際操作的截圖，一步一步示範怎麼新增一筆來源，範例是美國 FDA 的衛教文章〈Lovely Lilies and Curious Cats: A Dangerous Combination〉。<a href="#/ingest">來源更新示範</a>是動畫模擬；這裡是真實的操作畫面。</p>
- <div class="latte-tip"><span class="av">${LATTE_SVG}</span><div><b>拉鐵說</b><p>百合是本大哥最怕的花。這次新增的來源就在講它，跟著我一步一步做。</p></div></div>
+ const fields=[["slug","頁面代號，[[連結]] 就是用這個名字；飲食禁忌要加 food: 前綴","food:gloriosa"],["type","頁面類型，決定檔案放哪、要有哪些欄位","food、concept、breed、pet"],["title","頁面標題","嘉蘭（火焰百合）"],["desc","一句話描述，會出現在 index.md","根與塊莖的毒素…"],["track","true＝建立並發佈；false＝不發佈","false → true"],["proposed_by","提議這頁的來源檔（LLM 會填）",HOWTO_SRC]];
+ $("#app").innerHTML=`<h1>新增資料示範</h1><p class="muted" style="margin-top:0">以一筆 FDA 來源為例，從找來源、存成 PDF、選定要收錄的頁面，一路到網站更新。照著做就能重現。</p>
+ <p>喵基百科分成三層：<b>sources/</b> 放原始來源，放進來就不再修改；<b>wiki/</b> 是 LLM 寫的 Markdown 頁面；<b>schema.json</b> 是頁面清單，<code>track: true</code> 的頁面會發佈，<code>false</code> 的不發佈。這頁用實際操作的截圖，一步步示範怎麼新增一筆來源，範例是美國 FDA 的衛教文章〈Lovely Lilies and Curious Cats: A Dangerous Combination〉。<a href="#/ingest">來源更新示範</a>是動畫版的流程，這裡則是實際的操作畫面。</p>
+ <div class="latte-tip"><span class="av">${LATTE_SVG}</span><div><b>拉鐵說</b><p>百合是本大哥最怕的花，這次的來源剛好在講它。跟著我一步步來！</p></div></div>
  <div class="roles"><div class="role"><h4><span class="rec q">人</span>負責的事</h4><ul><li>找可信的來源，存成 PDF 放進 <code>sources/</code></li><li>在 <code>schema.json</code> 決定哪些頁面要收錄（把 <code>track</code> 改成 <code>true</code>）</li><li>最後檢查網站、commit、push</li></ul></div>
- <div class="role"><h4><span class="rec y">LLM</span>負責的事</h4><ul><li>讀來源、對照現有 wiki、提出新頁面（<code>track: false</code> 的 PageSpec）</li><li>撰寫／修改 <code>wiki/*.md</code>，更新 log.md，執行 <code>python build.py</code></li></ul></div></div>
- <p class="muted" style="font-size:14px">需要的工具：瀏覽器（Chrome 或 Edge）、VS Code、Python 3（不用另外安裝套件）、可以讀寫專案資料夾的 LLM 助手。快捷鍵以 Windows 為準，Mac 把 ${K("Ctrl")} 換成 ${K("⌘")}。</p>
+ <div class="role"><h4><span class="rec y">LLM</span>負責的事</h4><ul><li>讀來源、對照現有 wiki；需要新頁面時，先加一筆 <code>track: false</code> 的 PageSpec</li><li>撰寫／修改 <code>wiki/*.md</code>，更新 log.md，執行 <code>python build.py</code></li></ul></div></div>
+ <p class="muted" style="font-size:14px">需要的工具：瀏覽器（Chrome 或 Edge）、VS Code、Python 3（不用另外裝套件），以及能讀寫專案資料夾的 LLM 助手。快捷鍵以 Windows 為準，Mac 請把 ${K("Ctrl")} 換成 ${K("⌘")}。</p>
  <div class="hsteps">
- ${step(1,"找來源",`<p>醫療相關內容一定要有<b>可公開查證</b>的來源。判斷方法：</p>${ol([
+ ${step(1,"找來源",`<p>跟健康有關的內容，一定要找<b>公開、查得到</b>的來源。怎麼判斷：</p>${ol([
   `<b>看是誰發布的</b>：優先選政府機關、獸醫學院、動物保護組織的官方網站（例如 FDA、ASPCA、Cornell 獸醫學院）。個人部落格、論壇、購物網站不收。`,
   `<b>看網址</b>：確認網域真的是官方的。這次是 <code>fda.gov</code>（美國政府網站，頁面頂端也寫著「An official website of the United States government」）。`,
   `<b>看更新日期</b>：找「Content current as of」「Last updated」之類的字樣。這頁寫的是 09/16/2021。`,
-  `<b>確認內容講的是貓</b>：很多寵物文章是寫給狗的，貓狗對同一種東西的反應可能完全不同（百合就是例子：貓會腎衰竭，狗通常只是腸胃不適）。`,
-  `<b>複製網址備用</b>：點網址列（或按 ${K("Ctrl","L")}）→ ${K("Ctrl","C")}。之後 wiki 頁面的「資料來源」會寫上它。`])}${shot("source")}`,"人")}
- ${step(2,"存成 PDF",`<p>網頁會改版或下架，所以存一份<b>當下的版本</b>，之後就算原網頁改了，也查得到當初引用的內容。</p>${ol([
+  `<b>確認講的是貓</b>：不少寵物文章其實是寫給狗看的，而同一種東西對貓狗的影響可能差很多。百合就是例子：貓吃了會腎衰竭，狗通常只是腸胃不適。`,
+  `<b>複製網址備用</b>：點網址列（或按 ${K("Ctrl","L")}）→ ${K("Ctrl","C")}。之後會寫進 wiki 頁面的「資料來源」。`])}${shot("source")}`,"人")}
+ ${step(2,"存成 PDF",`<p>網頁可能改版或下架，所以先存一份<b>當下的版本</b>；就算原網頁改了，也還查得到當初引用的內容。</p>${ol([
   `在網頁上按 ${K("Ctrl","P")}（Mac：${K("⌘","P")}）打開列印視窗。`,
   `「目的地」選 <b>另存為 PDF</b>（不是實體印表機）。`,
   `「頁面」選 <b>全部</b>，「配置」選 <b>直向</b>。`,
-  `展開「<b>更多設定</b>」，勾選「<b>頁首及頁尾</b>」：每一頁會印上網址與擷取時間，日後可以查證來源。`,
+  `展開「<b>更多設定</b>」，勾選「<b>頁首及頁尾</b>」：每頁都會印上網址和日期，之後查證比較方便。`,
   `按「<b>儲存</b>」，接著會跳出存檔視窗（下一步）。`])}${shot("pdf")}`,"人")}
  ${step(3,"放進 sources/",`${ol([
   `在存檔視窗切到專案的 <code>meowpedia/sources/</code> 資料夾。`,
   `檔名規則：<code>YYYY-MM-DD-發布者-主題.pdf</code>，全部小寫英文、用 - 連接。例如 <code>${HOWTO_SRC.replace("sources/","")}</code>。先用瀏覽器預設的檔名也沒關係，LLM 會幫忙改名。`,
   `按「存檔」。`])}
-  <div class="note" style="font-size:14px"><b>sources/ 的規則</b><br>・<code>sources/</code> 是<b>不可變層</b>：檔案放進來之後就不再修改，LLM 也只讀不改。原網頁更新了，就存一份新日期的 PDF。<br>・家裡的私人資料（貓咪日常紀錄）放 <code>sources/private/</code>，這個資料夾寫在 <code>.gitignore</code> 裡，不會上傳到 GitHub。</div>${shot("save")}`,"人")}
+  <div class="note" style="font-size:14px"><b>sources/ 的規則</b><br>・檔案放進 <code>sources/</code> 之後就<b>不再修改</b>，LLM 也只讀不改。原網頁更新了，就另存一份新日期的 PDF。<br>・家裡的私人資料（貓咪的日常紀錄）放在 <code>sources/private/</code>。這個資料夾列在 <code>.gitignore</code> 裡，不會上傳到 GitHub。</div>${shot("save")}`,"人")}
  ${step(4,"交給 LLM：讀來源、提出新頁面",`${ol([
   `在 LLM 的對話框輸入，例如：「<b>PDF 放好了，在 sources/，幫我 ingest</b>」。`,
-  `LLM 會：讀 PDF → 先看 <a href="#/index">index.md</a> 與現有頁面，找出這份來源跟哪些頁面有關 → 已經存在的頁面（這次是 ${wl("food:lily")}）直接補充內容與出處 → 需要<b>新頁面</b>時，<b>不會直接建立</b>，而是在 <code>schema.json</code> 的 <code>pages</code> 最後面加上 <code>"track": false</code> 的 PageSpec，並用 <code>proposed_by</code> 註明是哪份來源提議的。`,
-  `LLM 在對話中列出提議清單，等人核准。`])}${shot("flow")}
-  <h3>這份來源提議的 ${props.length} 個新頁面<span class="muted" style="font-weight:500;font-size:13px">（狀態即時讀取網站目前的 schema.json）</span></h3>${props.length?`<div class="props">${props.map(card).join("")}</div>`:`<p class="muted">schema.json 裡找不到 proposed_by 為 ${HOWTO_SRC} 的 PageSpec。</p>`}`,"人 → LLM")}
- ${step(5,"在 schema.json 核准",`<p>示範：把提議的 <code>"track": false</code> 改成 <code>true</code>。這是整個流程裡<b>人類唯一要動手改的檔案</b>。</p>${ol([
+  `LLM 會讀 PDF，再對照 <a href="#/index">index.md</a> 和現有頁面，找出這份來源跟哪些頁面有關。已經有的頁面（這次是 ${wl("food:lily")}）直接補上內容和出處；需要<b>新頁面</b>時，先在 <code>schema.json</code> 的 <code>pages</code> 最後面加一筆 <code>"track": false</code> 的 PageSpec，並在 <code>proposed_by</code> 寫上來源檔名。`,
+  `LLM 會在對話中列出提議的新頁面。`])}${shot("flow")}
+  <h3>這份來源提議的 ${props.length} 個新頁面<span class="muted" style="font-weight:500;font-size:13px">（狀態直接讀自目前的 schema.json）</span></h3>${props.length?`<div class="props">${props.map(card).join("")}</div>`:`<p class="muted">schema.json 裡找不到 proposed_by 為 ${HOWTO_SRC} 的 PageSpec。</p>`}`,"人 → LLM")}
+ ${step(5,"在 schema.json 選要收錄的頁面",`<p>把要收錄的頁面從 <code>"track": false</code> 改成 <code>true</code>。整個流程裡，<b>只有這個檔案需要自己動手改</b>。</p>${ol([
   `用 VS Code 打開專案資料夾，按 ${K("Ctrl","P")} 輸入 <code>schema.json</code> 開啟。`,
-  `按 ${K("Ctrl","End")} 跳到檔案最後面：<code>pages</code> 清單的最後幾筆就是 LLM 剛加的提議（有 <code>proposed_by</code>）。`,
+  `按 ${K("Ctrl","End")} 跳到檔案最後面：<code>pages</code> 清單最後幾筆有 <code>proposed_by</code> 的，就是 LLM 剛加的提議。`,
   `讀每一筆的 <code>title</code> 與 <code>desc</code>，決定要不要收錄（欄位意思見下表）。`,
   `要收錄的，把 <code>"track": false</code> 改成 <code>true</code>：刪掉 false、打 <code>t</code>，VS Code 會跳出 <code>true</code>，按 ${K("Enter")} 選取。`,
   `按 ${K("Ctrl","S")} 存檔。`])}
   <div class="tablewrap"><table class="ftable"><tr><th>欄位</th><th>意思</th><th>例子</th></tr>${fields.map(([k,d,e])=>`<tr><td><code>${k}</code></td><td>${esc(d)}</td><td><code>${esc(e)}</code></td></tr>`).join("")}</table></div>
-  <div class="note" style="font-size:14px"><b>JSON 小心三件事</b>：每筆之間的<b>逗號</b>要留著（最後一筆後面不能有逗號）、字串要用<b>雙引號</b>、<code>true</code>／<code>false</code> 不加引號。改錯時 VS Code 會在那一行畫紅色波浪線，左下角的「問題」數字也會變多；也可以按 ${K("Ctrl","Shift","M")} 打開問題清單。</div>
-  ${shot("tick")}${shot("done")}<p class="muted" style="font-size:14px">還是 <code>false</code> 的提議不會被建立，會留在 <a href="#/schema">Schema</a> 與 <a href="#/lint">Lint</a> 的「待核准」清單，之後隨時可以再改成 true。</p>`,"人")}
+  <div class="note" style="font-size:14px"><b>改 JSON 要注意三件事</b>：每筆之間的<b>逗號</b>要留著（最後一筆後面不加）；字串用<b>雙引號</b>；<code>true</code>／<code>false</code> 不加引號。改錯的話，VS Code 會在那一行畫紅色波浪線，左下角的「問題」數字也會增加；按 ${K("Ctrl","Shift","M")} 可以打開問題清單。</div>
+  ${shot("tick")}${shot("done")}<p class="muted" style="font-size:14px">保持 <code>false</code> 的提議不會建立，會留在 <a href="#/schema">Schema</a> 和 <a href="#/lint">Lint</a> 的清單裡，之後想收錄再改成 true 就好。</p>`,"人")}
  ${step(6,"請 LLM 建立頁面",`${ol([
-  `存檔後，在對話框告訴 LLM，例如：「<b>我勾好了，幫我新增吧</b>」。`,
-  `LLM 會為每個 <code>track: true</code> 的 PageSpec 寫一個 Markdown 檔${yes.length?`（${yes.map(p=>`<code>${esc(file(p))}</code>`).join("、")}）`:""}：front matter 的欄位依 schema.json 的 <code>page_types</code>，本文用 <code>[[slug]]</code> 連到相關頁面。`,
-  `同時補充 ${wl("food:lily")} 等相關頁面、在 <code>wiki/log.md</code> 最上面加一列紀錄，最後執行 <code>python build.py</code>。`])}${shot("ask")}`,"人 → LLM")}
+  `存檔後告訴 LLM，例如：「<b>我勾好了，幫我新增吧</b>」。`,
+  `LLM 會替每個 <code>track: true</code> 的 PageSpec 寫一個 Markdown 檔${yes.length?`（${yes.map(p=>`<code>${esc(file(p))}</code>`).join("、")}）`:""}，front matter 欄位照 schema.json 的 <code>page_types</code>，本文用 <code>[[slug]]</code> 連到相關頁面。`,
+  `同時更新 ${wl("food:lily")} 等相關頁面，在 <code>wiki/log.md</code> 最上面加一列紀錄，最後執行 <code>python build.py</code>。`])}${shot("ask")}`,"人 → LLM")}
  ${step(7,"Build、檢查、上線",`${ol([
-  `打開終端機（VS Code：${K("Ctrl","`")}），在專案資料夾執行 <code>python build.py</code>（LLM 通常已經跑過，自己再跑一次確認）。`,
-  `看輸出的警告：<b>⚠ 待建立</b>（核准了但還沒有 wiki 檔）、<b>斷鏈</b>（[[連結]] 指到不存在的頁面）、<b>缺少欄位</b>。有警告就請 LLM 修正，再 build 一次。`,
-  `用瀏覽器打開 <code>dist/index.html</code>（直接雙擊），檢查新頁面的內容，再看 <a href="#/lint">Lint</a> 與 <a href="#/log">log.md</a>。`,
+  `打開終端機（VS Code：${K("Ctrl","`")}），在專案資料夾執行 <code>python build.py</code>（LLM 通常已經跑過，自己再跑一次確認比較保險）。`,
+  `看輸出的警告：<b>⚠ 待建立</b>（track:true 但還沒有 wiki 檔）、<b>斷鏈</b>（[[連結]] 指到不存在的頁面）、<b>缺少欄位</b>。有警告就請 LLM 修正，再 build 一次。`,
+  `用瀏覽器打開 <code>dist/index.html</code>（直接雙擊），看看新頁面的內容，再檢查 <a href="#/lint">Lint</a> 和 <a href="#/log">log.md</a>。`,
   `沒問題就 commit、push：push 到 GitHub 的 main 之後，Vercel 會自動部署（約一分鐘）。`])}
   <pre>python build.py
 git add -A
 git commit -m "ingest: FDA 百合來源"
 git push</pre>
   <h3>這次的結果：新增與更新的頁面</h3><div class="tags">${result.map(s=>`<span class="tag">${wl(s,SPEC[s]?.title)}</span>`).join("")}</div>
-  ${result.some(s=>!href(s))?`<p class="muted" style="font-size:13px">紅色虛線＝PageSpec 已核准，但 wiki/ 裡還沒有這個檔案（Lint 會列為「待建立」）。</p>`:""}
+  ${result.some(s=>!href(s))?`<p class="muted" style="font-size:13px">紅色虛線＝PageSpec 已設為 track:true，但 wiki/ 還沒有這個檔案（Lint 會列為「待建立」）。</p>`:""}
   <h3>log.md 的紀錄</h3>${row?`<div class="logrow"><span class="muted">${esc(row[0])}</span>　<span class="rec ${row[1]==="ingest"?"y":"q"}">${esc(row[1])}</span><div style="margin-top:4px">${inline(row[2])}</div></div>`:`<p class="muted">log.md 還沒有這次 ingest 的紀錄。</p>`}
   <p><a class="btn" href="#/schema">看 schema.json</a> <a class="btn" href="#/log">看 log.md</a> <a class="btn" href="#/lint">看 Lint</a></p>`,"人＋LLM")}
  </div>`;
  document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>zoom(b.dataset.zoom))}
-function notFound(id){$("#app").innerHTML=`<h1>頁面尚未建立</h1><p>「${esc(id)}」還沒有對應的 wiki 頁面。</p>`}
+function notFound(id){$("#app").innerHTML=`<h1>這頁還沒建立</h1><p>「${esc(id)}」目前沒有對應的 wiki 頁面。</p>`}
 function route(){unmountAll();closeZoom();const h=location.hash.slice(2).split("#")[0];const[p,a]=h.split("/");
  const k=p==="breed"?"breed:"+a:p==="c"?"concepts":p==="cats"?"cat":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
  document.querySelectorAll("#nav details.more").forEach(m=>{m.open=false;m.classList.toggle("on",!!m.querySelector("a.on"))});
@@ -628,7 +628,7 @@ addEventListener("hashchange",route);route();
 const q=$("#q"),sr=$("#sr");
 q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){sr.style.display="none";return}
  const hits=[...PETL.filter(p=>[p.zh,p.en,...(p.alias||[]),...p.traits,p.role,p.temper,...(p.likes||[]),...(p.stories||[]),...(p.health||[])].join(" ").toLowerCase().includes(s)).map(p=>[`#/cat/${p.id}`,p.zh,"家裡的貓"]),...BREEDS.filter(b=>(b.zh+b.en+b.alias.join()+b.health.join()).toLowerCase().includes(s)).map(b=>[`#/breed/${b.id}`,b.zh,b.en]),...FOODS.filter(f=>(f.zh+f.why+f.tw+f.cat).toLowerCase().includes(s)).map(f=>[`#/food/${f.id}`,f.zh,"飲食禁忌"]),...CONCEPTS.filter(c=>(c.title+c.body).toLowerCase().includes(s)).map(c=>[`#/c/${c.id}`,c.title,"概念頁"])].slice(0,12);
- sr.innerHTML=hits.length?hits.map(h=>`<a href="${h[0]}">${esc(h[1])} <small>${esc(h[2])}</small></a>`).join(""):`<a href="#/ask">找不到，改用問答？</a>`;sr.style.display="block"};
+ sr.innerHTML=hits.length?hits.map(h=>`<a href="${h[0]}">${esc(h[1])} <small>${esc(h[2])}</small></a>`).join(""):`<a href="#/ask">找不到？問問拉鐵</a>`;sr.style.display="block"};
 sr.onclick=()=>{sr.style.display="none";q.value=""};document.addEventListener("click",e=>{if(!e.target.closest(".search"))sr.style.display="none";document.querySelectorAll("#nav details.more").forEach(m=>{if(m.open&&!m.querySelector("summary").contains(e.target))m.open=false})});
 </script>
 </body>

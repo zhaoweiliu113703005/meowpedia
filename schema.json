@@ -6,7 +6,7 @@
     "sources": "sources/ 為不可變層：LLM 只讀不改。sources/private/ 為家裡的資料，不進 Git。",
     "wiki": "wiki/ 由 LLM 撰寫與維護，人類只讀不寫。每頁一個 .md，放在 wiki/<page_types.dir>/<id>.md：YAML front matter（common_fields＋該類型 fields）＋本文。本文第一行是「# 標題」，其餘以「## 段落」對應 page_types.body 指定的欄位；概念頁的整段本文就是 body 欄位。",
     "index_log": "wiki/index.md 由 build.py 依本檔自動產生（每個 track:true 的頁面＋desc），不要手動編輯。wiki/log.md 由 LLM 每次 ingest／lint 後在表格最上面加一列（時間｜動作｜變更內容）。",
-    "track": "pages[] 是 PageSpec 清單 {slug, type, title, desc, track}。track:true＝這頁應該存在並發佈到網站；track:true 但 wiki/ 還沒有檔案時，build 與 Lint 會列為「待建立」。LLM 想新增頁面時，只能加入一個 track:false 的 PageSpec 提議（加上 proposed_by 註明是哪份來源建議的），人類改成 true 才算核准。改成 false 的頁面會從網站消失，連到它的 [[連結]] 會在 Lint 顯示為斷鏈。",
+    "track": "pages[] 是 PageSpec 清單 {slug, type, title, desc, track}。track:true＝這頁應該存在並發佈到網站；track:true 但 wiki/ 還沒有檔案時，build 與 Lint 會列為「待建立」。新增頁面時加入一筆 PageSpec，用 proposed_by 註明是哪份來源帶來的；設成 true 就會建立並發佈。改成 false 的頁面會從網站消失，連到它的 [[連結]] 會在 Lint 顯示為斷鏈。",
     "front_matter": "YAML 子集（build.py 自己解析，不需安裝套件）：每行 key: value；值可為字串、整數、true／false／null、行內清單 [a, b]，或從下一行開始的區塊清單「  - 項目」。含 : # [ ] { } , \" ' 等符號的字串要加雙引號（JSON 跳脫）。不支援行尾註解、多行字串與巢狀物件。",
     "fields": "front matter 只能出現 common_fields 與該類型的 fields；其他欄位 build 會警告。title 在網站資料中對應 zh（概念頁仍為 title），sources 對應 src。",
     "links": "頁面之間以 [[slug]] 互相引用；飲食禁忌的 slug 為 food:<id>。",

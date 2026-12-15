@@ -5,7 +5,7 @@ title: 蘇格蘭折耳貓
 en: Scottish Fold
 alias: [折耳貓]
 origin: 英國蘇格蘭
-era: 1961（母貓 Susie）
+era: 1961 年（始祖為母貓 Susie）
 rec: [1, 1]
 size: 中型，圓潤
 weight: 約 3–6 kg
@@ -18,19 +18,19 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: Scottish Fold"
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # 蘇格蘭折耳貓
 
 ## 備註
-折耳基因與骨軟骨發育不良直接相關，部分歐洲協會已因動物福利理由不承認此品種。
+折耳基因與骨軟骨發育不良直接相關；部分歐洲協會基於動物福利考量，不承認此品種。
 
 ## 性格與飼養環境
-溫和、適應力好。
+個性溫和，適應力佳。
 
 ## 照顧重點
-留意關節疼痛徵兆（跛行、不願跳、尾巴僵硬）。
+需留意關節疼痛的徵兆，例如跛行、不願跳躍、尾巴僵硬。
 
 ## 常見遺傳疾病
-- [[fold-osteochondrodysplasia]]：折耳基因同時影響全身軟骨，所有折耳個體都會受影響
+- [[fold-osteochondrodysplasia]]：折耳基因會影響全身軟骨，所有折耳貓都會不同程度受影響
