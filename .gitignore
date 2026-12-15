@@ -4,3 +4,7 @@ node_modules/
 __pycache__/
 .DS_Store
 CLAUDE.md
+拉鐵!/
+*.HEIC
+sources/private/
+截圖/
