@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喵基百科 MeowPedia</title>
+<meta name="description" content="以 LLM Wiki 模式打造的中文貓咪品種與飲食禁忌知識庫">
+<style>
+:root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a.broken{color:var(--no);border-bottom:1px dashed var(--no)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+.logo small{font-weight:500;color:var(--muted);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);padding:4px 10px;border-radius:999px}
+nav a.on,nav a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.search{margin-left:auto;position:relative}
+.search input{width:220px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.sr{position:absolute;right:0;top:40px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+.sr a{display:block;padding:8px 12px;color:var(--ink);border-bottom:1px solid var(--line)}.sr a:hover{background:var(--accent-soft);text-decoration:none}
+.sr small{color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:30px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}h3{font-size:17px;margin:22px 0 6px}
+.muted{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.hero p{margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);display:flex;gap:12px}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.mono{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.card h4{margin:0;font-size:16px}.card p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:28px}
+.infobox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;align-self:start;position:sticky;top:76px}
+.infobox .mono{width:100%;height:110px;font-size:46px;margin-bottom:10px}
+.infobox dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:6px 10px}
+.infobox dt{color:var(--muted)}.infobox dd{margin:0}
+.recs{display:flex;gap:6px;flex-wrap:wrap}
+.rec{font-size:12px;padding:2px 8px;border-radius:6px;font-weight:600}
+.rec.y{background:var(--ok-soft);color:var(--ok)}.rec.n{background:var(--no-soft);color:var(--no)}.rec.q{background:var(--warn-soft);color:var(--warn)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:2px 10px;border-radius:999px}
+.note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
+.tablewrap{overflow-x:auto}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn.fill{background:var(--accent);color:#fff}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+.ask{display:flex;gap:8px}.ask input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.answer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lint-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lvl{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;height:fit-content}
+.prog{height:10px;background:var(--line);border-radius:999px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}
+.check li{list-style:none;margin:4px 0}.check{padding-left:4px}
+#graph{width:100%;height:620px;background:var(--panel);border:1px solid var(--line);border-radius:12px;touch-action:none}
+#graph text{font-size:11px;fill:var(--ink);pointer-events:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 40px}
+@media (max-width:760px){.hero,.layout{grid-template-columns:1fr}.infobox{position:static}.search{margin-left:0;width:100%}.search input{width:100%}.sr{width:100%}h1{font-size:25px}}
+</style>
+<style>
+.lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.lv3{background:var(--no);color:#fff}.lv2{background:var(--no-soft);color:var(--no)}.lv1{background:var(--warn-soft);color:var(--warn)}
+.food{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);display:block}
+.food:hover{border-color:var(--accent);text-decoration:none}
+.food h4{margin:6px 0 2px;font-size:16px}.food p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.alert{background:var(--no-soft);border:1px solid var(--no);color:var(--ink);border-radius:12px;padding:12px 16px;margin:14px 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.step{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.step.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+.diff{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 14px}
+.diff div{padding:3px 12px;white-space:pre-wrap}
+.diff .a{background:var(--ok-soft);color:var(--ok)}.diff .d{background:var(--no-soft);color:var(--no);text-decoration:line-through}
+.diff .h{background:var(--accent-soft);color:var(--ink);font-weight:700;font-family:inherit}
+.claims li{margin:4px 0}
+.fade{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.pcard{flex-direction:column;padding:0;overflow:hidden;gap:0}
+.cimg{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block;border-radius:0;font-size:40px}
+.cbody{padding:12px 14px 14px}
+.mono.cimg,.mono.iimg{display:grid;place-items:center}
+.iimg{width:100%;height:260px;object-fit:cover;border-radius:10px;display:block;font-size:46px}
+.credit{font-size:11px;color:var(--muted);margin:6px 0 12px;line-height:1.4}.credit a{color:var(--muted);text-decoration:underline}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media (max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
+<nav id="nav">
+<a href="#/" data-k="">品種</a><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ingest" data-k="ingest">來源更新示範</a><a href="#/concepts" data-k="concepts">概念</a><a href="#/ask" data-k="ask">問答</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a><a href="#/about" data-k="about">關於專案</a>
+</nav>
+<div class="search"><input id="q" placeholder="搜尋品種、食物、疾病…" autocomplete="off"><div class="sr" id="sr"></div></div>
+</div></header>
+<main id="app"></main>
+<footer>MeowPedia · 政大 資科三 劉昭緯 · 生成式 AI 期末專案<br>內容由 LLM 依標示來源整理，僅供參考，不能取代獸醫診斷。貓咪誤食請立刻聯絡動物醫院。<br>品種照片來自 Wikimedia Commons，依各檔案標示之 CC 授權使用。</footer>
+<script>
+/*DATA*/
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const B=Object.fromEntries(BREEDS.map(b=>[b.id,b]));
+const C=Object.fromEntries(CONCEPTS.map(c=>[c.id,c]));
+const F=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const ANCHOR={hcm:["diseases","肥厚性心肌病（HCM）"],pkd:["diseases","多囊腎（PKD）"],"fold-osteochondrodysplasia":["diseases","骨軟骨發育不良"]};
+const LV={3:"危急",2:"高風險",1:"避免"};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const hue=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%360;return h};
+const mono=(b)=>`<div class="mono" style="background:hsl(${hue(b.id)} 45% 52%)">${b.zh[0]}</div>`;
+const photoUrl=id=>{const p=PHOTOS[id];return p?`https://upload.wikimedia.org/wikipedia/commons/thumb/${p[0]}/500px-${p[0].split("/").pop()}`:null};
+const filePage=id=>`https://commons.wikimedia.org/wiki/File:${PHOTOS[id][0].split("/").pop()}`;
+const photo=(b,cls)=>photoUrl(b.id)?`<img class="${cls}" src="${photoUrl(b.id)}" alt="${esc(b.zh)}照片" loading="lazy" onerror="this.outerHTML='<div class=&quot;mono ${cls}&quot; style=&quot;background:hsl(${hue(b.id)} 45% 52%)&quot;>${b.zh[0]}</div>'">`:mono(b);
+const credit=b=>PHOTOS[b.id]?`<p class="credit">照片：<a href="${filePage(b.id)}" target="_blank" rel="noopener">${esc(PHOTOS[b.id][1])}</a>，${PHOTOS[b.id][2]}，via Wikimedia Commons</p>`:"";
+function title(id){if(id.startsWith("food:"))return F[id.slice(5)]?.zh;if(B[id])return B[id].zh;if(C[id])return C[id].title;if(ANCHOR[id])return ANCHOR[id][1];if(id==="index.md"||id==="log.md")return id;return null}
+function href(id){if(id.startsWith("food:"))return F[id.slice(5)]?"#/food/"+id.slice(5):null;if(B[id])return"#/breed/"+id;if(C[id])return"#/c/"+id;if(ANCHOR[id])return"#/c/"+ANCHOR[id][0];if(id==="index.md")return"#/index";if(id==="log.md")return"#/log";return null}
+function wl(id,label){const h=href(id);return h?`<a href="${h}">${esc(label||title(id))}</a>`:`<a class="broken" title="頁面尚未建立" href="#/lint">${esc(label||id)}</a>`}
+function inline(s){return esc(s).replace(/\[\[([\w:.-]+)\]\]/g,(m,id)=>wl(id)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function md(src){const L=src.trim().split("\n");let o="",i=0;
+ while(i<L.length){let l=L[i];
+  if(l.startsWith("|")){let rows=[];while(i<L.length&&L[i].startsWith("|")){rows.push(L[i]);i++}const cells=r=>r.split("|").slice(1,-1).map(c=>c.trim());
+   o+=`<div class="tablewrap"><table><tr>${cells(rows[0]).map(c=>`<th>${inline(c)}</th>`).join("")}</tr>${rows.slice(2).map(r=>`<tr>${cells(r).map(c=>`<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;continue}
+  if(l.startsWith("- ")){o+="<ul>";while(i<L.length&&L[i].startsWith("- ")){o+=`<li>${inline(L[i].slice(2))}</li>`;i++}o+="</ul>";continue}
+  if(/^\d+\. /.test(l)){o+="<ol>";while(i<L.length&&/^\d+\. /.test(L[i])){o+=`<li>${inline(L[i].replace(/^\d+\. /,""))}</li>`;i++}o+="</ol>";continue}
+  if(l.startsWith("### ")){const m=l.slice(4).match(/^<span id="([\w-]+)"><\/span>(.*)$/);o+=m?`<h3 id="${m[1]}">${esc(m[2])}</h3>`:`<h3>${esc(l.slice(4))}</h3>`;i++;continue}
+  if(l.trim()===""){i++;continue}
+  o+=`<p>${inline(l)}</p>`;i++}
+ return o}
+function links(obj,self){const out=new Set((JSON.stringify(obj).match(/\[\[([\w:.-]+)\]\]/g)||[]).map(x=>x.slice(2,-2)));(obj.related||[]).forEach(r=>out.add(r));out.delete(self);return[...out]}
+const OUT={};BREEDS.forEach(b=>OUT[b.id]=links(b,b.id));CONCEPTS.forEach(c=>OUT[c.id]=links(c,c.id));
+const IN={};for(const[k,v]of Object.entries(OUT))v.forEach(t=>{const tt=ANCHOR[t]?ANCHOR[t][0]:t;(IN[tt]=IN[tt]||new Set()).add(k)});
+const recBadge=(v,i)=>`<span class="rec ${v===1?"y":v===0?"n":"q"}">${ASSOC[i]} ${v===1?"✓ 認可":v===0?"✗ 不認可":"待查證"}</span>`;
+const emergencyBox=`<div class="alert"><b>貓咪誤食了？</b>記下吃了什麼、多少、什麼時候，立刻聯絡動物醫院（晚上找 24 小時急診）。不要自己催吐。→ ${wl("emergency")}</div>`;
+
+function home(){
+ $("#app").innerHTML=`<section class="hero"><div><h1>喵基百科 MeowPedia</h1><p>由 <b>LLM 自動整理、撰寫並持續維護</b>的中文貓咪知識庫，參考 Andrej Karpathy 提出的 <b>LLM Wiki</b> 模式。</p><p>首版聚焦<b>台灣最常見的 ${BREEDS.length} 個品種</b>，比對 <b>CFA 與 TICA</b> 兩個協會的資料，並整理<b>貓咪不能吃的東西</b>。</p><p class="muted">新增一筆來源時，LLM 會回頭更新所有相關頁面，而不是只新增一篇孤立的文章 → <a href="#/ingest">看示範</a></p><p style="margin-top:12px"><a class="btn fill" href="#/food">貓咪不能吃什麼</a> <a class="btn" href="#/ingest">來源更新示範</a></p></div>
+ <div class="stats"><div class="stat"><b>${BREEDS.length}</b><span>常見品種</span></div><div class="stat"><b>${FOODS.length}</b><span>飲食禁忌</span></div><div class="stat"><b>2</b><span>協會（CFA、TICA）</span></div><div class="stat"><b>${new Set(BREEDS.flatMap(b=>b.src).concat(FOODS.flatMap(f=>f.src))).size}</b><span>引用來源</span></div></div></section>
+ <h2>常見品種</h2><div class="grid">${BREEDS.map(b=>`<a class="card pcard" href="#/breed/${b.id}">${photo(b,"cimg")}<div class="cbody"><h4>${b.zh}</h4><p>${b.en} · ${esc(b.alias[0])}</p><p>${b.rec.map((v,i)=>`${ASSOC[i]} ${v===1?"✓":v===0?"✗":"?"}`).join("　")}</p></div></a>`).join("")}</div>
+ <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項 →</a></p>`}
+const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${esc(f.why.split("。")[0])}。</p></a>`;
+function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id]||[])];
+ $("#app").innerHTML=`<div class="crumb"><a href="#/">品種</a> › ${b.zh}</div><div class="layout"><article>
+ <h1>${b.zh} <span class="muted" style="font-weight:500">${b.en}</span></h1>
+ <div class="tags">${b.traits.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+ ${b.note?`<div class="note">${inline(b.note)}</div>`:""}
+ <h2>外觀</h2><p>${esc(b.size)}，體重${esc(b.weight)}。毛質：${esc(b.coat)}。常見毛色：${esc(b.colors)}。</p>
+ <h2>性格與適合的飼養環境</h2><p>${inline(b.temper)}</p>
+ <h2>照顧重點</h2><p>${inline(b.care)}</p><p class="muted" style="font-size:14px">所有品種都適用的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
+ <h2>常見遺傳疾病</h2><ul>${b.health.map(h=>`<li>${inline(h)}</li>`).join("")}</ul>
+ <h2>相關品種</h2><div class="tags">${b.related.map(r=>`<span class="tag">${wl(r)}</span>`).join("")}</div>
+ <h2>反向連結</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
+ <h2>資料來源</h2><ul>${b.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <p><button class="btn" id="srcbtn">檢視 Markdown 原始檔</button></p><pre id="src" hidden>${esc(fm(b))}</pre>
+ </article><aside class="infobox">${photo(b,"iimg")}${credit(b)}<dl>
+ <dt>英文名</dt><dd>${b.en}</dd><dt>別名</dt><dd>${b.alias.map(esc).join("、")}</dd><dt>原產地</dt><dd>${esc(b.origin)}</dd><dt>年代</dt><dd>${esc(b.era)}</dd><dt>體重</dt><dd>${esc(b.weight)}</dd><dt>毛長</dt><dd>${esc(b.coat.split("，")[0])}</dd>
+ <dt>協會認可</dt><dd><div class="recs">${b.rec.map(recBadge).join("")}</div></dd></dl></aside></div>`;
+ $("#srcbtn").onclick=()=>{$("#src").hidden=!$("#src").hidden}}
+function fm(b){return`---
+id: ${b.id}
+name_zh: ${b.zh}
+name_en: ${b.en}
+aliases: [${b.alias.join(", ")}]
+origin: ${b.origin}
+recognized_by:
+${ASSOC.map((a,i)=>`  ${a}: ${b.rec[i]===null?"null  # TODO 待查證":b.rec[i]?"true":"false"}`).join("\n")}
+weight: ${b.weight}
+coat: ${b.coat}
+related: [${b.related.map(r=>`"[[${r}]]"`).join(", ")}]
+sources: [${b.src.join("; ")}]
+---
+
+# ${b.zh} ${b.en}
+
+## 性格與飼養環境
+${b.temper}
+
+## 常見遺傳疾病
+${b.health.map(h=>"- "+h).join("\n")}`}
+function foodList(){const cats=[...new Set(FOODS.map(f=>f.cat))];
+ $("#app").innerHTML=`<h1>貓咪不能吃什麼</h1><p class="muted">依危險程度排序。<span class="lv lv3">危急</span> 少量就可能致命，誤食請立刻就醫；<span class="lv lv2">高風險</span> 會造成中毒；<span class="lv lv1">避免</span> 會造成腸胃不適或長期營養問題。</p>${emergencyBox}
+ ${[3,2,1].map(l=>`<h2>${LV[l]}</h2><div class="grid">${FOODS.filter(f=>f.lv===l).map(foodCard).join("")}</div>`).join("")}
+ <h2>依類別</h2>${cats.map(c=>`<p><b>${c}</b>：${FOODS.filter(f=>f.cat===c).map(f=>wl("food:"+f.id)).join("、")}</p>`).join("")}`}
+function food(id){const f=F[id];if(!f)return notFound(id);
+ $("#app").innerHTML=`<div class="crumb"><a href="#/food">飲食禁忌</a> › ${esc(f.zh)}</div><h1>${esc(f.zh)}</h1><p><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="tag">${f.cat}</span></p>
+ ${f.lv===3?emergencyBox:""}
+ <h2>為什麼不能吃</h2><p>${inline(f.why)}</p><h2>中毒症狀</h2><p>${inline(f.sym)}</p><h2>劑量與注意</h2><p>${inline(f.amount)}</p><h2>生活中要注意</h2><p>${inline(f.tw)}</p>
+ <h2>資料來源</h2><ul>${f.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <p class="muted" style="font-size:14px">誤食處理：${wl("emergency")}</p>`}
+function concept(id){const c=C[id];if(!c)return notFound(id);
+ $("#app").innerHTML=`<div class="crumb"><a href="#/concepts">概念</a> › ${c.title}</div><h1>${c.title}</h1><p class="muted">${c.sum}</p>${md(c.body)}<h2>反向連結</h2><p>${[...(IN[id]||[])].map(x=>wl(x)).join("、")||"—"}</p>`;
+ const a=location.hash.split("#")[2];if(a)document.getElementById(a)?.scrollIntoView()}
+function concepts(){$("#app").innerHTML=`<h1>概念頁</h1><div class="grid">${CONCEPTS.map(c=>`<a class="food" href="#/c/${c.id}"><h4>${c.title}</h4><p>${c.sum}</p></a>`).join("")}</div>
+ <h2>CFA vs TICA 認可對照</h2><div class="tablewrap"><table><tr><th>品種</th><th>CFA</th><th>TICA</th></tr>${BREEDS.map(b=>`<tr><td>${wl(b.id)}</td>${b.rec.map((v,i)=>`<td>${recBadge(v,i)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function indexmd(){$("#app").innerHTML=`<h1>index.md</h1><p class="muted">所有頁面目錄與一句話摘要。問答功能會先讀這份目錄，找出相關頁面再回答。</p>
+ <h2>品種（${BREEDS.length}）</h2><ul>${BREEDS.map(b=>`<li>${wl(b.id)} <span class="muted">— ${b.en}；${b.rec.every(v=>v===1)?"CFA、TICA 皆認可":"僅 "+ASSOC.filter((a,i)=>b.rec[i]===1).join("、")+" 認可"}；${esc(b.temper.split("，")[0].replace(/。$/,""))}</span></li>`).join("")}</ul>
+ <h2>飲食禁忌（${FOODS.length}）</h2><ul>${FOODS.map(f=>`<li>${wl("food:"+f.id)} <span class="muted">— ${LV[f.lv]}；${esc(f.why.split("。")[0])}</span></li>`).join("")}</ul>
+ <h2>概念頁（${CONCEPTS.length}）</h2><ul>${CONCEPTS.map(c=>`<li>${wl(c.id)} <span class="muted">— ${c.sum}</span></li>`).join("")}</ul>`}
+function logmd(){$("#app").innerHTML=`<h1>log.md</h1><p class="muted">每次 ingest／lint 的時間與變更紀錄（同步記錄於 Git commit）。</p><div class="tablewrap"><table><tr><th>時間</th><th>動作</th><th>變更內容</th></tr>${LOG.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td><span class="rec ${r[1]==="ingest"?"y":"q"}">${r[1]}</span></td><td>${inline(r[2])}</td></tr>`).join("")}</table></div>`}
+function lint(){const rows=[];
+ BREEDS.forEach(b=>{b.rec.forEach((v,i)=>{if(v===null)rows.push(["warn",b.id,`${ASSOC[i]} 認可狀態待查證`])});OUT[b.id].forEach(t=>{if(!href(t))rows.push(["err",b.id,`斷鏈：[[${t}]]`])});if(b.src.length<2)rows.push(["info",b.id,"資料來源少於 2 個"])});
+ FOODS.forEach(f=>{if(f.src.length<2)rows.push(["info","food:"+f.id,"只有 1 個來源，建議再找一個交叉比對"])});
+ const req=["zh","en","origin","era","size","weight","coat","colors","temper","care"];let ok=0,tot=0;BREEDS.forEach(b=>{req.forEach(k=>{tot++;if(b[k])ok++});b.rec.forEach(v=>{tot++;if(v!==null)ok++})});
+ FOODS.forEach(f=>["why","sym","amount","tw"].forEach(k=>{tot++;if(f[k])ok++}));
+ const col={err:["n","錯誤"],warn:["q","待查證"],info:["y","提示"]};
+ $("#app").innerHTML=`<h1>Lint 報告</h1><p class="muted">LLM 定期檢查整個 wiki：必填欄位、斷鏈、待查證欄位、來源數量，產生待辦清單。</p>
+ <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0"><div class="stat"><b>${(ok/tot*100).toFixed(1)}%</b><span>必填欄位完整率</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="err").length}</b><span>錯誤</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="warn").length}</b><span>待查證</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="info").length}</b><span>提示</span></div></div>
+ ${rows.map(r=>`<div class="lint-row"><span class="lvl rec ${col[r[0]][0]}">${col[r[0]][1]}</span><div>${wl(r[1])}：${esc(r[2])}</div></div>`).join("")||"<p>沒有問題。</p>"}`}
+// ---- Ingest demo ----
+function ingest(){
+ $("#app").innerHTML=`<h1>來源更新示範</h1><p class="muted">LLM Wiki 的核心：新增一筆來源時，LLM 不是只新增一篇文章，而是讀完來源、抽出主張、找出所有受影響的頁面，逐頁修改並寫入 log。選一個來源，按「下一步」看整個流程。</p>
+ <div class="filters">${DEMOS.map((d,i)=>`<button class="chip ${i?"":"on"}" data-d="${d.id}">${esc(d.title)}</button>`).join("")}</div><div id="demo"></div>`;
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));run(DEMOS.find(d=>d.id===b.dataset.d))});run(DEMOS[0])}
+function run(d){let s=0;const S=["1. 讀取來源","2. 抽取主張","3. 找出受影響頁面","4. 逐頁修改","5. 寫入 log.md"];
+ const render=()=>{let h=`<div class="steps">${S.map((t,i)=>`<span class="step ${i===s?"on":i<s?"done":""}">${t}</span>`).join("")}</div><div class="fade">`;
+  if(s===0)h+=`<p>來源：<b>${esc(d.source)}</b></p><p class="muted">LLM 讀取原始文件，存成 raw/ 資料夾中的一份 Markdown（原始資料不會被修改）。</p>`;
+  if(s>=1)h+=`<h3>從來源抽出的主張</h3><ul class="claims">${d.claims.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
+  if(s>=2)h+=`<h3>受影響的頁面（${d.changes.length}）</h3><div class="tags">${d.changes.map(c=>`<span class="tag">${c.kind}｜${wl(c.page)}</span>`).join("")}</div>`;
+  if(s>=3){const list=s===3?d.changes.filter(c=>c.page!=="log.md"):d.changes;h+=`<h3>修改內容</h3>${list.map(c=>`<div class="diff"><div class="h">${c.kind}　${title(c.page)||c.page}</div>${c.diff.map(([k,t])=>`<div class="${k==="+"?"a":"d"}">${k} ${inline(t)}</div>`).join("")}</div>`).join("")}`}
+  if(s===4)h+=`<p><b>完成。</b>一筆來源 → 修改 ${d.changes.length} 個頁面。所有修改都記錄在 ${wl("log.md")} 與 Git commit，可以比較差異或回復。</p>`;
+  h+=`</div><p>${s>0?`<button class="btn" id="prev">上一步</button> `:""}${s<4?`<button class="btn fill" id="next">下一步</button>`:`<button class="btn" id="again">重新播放</button>`}</p>`;
+  $("#demo").innerHTML=h;$("#next")&&($("#next").onclick=()=>{s++;render()});$("#prev")&&($("#prev").onclick=()=>{s--;render()});$("#again")&&($("#again").onclick=()=>{s=0;render()})};render()}
+// ---- Q&A ----
+function ask(q){q=q.trim();if(!q)return"";
+ const hitsF=FOODS.filter(f=>f.zh.split(/[、（）／]/).some(w=>w.length>=2&&q.includes(w.replace(/[（）]/g,"")))||(f.id==="acetaminophen"&&/普拿疼|止痛|退燒/.test(q))||(f.id==="chocolate"&&/奶茶|咖啡|茶/.test(q))||(f.id==="allium"&&/蔥|蒜|韭/.test(q))||(f.id==="milk"&&/奶/.test(q)&&!/奶茶/.test(q))||(f.id==="raw-fish"&&/生魚/.test(q))||(f.id==="lily"&&/花/.test(q)));
+ if(hitsF.length)return hitsF.slice(0,3).map(f=>`<p><b>${esc(f.zh)}</b>：<span class="lv lv${f.lv}">${LV[f.lv]}</span> ${f.lv>=2?"不能給貓吃。":"建議避免。"}${inline(f.why)}</p><p class="muted">症狀：${esc(f.sym)}</p>`).join("")+`<p class="muted">參考頁面：${hitsF.slice(0,3).map(f=>wl("food:"+f.id)).join("、")}、${wl("emergency")}</p>`;
+ if(/能吃|可以吃|不能吃|禁忌|有毒|中毒/.test(q))return`<p>貓咪最危險的是：${FOODS.filter(f=>f.lv===3).map(f=>wl("food:"+f.id)).join("、")}（少量就可能致命），其次是 ${FOODS.filter(f=>f.lv===2).map(f=>wl("food:"+f.id)).join("、")}。</p><p class="muted">完整清單：<a href="#/food">飲食禁忌</a>。如果問的食物不在清單裡，代表 wiki 還沒收錄，請先問獸醫。</p>`;
+ const direct=BREEDS.filter(b=>q.includes(b.zh.replace(/貓$/,""))||b.alias.some(a=>q.includes(a.split("（")[0]))||q.toLowerCase().includes(b.en.toLowerCase()));
+ if(direct.length>=2){const[a,b]=direct;return`<div class="tablewrap"><table><tr><th></th><th>${wl(a.id)}</th><th>${wl(b.id)}</th></tr>${[["體重","weight"],["毛質","coat"],["性格","temper"],["照顧","care"]].map(([l,k])=>`<tr><th>${l}</th><td>${esc(a[k])}</td><td>${esc(b[k])}</td></tr>`).join("")}<tr><th>協會認可</th><td>${a.rec.map(recBadge).join(" ")}</td><td>${b.rec.map(recBadge).join(" ")}</td></tr><tr><th>疾病</th><td>${a.health.map(inline).join("<br>")}</td><td>${b.health.map(inline).join("<br>")}</td></tr></table></div>`}
+ if(direct.length===1){const b=direct[0];return`<p><b>${b.zh}（${b.en}）</b>原產於${esc(b.origin)}。${esc(b.size)}，體重${esc(b.weight)}。</p><p>性格：${esc(b.temper)}</p><p>照顧：${esc(b.care)}</p><p>要注意：${b.health.map(inline).join("；")}。</p><p>協會認可：${b.rec.map(recBadge).join(" ")}</p><p class="muted">參考頁面：${wl(b.id)}</p>`}
+ const KEY={"公寓":["安靜","室內","公寓","獨立"],"上班":["獨立","穩定"],"小孩":["友善","溫和","溫順"],"黏":["黏人","親人","跟著"],"活潑":["好動","愛玩","活潑"],"安靜":["安靜","溫和"],"大":["大型"],"長毛":["長毛"],"心臟":["hcm"],"腎":["pkd"],"關節":["關節","軟骨","脊椎"],"新手":["適應力","穩定","友善"]};
+ let terms=[];for(const[k,v]of Object.entries(KEY))if(q.includes(k))terms.push(...v);
+ const score=b=>terms.reduce((s,k)=>s+((b.temper+b.size+b.coat+b.care+b.health.join()).toLowerCase().includes(k)?1:0),0);
+ const top=BREEDS.map(b=>[b,score(b)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ if(!top.length)return`<p>wiki 裡目前找不到相關資料。這個問題會被記錄下來，作為下一次 ingest 的資料蒐集方向。</p>`;
+ return`<p>根據 index.md 找到 ${top.length} 個相關頁面：</p><ul>${top.map(([b])=>`<li>${wl(b.id)}：${esc(b.temper)}</li>`).join("")}</ul>`}
+function askPage(){const ex=["貓可以吃洋蔥嗎？","貓可以喝奶茶嗎？","貓不能吃什麼？","哪些貓適合住公寓？","布偶貓和緬因貓差在哪？","曼赤肯"];
+ $("#app").innerHTML=`<h1>問答</h1><p class="muted">流程：讀 <a href="#/index">index.md</a> → 找出相關頁面 → 根據頁面內容回答，並附上 wiki 連結。<br>目前 demo 版在瀏覽器端做檢索與範本回答；串接 LLM API 的後端開發中。</p>
+ <form class="ask" id="af"><input id="aq" placeholder="例如：貓可以吃洋蔥嗎？"><button class="btn fill">提問</button></form><div class="examples">${ex.map(e=>`<button class="chip" data-q="${e}">${e}</button>`).join("")}</div><div id="ans"></div>`;
+ const go=q=>{$("#aq").value=q;$("#ans").innerHTML=`<div class="answer fade">${ask(q)}</div>`};
+ $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
+function about(){const done=[["定義 wiki schema（YAML frontmatter 欄位）",1],["依助教建議縮小範圍：台灣常見 8 品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["問答：串接 LLM API 的後端",0],["每頁與原始資料人工比對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+ const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
+ $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：以 LLM Wiki 打造貓咪品種與照護知識庫</b><br><span class="muted">政大 資科三 劉昭緯 · 生成式 AI：文字與圖像生成的原理與實務 期末專案</span></p>
+ <h2>動機</h2><p>貓咪品種資料分散在各大貓協會、維基百科與寵物網站，說法不一、中文資料少；飼主常問的「貓可以吃這個嗎？」答案也散落各處。</p>
+ <h2>範圍調整</h2><p>原本規劃收錄全球 70–100 個品種，依助教建議，首版改為：<b>台灣常見 8 個品種 × CFA、TICA 兩個協會</b>，加上飼主最需要的<b>飲食禁忌</b>，並把重點放在展示「新增一筆來源後，頁面如何被更新」。</p>
+ <h2>做法：LLM Wiki</h2><div class="tablewrap"><table><tr><th>操作</th><th>說明</th></tr><tr><td><b>Ingest</b></td><td>讀入新來源 → 抽取主張 → 找出受影響頁面 → 逐頁修改 → 寫入 log.md（<a href="#/ingest">示範</a>）</td></tr><tr><td><b>Query</b></td><td>先讀 index.md 找出相關頁面，再根據頁面回答並附連結（<a href="#/ask">試試看</a>）</td></tr><tr><td><b>Lint</b></td><td>檢查缺漏欄位、斷鏈、待查證、來源不足（<a href="#/lint">報告</a>）</td></tr></table></div>
+ <h2>目前進度：約 ${pct}%</h2><div class="prog"><i style="width:${pct}%"></i></div><ul class="check">${done.map(([t,v])=>`<li>${v===1?"✅":v>0?"🟡":"⬜"} ${esc(t)}</li>`).join("")}</ul>
+ <h2>評估方式</h2><p>必填欄位完整率、Lint 問題數量的下降、每次 ingest 正確更新的頁面比例、隨機抽頁與原始資料比對的正確率。</p>`}
+function notFound(id){$("#app").innerHTML=`<h1>頁面尚未建立</h1><p>「${esc(id)}」還沒有對應的 wiki 頁面。</p>`}
+function route(){const h=location.hash.slice(2).split("#")[0];const[p,a]=h.split("/");
+ const k=p==="breed"?"":p==="c"?"concepts":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
+ ({"":home,breed:()=>breed(a),food:()=>a?food(a):foodList(),c:()=>concept(a),concepts,index:indexmd,log:logmd,lint,ask:askPage,ingest,about}[p]||(()=>notFound(h)))();
+ if(!location.hash.split("#")[2])window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+const q=$("#q"),sr=$("#sr");
+q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){sr.style.display="none";return}
+ const hits=[...BREEDS.filter(b=>(b.zh+b.en+b.alias.join()+b.health.join()).toLowerCase().includes(s)).map(b=>[`#/breed/${b.id}`,b.zh,b.en]),...FOODS.filter(f=>(f.zh+f.why+f.tw+f.cat).toLowerCase().includes(s)).map(f=>[`#/food/${f.id}`,f.zh,"飲食禁忌"]),...CONCEPTS.filter(c=>(c.title+c.body).toLowerCase().includes(s)).map(c=>[`#/c/${c.id}`,c.title,"概念頁"])].slice(0,12);
+ sr.innerHTML=hits.length?hits.map(h=>`<a href="${h[0]}">${esc(h[1])} <small>${esc(h[2])}</small></a>`).join(""):`<a href="#/ask">找不到，改用問答？</a>`;sr.style.display="block"};
+sr.onclick=()=>{sr.style.display="none";q.value=""};document.addEventListener("click",e=>{if(!e.target.closest(".search"))sr.style.display="none"});
+</script>
+</body>
+</html>
