@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo 'static site: dist/index.html is prebuilt by build.py'",
+  "outputDirectory": "dist"
+}
