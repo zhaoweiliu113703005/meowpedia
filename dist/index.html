@@ -880,7 +880,7 @@ function llmHtml(t){const AKA={index:"index.md",log:"log.md"},il=x=>esc(x).repla
  let o="",li=[];const flush=()=>{if(li.length)o+=`<ul>${li.map(x=>`<li>${il(x)}</li>`).join("")}</ul>`;li=[]};
  String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=/^[-*•]\s+(.*)$/.exec(x);if(m)li.push(m[1]);else{flush();o+=`<p>${il(x.replace(/^#+\s*/,""))}</p>`}});flush();return o}
 function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可以吃洋蔥嗎？","貓可以喝奶茶嗎？","哪些貓適合住公寓？","布偶貓和緬因貓差在哪？"];
- $("#app").innerHTML=`<h1>拉鐵式問答</h1><p class="muted">拉鐵會先讀 <a href="#/index">index.md</a>，找出相關的 wiki 頁面，再把頁面內容交給 LLM（Agnes AI）用拉鐵的口吻回答，並附上連結。wiki 沒寫的，他會說不確定。<br>連不上 LLM 時，改用瀏覽器裡的關鍵字比對回答。</p>
+ $("#app").innerHTML=`<h1>問問拉鐵！</h1><p class="muted">拉鐵會先讀 <a href="#/index">index.md</a>，找出相關的 wiki 頁面，再把頁面內容交給 LLM（Agnes AI）用拉鐵的口吻回答，並附上連結。wiki 沒寫的，他會說不確定。<br>連不上 LLM 時，改用瀏覽器裡的關鍵字比對回答。</p>
  <form class="ask" id="af" autocomplete="off"><input id="aq" placeholder="例如：貓可以吃洋蔥嗎？" autocomplete="off"><button class="btn fill">提問</button></form><div class="examples">${ex.map(e=>`<button class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
  <div class="chat">${stage("askStage")}<div><div class="who">${meAv("sm")}拉鐵</div><div class="answer" id="ans"><p class="voice">問我吧！</p><p>吃的、品種、我們家的貓都可以問。我會先翻 <a href="#/index">index.md</a>，回答都附上頁面連結。</p></div></div></div>`;
  const h3d=mountGuide("askStage",{rotY:-0.25,label:"3D 拉鐵：點一下他會跳"});
