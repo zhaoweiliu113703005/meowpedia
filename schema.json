@@ -1,17 +1,18 @@
 {
-  "$comment": "MeowPedia schema（治理層）：人類唯一需要管理的檔案。track:true＝追蹤這頁；LLM 依此建立、更新 wiki/ 的頁面。新來源建議的頁面會以 track:false 加入，人類改成 true 即代表核准。",
+  "$comment": "MeowPedia schema（治理層）：人類唯一需要管理的檔案。track:true＝追蹤這頁；LLM 依此建立、更新 wiki/ 的頁面。新增頁面時加一筆 PageSpec（proposed_by 註明來源），track 設成 true 就會建立並發佈。",
   "version": 2,
   "rules": {
     "layers": "三層：sources/（不可變的原始來源）→ wiki/（LLM 維護的 Markdown 頁面）→ schema.json（人類管理的治理層）。網站由 python build.py 從 schema.json＋wiki/ 產生。",
     "sources": "sources/ 為不可變層：LLM 只讀不改。sources/private/ 為家裡的資料，不進 Git。",
     "wiki": "wiki/ 由 LLM 撰寫與維護，人類只讀不寫。每頁一個 .md，放在 wiki/<page_types.dir>/<id>.md：YAML front matter（common_fields＋該類型 fields）＋本文。本文第一行是「# 標題」，其餘以「## 段落」對應 page_types.body 指定的欄位；概念頁的整段本文就是 body 欄位。",
-    "index_log": "wiki/index.md 由 build.py 依本檔自動產生（每個 track:true 的頁面＋desc），不要手動編輯。wiki/log.md 由 LLM 每次 ingest／lint 後在表格最上面加一列（時間｜動作｜變更內容）。",
+    "index_log": "wiki/index.md 由 build.py 依本檔自動產生（每個 track:true 的頁面＋desc），不要手動編輯。wiki/log.md 由 LLM 每次 ingest／query／lint 後在表格最上面加一列（時間｜動作｜變更內容）。wiki/lint.md 是 LLM 最近一次 lint 的檢查結果（類型｜頁面｜問題｜處理）。",
     "track": "pages[] 是 PageSpec 清單 {slug, type, title, desc, track}。track:true＝這頁應該存在並發佈到網站；track:true 但 wiki/ 還沒有檔案時，build 與 Lint 會列為「待建立」。新增頁面時加入一筆 PageSpec，用 proposed_by 註明是哪份來源帶來的；設成 true 就會建立並發佈。改成 false 的頁面會從網站消失，連到它的 [[連結]] 會在 Lint 顯示為斷鏈。",
     "front_matter": "YAML 子集（build.py 自己解析，不需安裝套件）：每行 key: value；值可為字串、整數、true／false／null、行內清單 [a, b]，或從下一行開始的區塊清單「  - 項目」。含 : # [ ] { } , \" ' 等符號的字串要加雙引號（JSON 跳脫）。不支援行尾註解、多行字串與巢狀物件。",
     "fields": "front matter 只能出現 common_fields 與該類型的 fields；其他欄位 build 會警告。title 在網站資料中對應 zh（概念頁仍為 title），sources 對應 src。",
     "links": "頁面之間以 [[slug]] 互相引用；飲食禁忌的 slug 為 food:<id>。",
     "unknown": "來源沒寫的欄位填「待補」，不猜測。",
-    "privacy": "只寫毛孩；不放家人名字、照片、帳號或對話；不寫醫院名稱與來源平台，家裡資料一律稱「家裡的日常紀錄」。",
+    "privacy": "只寫毛孩；不放家人名字、照片、帳號或對話；不寫醫院名稱與來源平台，家裡資料一律稱「家裡的日常紀錄」。拉鐵和 Mui 的主人只用暱稱「大魚」。",
+    "operations": "Ingest：來源放進 sources/ → 寫一頁來源摘要（src:）→ 更新相關頁面，新舊說法不同時記在來源摘要的「和舊內容的差異」→ 需要新頁面就加 PageSpec → build 重建 index.md → log.md 加一列。Query：讀 index.md 找頁面 → 根據頁面回答並附 [[連結]]；整合兩頁以上、值得留下的答案存成問答紀錄（qa:），log.md 加一列。Lint：build 檢查欄位、斷鏈、孤兒頁；LLM 檢查矛盾、過時、根據不足、缺頁、缺連結與資料缺口，結果寫進 wiki/lint.md，能直接修的就修，log.md 加一列。",
     "medical": "醫療相關內容需有可公開查證的來源；保留「不能取代獸醫診斷」聲明。"
   },
   "common_fields": ["slug", "type", "title", "tags", "sources", "updated"],
@@ -35,7 +36,17 @@
       "notes": "lv：3 危急（立刻就醫）、2 高風險、1 避免；latte 為「拉鐵提醒」（拉鐵口吻，正文資訊不變）"},
     "concept": {"label": "概念", "dir": "concepts", "route": "#/c/<id>", "data": "CONCEPTS",
       "fields": ["title", "sum", "body"],
-      "body_field": "body"}
+      "body_field": "body"},
+    "source": {"label": "來源摘要", "dir": "summaries", "route": "#/src/<id>", "data": "SRCS", "slug_prefix": "src:",
+      "fields": ["title", "sum", "publisher", "published", "url", "file", "checked", "body"],
+      "optional": ["published", "url", "file"],
+      "body_field": "body",
+      "notes": "Ingest 第一步：每份讀過的來源寫一頁摘要（重點、影響的頁面、和舊內容的差異）。file 是 sources/ 裡的原始檔；checked 是核對狀態"},
+    "answer": {"label": "問答紀錄", "dir": "answers", "route": "#/qa/<id>", "data": "ANSWERS", "slug_prefix": "qa:",
+      "fields": ["title", "sum", "asked", "model", "pages", "body"],
+      "lists": ["pages"],
+      "body_field": "body",
+      "notes": "Query 的好答案存回 wiki：title 是問題，pages 是回答時參考的頁面；由 tools/file_answer.py 產生，LLM 校對後發佈"}
   },
   "pages": [
     {"slug": "british-shorthair", "type": "breed", "title": "英國短毛貓", "desc": "British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。", "track": true},
@@ -68,6 +79,12 @@
     {"slug": "food:lily-of-the-valley", "type": "food", "title": "鈴蘭", "desc": "含會造成心律不整的毒素，可能致命；貓狗都危險。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"},
     {"slug": "food:gloriosa", "type": "food", "title": "嘉蘭（火焰百合）", "desc": "根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"},
     {"slug": "food:calla-peace-lily", "type": "food", "title": "海芋、白鶴芋", "desc": "草酸鈣結晶刺激口腔與喉嚨，通常會自行緩解。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"},
-    {"slug": "food:peruvian-lily", "type": "food", "title": "六出花（秘魯百合）", "desc": "大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"}
+    {"slug": "food:peruvian-lily", "type": "food", "title": "六出花（秘魯百合）", "desc": "大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"},
+    {"slug": "src:fda-lilies", "type": "source", "title": "FDA：百合與好奇的貓", "desc": "FDA 衛教文章：真百合與萱草讓貓腎衰竭的時間軸，以及其他名字有百合的植物。", "track": true, "proposed_by": "sources/2026-12-15-fda-lilies.pdf"},
+    {"slug": "src:aspca-people-foods", "type": "source", "title": "ASPCA：不要餵寵物吃的人類食物", "desc": "ASPCA 的人類食物清單，本站大部分飲食禁忌頁的來源。", "track": true, "proposed_by": "sources/SOURCES.md"},
+    {"slug": "src:home-records", "type": "source", "title": "家裡的日常紀錄", "desc": "大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。", "track": true, "proposed_by": "sources/private/"},
+    {"slug": "qa:milk-tea", "type": "answer", "title": "貓可以喝奶茶嗎？", "desc": "不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。", "track": true, "proposed_by": "query"},
+    {"slug": "qa:apartment-breeds", "type": "answer", "title": "哪些貓適合住公寓？", "desc": "英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。", "track": true, "proposed_by": "query"},
+    {"slug": "qa:ragdoll-vs-maine-coon", "type": "answer", "title": "布偶貓和緬因貓差在哪？", "desc": "兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。", "track": true, "proposed_by": "query"}
   ]
 }

@@ -18,7 +18,7 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: British Shorthair"
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 
 # 英國短毛貓
@@ -31,5 +31,4 @@ updated: 2026-12-15
 
 ## 常見遺傳疾病
 - [[hcm]]
-- [[pkd]]（與過去和波斯貓雜交的歷史有關）
-- 肥胖
+- [[pkd]]（與過去和 [[persian]] 雜交的歷史有關）

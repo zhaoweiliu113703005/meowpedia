@@ -204,7 +204,7 @@ def load(schema):
                 obj[pt.get("data_keys", {}).get(k, k)] = page[k]
         data[pt["data"]].append(obj)
         wiki_src[slug] = {"path": rel, "text": raw}
-        names = [w for w in re.split(r"[、（）／()/]", str(page.get("title", ""))) if w.strip()]
+        names = [w for w in re.split(r"[、（）／()/：:]", str(page.get("title", ""))) if w.strip()]
         names += [str(page[k]) for k in ("en",) if page.get(k)] + [str(a).split("（")[0] for a in page.get("alias") or []]
         NAMES[slug] = list(dict.fromkeys(n.strip() for n in names if n.strip()))
     for f in sorted(WIKI.glob("*/*.md")):
@@ -227,6 +227,63 @@ def load_log():
             continue
         rows.append(cells)
     return rows
+
+
+def md_table(path, ncol):
+    """讀 Markdown 表格（略過表頭與分隔線）→ 每列一個 list。"""
+    if not path.is_file():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n"):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != ncol or set(cells[0]) <= set("-: "):
+            continue
+        rows.append(cells)
+    return rows[1:]  # 第一列是表頭
+
+
+def load_sources():
+    """sources/SOURCES.md 的來源清單：來源｜網址｜檔案｜引用頁面｜狀態。"""
+    f = R / "sources/SOURCES.md"
+    if not f.is_file():
+        warn("sources/SOURCES.md", "找不到來源清單")
+    out = []
+    for name, url, file, pages, st in md_table(f, 5):
+        file = file.strip("`")
+        if file not in ("—", "") and not file.startswith("private") and not (R / "sources" / file).is_file():
+            warn("sources/SOURCES.md", f"清單列了 {file}，但 sources/ 裡沒有這個檔案")
+        out.append({"name": name, "url": url if url.startswith("http") else "", "file": "" if file == "—" else file,
+                    "pages": LINK.findall(pages), "status": st})
+    return out
+
+
+def load_lint():
+    """wiki/lint.md：LLM 最近一次 lint 的結果。開頭的「> 」行是說明，表格是 類型｜頁面｜問題｜處理。"""
+    f = WIKI / "lint.md"
+    if not f.is_file():
+        return {"note": "", "rows": []}
+    note = " ".join(l[2:].strip() for l in f.read_text(encoding="utf-8").split("\n") if l.startswith("> "))
+    return {"note": note, "rows": md_table(f, 4)}
+
+
+def check_orphans(schema, wiki_src, status):
+    """孤兒頁：品種、飲食禁忌、概念、家裡的貓中，沒有任何頁面連到的頁面。"""
+    anchor = {}  # 概念頁裡的 <span id="hcm"></span> 錨點：[[hcm]] 算是連到那個概念頁
+    for slug, v in wiki_src.items():
+        for a in re.findall(r'<span id="([\w-]+)"></span>', v["text"]):
+            anchor[a] = slug
+    inbound = set()
+    for slug, v in wiki_src.items():
+        inbound |= {anchor.get(t, t) for t in LINK.findall(v["text"])} - {slug}
+        front, _ = split_doc(v["text"], v["path"])
+        inbound |= set(front.get("related") or []) - {slug}
+    orphans = [p["slug"] for p in schema["pages"] if status.get(p["slug"]) == "ok"
+               and p["type"] in ("breed", "food", "concept", "pet") and p["slug"] not in inbound]
+    for o in orphans:
+        warn(o, "孤兒頁：沒有任何頁面連到這頁")
+    return orphans
 
 
 def check_links(schema, data, status):
@@ -269,6 +326,9 @@ def main():
     data, wiki_src, status = load(schema)
     log = load_log()
     check_links(schema, data, status)
+    orphans = check_orphans(schema, wiki_src, status)
+    sources = load_sources()
+    lint_llm = load_lint()
     idx = index_md(schema, status)
     (out_dir / "wiki").mkdir(parents=True, exist_ok=True)
     (out_dir / "wiki/index.md").write_text(idx, encoding="utf-8", newline="\n")
@@ -280,7 +340,7 @@ def main():
                    "pages": pages}
     gen = ("// ===== 以下由 build.py 從 schema.json ＋ wiki/*.md 產生，請改 wiki/ 或 schema.json，不要改這裡 =====\n"
            + "".join(js(k, v) for k, v in data.items())
-           + js("LOG", log) + js("SCHEMA", site_schema) + js("WIKI_SRC", wiki_src) + js("INDEX_MD", idx))
+           + js("LOG", log) + js("SCHEMA", site_schema) + js("SOURCE_LIST", sources) + js("LINT_LLM", lint_llm) + js("ORPHANS", orphans) + js("WIKI_SRC", wiki_src) + js("INDEX_MD", idx))
     site = (R / "src/site.js").read_text(encoding="utf-8")
     tpl = (R / "src/index.template.html").read_text(encoding="utf-8")
     three = (R / "vendor/three.r128.min.js").read_text(encoding="utf-8")

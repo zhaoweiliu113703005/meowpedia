@@ -28,6 +28,11 @@ python build.py   # schema.json + wiki/*.md → dist/index.html（網站）、wi
 金鑰放在 Vercel → Settings → Environment Variables 的 `AGNES_API_KEY`，不寫進程式碼。打開 `/api/ask` 可以看到 `"ready": true/false`（只顯示有沒有設定，不顯示金鑰）。
 想改拉鐵的口吻，改 `api/latte_prompt.md`；想改他的個性，改 `wiki/cats/latte.md` 再 build。
 
+## 三個操作在 repo 裡的位置
+- **Ingest**：原始檔放 `sources/`（清單在 `sources/SOURCES.md`）→ 來源摘要 `wiki/summaries/` → 更新相關頁面 → `wiki/log.md` 加一列
+- **Query**：`api/ask.py`；好答案用 `python tools/file_answer.py <id> "<問題>"` 存成 `wiki/answers/`，校對後 build
+- **Lint**：`python build.py` 會印出欄位、斷鏈、孤兒頁警告；LLM 檢查的結果寫在 `wiki/lint.md`
+
 ## 其他檔案
 - `src/index.template.html`：網站模板（CSS + JS，hash 路由）
 - `src/site.js`：非頁面資料（協會清單、拉鐵台詞、來源更新示範、品種照片出處）

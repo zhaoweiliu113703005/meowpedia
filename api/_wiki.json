@@ -1,5 +1,5 @@
 {
- "index": "# index.md\n\n> 由 build.py 依 schema.json 自動產生，請勿手動編輯。收錄 31 個 track:true 的頁面；問答（Query）會先讀這份目錄。\n\n## 家裡的貓（2）\n\n- [[latte]] 拉鐵 — 網站導覽員・家裡的貓大哥\n- [[mui]] Mui — 家裡的貓・仙女飄飄\n\n## 品種（8）\n\n- [[british-shorthair]] 英國短毛貓 — British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。\n- [[american-shorthair]] 美國短毛貓 — American Shorthair；適應力強、友善，和小孩、其他寵物都處得來。\n- [[ragdoll]] 布偶貓 — Ragdoll；非常黏人、溫順，常跟著主人走動。\n- [[maine-coon]] 緬因貓 — Maine Coon；親人、聰明，被稱為「溫柔的巨人」。\n- [[persian]] 波斯貓 — Persian；安靜、溫和、喜歡固定作息，非常適合室內生活。\n- [[siamese]] 暹羅貓 — Siamese；非常愛講話、好動，需要大量陪伴。\n- [[scottish-fold]] 蘇格蘭折耳貓 — Scottish Fold；溫和、適應力好。\n- [[munchkin]] 曼赤肯貓 — Munchkin；好奇、愛玩。\n\n## 飲食禁忌（17）\n\n- [[food:lily]] 百合花（含花粉、花瓶水） — 百合屬與萱草屬整株有毒（含花粉、花瓶水），少量就可能 3 天內腎衰竭；超過 18 小時才治療通常無法恢復。\n- [[food:acetaminophen]] 人用止痛藥（普拿疼／乙醯胺酚） — 貓的肝臟缺乏代謝這類藥物的酵素（葡萄糖醛酸化能力很弱），藥物會破壞紅血球與肝臟。\n- [[food:allium]] 洋蔥、大蒜、青蔥、韭菜 — 蔥屬（Allium）植物會破壞紅血球，造成溶血性貧血。\n- [[food:chocolate]] 巧克力、咖啡、茶（含奶茶） — 含甲基黃嘌呤（咖啡因、可可鹼），會刺激神經與心臟。\n- [[food:alcohol]] 酒精與生麵團 — 酒精吸收很快；生麵團在胃裡會繼續發酵膨脹並產生酒精。\n- [[food:essential-oil]] 精油（茶樹油、柑橘油等） — 和止痛藥一樣，貓難以代謝精油中的許多成分。\n- [[food:grape]] 葡萄、葡萄乾 — 會造成腎損傷，目前主要在狗身上證實；ASPCA 推測毒性成分是酒石酸。\n- [[food:xylitol]] 木糖醇 — 在狗身上會造成低血糖與肝損傷；貓的證據較少，但仍建議避免。\n- [[food:milk]] 牛奶與乳製品 — 成貓體內乳糖酶很少，無法好好消化乳糖。\n- [[food:raw]] 生肉、生蛋、骨頭 — 可能有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或阻塞腸胃。\n- [[food:salty]] 過鹹的食物 — 大量鹽分會造成過度口渴、多尿，嚴重時鈉離子中毒。\n- [[food:dog-food]] 長期用狗飼料代替貓飼料 — 貓是嚴格肉食動物，需要足量的牛磺酸，狗飼料的配方通常不夠。\n- [[food:raw-fish]] 長期大量餵生魚 — 部分生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n- [[food:lily-of-the-valley]] 鈴蘭 — 含會造成心律不整的毒素，可能致命；貓狗都危險。\n- [[food:gloriosa]] 嘉蘭（火焰百合） — 根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。\n- [[food:calla-peace-lily]] 海芋、白鶴芋 — 草酸鈣結晶刺激口腔與喉嚨，通常會自行緩解。\n- [[food:peruvian-lily]] 六出花（秘魯百合） — 大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。\n\n## 概念（4）\n\n- [[associations]] CFA 與 TICA：兩大貓協會 — 本站收錄兩個協會的認可狀態，並標出意見不同的地方。\n- [[diseases]] 常見遺傳疾病 — 本站品種頁提到的遺傳疾病總覽。\n- [[emergency]] 誤食時怎麼辦 — 發現貓咪吃到危險東西時的處理步驟。\n- [[true-lily]] 「真百合」與名字有百合的植物 — 只有百合屬、萱草屬會讓貓腎衰竭；其他叫「百合」的植物危險程度不同。\n",
+ "index": "# index.md\n\n> 由 build.py 依 schema.json 自動產生，請勿手動編輯。收錄 37 個 track:true 的頁面；問答（Query）會先讀這份目錄。\n\n## 家裡的貓（2）\n\n- [[latte]] 拉鐵 — 網站導覽員・家裡的貓大哥\n- [[mui]] Mui — 家裡的貓・仙女飄飄\n\n## 品種（8）\n\n- [[british-shorthair]] 英國短毛貓 — British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。\n- [[american-shorthair]] 美國短毛貓 — American Shorthair；適應力強、友善，和小孩、其他寵物都處得來。\n- [[ragdoll]] 布偶貓 — Ragdoll；非常黏人、溫順，常跟著主人走動。\n- [[maine-coon]] 緬因貓 — Maine Coon；親人、聰明，被稱為「溫柔的巨人」。\n- [[persian]] 波斯貓 — Persian；安靜、溫和、喜歡固定作息，非常適合室內生活。\n- [[siamese]] 暹羅貓 — Siamese；非常愛講話、好動，需要大量陪伴。\n- [[scottish-fold]] 蘇格蘭折耳貓 — Scottish Fold；溫和、適應力好。\n- [[munchkin]] 曼赤肯貓 — Munchkin；好奇、愛玩。\n\n## 飲食禁忌（17）\n\n- [[food:lily]] 百合花（含花粉、花瓶水） — 百合屬與萱草屬整株有毒（含花粉、花瓶水），少量就可能 3 天內腎衰竭；超過 18 小時才治療通常無法恢復。\n- [[food:acetaminophen]] 人用止痛藥（普拿疼／乙醯胺酚） — 貓的肝臟缺乏代謝這類藥物的酵素（葡萄糖醛酸化能力很弱），藥物會破壞紅血球與肝臟。\n- [[food:allium]] 洋蔥、大蒜、青蔥、韭菜 — 蔥屬（Allium）植物會破壞紅血球，造成溶血性貧血。\n- [[food:chocolate]] 巧克力、咖啡、茶（含奶茶） — 含甲基黃嘌呤（咖啡因、可可鹼），會刺激神經與心臟。\n- [[food:alcohol]] 酒精與生麵團 — 酒精吸收很快；生麵團在胃裡會繼續發酵膨脹並產生酒精。\n- [[food:essential-oil]] 精油（茶樹油、柑橘油等） — 和止痛藥一樣，貓難以代謝精油中的許多成分。\n- [[food:grape]] 葡萄、葡萄乾 — 會造成腎損傷，目前主要在狗身上證實；ASPCA 推測毒性成分是酒石酸。\n- [[food:xylitol]] 木糖醇 — 在狗身上會造成低血糖與肝損傷；貓的證據較少，但仍建議避免。\n- [[food:milk]] 牛奶與乳製品 — 成貓體內乳糖酶很少，無法好好消化乳糖。\n- [[food:raw]] 生肉、生蛋、骨頭 — 可能有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或阻塞腸胃。\n- [[food:salty]] 過鹹的食物 — 大量鹽分會造成過度口渴、多尿，嚴重時鈉離子中毒。\n- [[food:dog-food]] 長期用狗飼料代替貓飼料 — 貓是嚴格肉食動物，需要足量的牛磺酸，狗飼料的配方通常不夠。\n- [[food:raw-fish]] 長期大量餵生魚 — 部分生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n- [[food:lily-of-the-valley]] 鈴蘭 — 含會造成心律不整的毒素，可能致命；貓狗都危險。\n- [[food:gloriosa]] 嘉蘭（火焰百合） — 根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。\n- [[food:calla-peace-lily]] 海芋、白鶴芋 — 草酸鈣結晶刺激口腔與喉嚨，通常會自行緩解。\n- [[food:peruvian-lily]] 六出花（秘魯百合） — 大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。\n\n## 概念（4）\n\n- [[associations]] CFA 與 TICA：兩大貓協會 — 本站收錄兩個協會的認可狀態，並標出意見不同的地方。\n- [[diseases]] 常見遺傳疾病 — 本站品種頁提到的遺傳疾病總覽。\n- [[emergency]] 誤食時怎麼辦 — 發現貓咪吃到危險東西時的處理步驟。\n- [[true-lily]] 「真百合」與名字有百合的植物 — 只有百合屬、萱草屬會讓貓腎衰竭；其他叫「百合」的植物危險程度不同。\n\n## 來源摘要（3）\n\n- [[src:fda-lilies]] FDA：百合與好奇的貓 — FDA 衛教文章：真百合與萱草讓貓腎衰竭的時間軸，以及其他名字有百合的植物。\n- [[src:aspca-people-foods]] ASPCA：不要餵寵物吃的人類食物 — ASPCA 的人類食物清單，本站大部分飲食禁忌頁的來源。\n- [[src:home-records]] 家裡的日常紀錄 — 大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。\n\n## 問答紀錄（3）\n\n- [[qa:milk-tea]] 貓可以喝奶茶嗎？ — 不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。\n- [[qa:apartment-breeds]] 哪些貓適合住公寓？ — 英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。\n- [[qa:ragdoll-vs-maine-coon]] 布偶貓和緬因貓差在哪？ — 兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。\n",
  "pages": {
   "british-shorthair": {
    "path": "wiki/breeds/british-shorthair.md",
@@ -10,7 +10,7 @@
     "藍貓"
    ],
    "line": "英國短毛貓 — British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。",
-   "text": "---\nslug: british-shorthair\ntype: breed\ntitle: 英國短毛貓\nen: British Shorthair\nalias: [英短, 藍貓（藍色個體俗稱）]\norigin: 英國\nera: 19 世紀\nrec: [1, 1]\nsize: 中至大型，圓臉粗壯\nweight: 約 4–8 kg\ncoat: 短毛，絨毛極厚\ncolors: 以藍灰色最經典，另有多種毛色\ntraits: [圓臉, 銅色眼睛, 厚實絨毛]\nrelated: [american-shorthair, scottish-fold, persian]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: British Shorthair\"\nupdated: 2026-12-15\n---\n\n# 英國短毛貓\n\n## 性格與飼養環境\n個性獨立、穩定，通常不太黏人，能適應公寓等室內環境。\n\n## 照顧重點\n每週梳毛；容易發胖，需控制食量。\n\n## 常見遺傳疾病\n- [[hcm]]\n- [[pkd]]（與過去和波斯貓雜交的歷史有關）\n- 肥胖\n"
+   "text": "---\nslug: british-shorthair\ntype: breed\ntitle: 英國短毛貓\nen: British Shorthair\nalias: [英短, 藍貓（藍色個體俗稱）]\norigin: 英國\nera: 19 世紀\nrec: [1, 1]\nsize: 中至大型，圓臉粗壯\nweight: 約 4–8 kg\ncoat: 短毛，絨毛極厚\ncolors: 以藍灰色最經典，另有多種毛色\ntraits: [圓臉, 銅色眼睛, 厚實絨毛]\nrelated: [american-shorthair, scottish-fold, persian]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: British Shorthair\"\nupdated: 2026-12-19\n---\n\n# 英國短毛貓\n\n## 性格與飼養環境\n個性獨立、穩定，通常不太黏人，能適應公寓等室內環境。\n\n## 照顧重點\n每週梳毛；容易發胖，需控制食量。\n\n## 常見遺傳疾病\n- [[hcm]]\n- [[pkd]]（與過去和 [[persian]] 雜交的歷史有關）\n"
   },
   "american-shorthair": {
    "path": "wiki/breeds/american-shorthair.md",
@@ -20,7 +20,7 @@
     "美短"
    ],
    "line": "美國短毛貓 — American Shorthair；適應力強、友善，和小孩、其他寵物都處得來。",
-   "text": "---\nslug: american-shorthair\ntype: breed\ntitle: 美國短毛貓\nen: American Shorthair\nalias: [美短]\norigin: 美國\nera: 隨歐洲移民船抵達北美，20 世紀初定型\nrec: [1, 1]\nsize: 中至大型，結實\nweight: 約 3.5–7 kg\ncoat: 短毛，厚實\ncolors: 銀色經典虎斑最具代表性\ntraits: [經典虎斑（牛眼紋）, 體格強壯]\nrelated: [british-shorthair, persian]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: American Shorthair\"\nupdated: 2026-12-15\n---\n\n# 美國短毛貓\n\n## 性格與飼養環境\n適應力強，個性友善，通常能與小孩及其他寵物和睦相處。\n\n## 照顧重點\n梳毛需求低；需注意控制體重。\n\n## 常見遺傳疾病\n- [[hcm]]\n- 肥胖\n"
+   "text": "---\nslug: american-shorthair\ntype: breed\ntitle: 美國短毛貓\nen: American Shorthair\nalias: [美短]\norigin: 美國\nera: 隨歐洲移民船抵達北美，20 世紀初定型\nrec: [1, 1]\nsize: 中至大型，結實\nweight: 約 3.5–7 kg\ncoat: 短毛，厚實\ncolors: 銀色經典虎斑最具代表性\ntraits: [經典虎斑（牛眼紋）, 體格強壯]\nrelated: [british-shorthair, persian]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: American Shorthair\"\nupdated: 2026-12-19\n---\n\n# 美國短毛貓\n\n## 性格與飼養環境\n適應力強，個性友善，通常能與小孩及其他寵物和睦相處。\n\n## 照顧重點\n梳毛需求低；需注意控制體重。\n\n## 常見遺傳疾病\n- [[hcm]]\n"
   },
   "ragdoll": {
    "path": "wiki/breeds/ragdoll.md",
@@ -71,7 +71,7 @@
     "折耳貓"
    ],
    "line": "蘇格蘭折耳貓 — Scottish Fold；溫和、適應力好。",
-   "text": "---\nslug: scottish-fold\ntype: breed\ntitle: 蘇格蘭折耳貓\nen: Scottish Fold\nalias: [折耳貓]\norigin: 英國蘇格蘭\nera: 1961 年（始祖為母貓 Susie）\nrec: [1, 1]\nsize: 中型，圓潤\nweight: 約 3–6 kg\ncoat: 短毛或長毛\ncolors: 多種\ntraits: [耳朵向前折, 圓臉]\nrelated: [british-shorthair, munchkin]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: Scottish Fold\"\nupdated: 2026-12-15\n---\n\n# 蘇格蘭折耳貓\n\n## 備註\n折耳基因與骨軟骨發育不良直接相關；部分歐洲協會基於動物福利考量，不承認此品種。\n\n## 性格與飼養環境\n個性溫和，適應力佳。\n\n## 照顧重點\n需留意關節疼痛的徵兆，例如跛行、不願跳躍、尾巴僵硬。\n\n## 常見遺傳疾病\n- [[fold-osteochondrodysplasia]]：折耳基因會影響全身軟骨，所有折耳貓都會不同程度受影響\n"
+   "text": "---\nslug: scottish-fold\ntype: breed\ntitle: 蘇格蘭折耳貓\nen: Scottish Fold\nalias: [折耳貓]\norigin: 英國蘇格蘭\nera: 1961 年（始祖為母貓 Susie）\nrec: [1, 1]\nsize: 中型，圓潤\nweight: 約 3–6 kg\ncoat: 短毛或長毛\ncolors: 多種\ntraits: [耳朵向前折, 圓臉]\nrelated: [british-shorthair, munchkin]\ntags: [品種]\nsources:\n  - CFA Breed Profile\n  - TICA Breed Standard\n  - \"Wikipedia: Scottish Fold\"\nupdated: 2026-12-19\n---\n\n# 蘇格蘭折耳貓\n\n## 備註\n折耳基因與骨軟骨發育不良直接相關；部分歐洲協會基於動物福利考量，不承認此品種（見 [[associations]]）。\n\n## 性格與飼養環境\n個性溫和，適應力佳。\n\n## 照顧重點\n需留意關節疼痛的徵兆，例如跛行、不願跳躍、尾巴僵硬。\n\n## 常見遺傳疾病\n- [[fold-osteochondrodysplasia]]：折耳基因會影響全身軟骨，所有折耳貓都會不同程度受影響\n"
   },
   "munchkin": {
    "path": "wiki/breeds/munchkin.md",
@@ -81,7 +81,7 @@
     "短腿貓"
    ],
    "line": "曼赤肯貓 — Munchkin；好奇、愛玩。",
-   "text": "---\nslug: munchkin\ntype: breed\ntitle: 曼赤肯貓\nen: Munchkin\nalias: [短腿貓]\norigin: 美國路易斯安那州\nera: \"1983 年\"\nrec: [0, 1]\nsize: 小至中型，短腿\nweight: 約 2.5–4 kg\ncoat: 長毛或短毛\ncolors: 多種\ntraits: [短腿（顯性遺傳的軟骨發育不良）]\nrelated: [scottish-fold]\ntags: [品種]\nsources:\n  - TICA Breed Standard\n  - CFA Breed List\n  - \"Wikipedia: Munchkin cat\"\nupdated: 2026-12-15\n---\n\n# 曼赤肯貓\n\n## 備註\nTICA 認可曼赤肯，CFA 的認可品種清單則未列入。這是兩個協會認可狀態不同的例子，詳見[[associations]]。\n\n## 性格與飼養環境\n個性好奇、活潑愛玩。\n\n## 照顧重點\n跳台不宜太高；需控制體重，以減輕脊椎與關節的負擔。\n\n## 常見遺傳疾病\n- 脊椎前凸（lordosis）\n- 漏斗胸\n- 關節炎（是否風險較高仍有爭議）\n"
+   "text": "---\nslug: munchkin\ntype: breed\ntitle: 曼赤肯貓\nen: Munchkin\nalias: [短腿貓]\norigin: 美國路易斯安那州\nera: \"1983 年\"\nrec: [0, 1]\nsize: 小至中型，短腿\nweight: 約 2.5–4 kg\ncoat: 長毛或短毛\ncolors: 多種\ntraits: [短腿（顯性遺傳的軟骨發育不良）]\nrelated: [scottish-fold]\ntags: [品種]\nsources:\n  - TICA Breed Standard\n  - CFA Breed List\n  - \"Wikipedia: Munchkin cat\"\nupdated: 2026-12-19\n---\n\n# 曼赤肯貓\n\n## 備註\nTICA 認可曼赤肯，CFA 的認可品種清單則未列入。這是兩個協會認可狀態不同的例子，詳見[[associations]]。\n\n## 性格與飼養環境\n個性好奇、活潑愛玩。\n\n## 照顧重點\n跳台不宜太高；需控制體重，以減輕脊椎與關節的負擔。\n\n## 常見遺傳疾病\n- 軟骨發育不良：短腿就是這個顯性突變造成的（和 [[scottish-fold]] 的骨軟骨發育不良是不同的疾病）\n- 脊椎前凸（lordosis）、漏斗胸：常被提到，但是否比其他品種常見仍有爭議\n- 關節炎（是否風險較高仍有爭議）\n"
   },
   "food:lily": {
    "path": "wiki/foods/lily.md",
@@ -91,7 +91,7 @@
     "花瓶水"
    ],
    "line": "百合花（含花粉、花瓶水） — 百合屬與萱草屬整株有毒（含花粉、花瓶水），少量就可能 3 天內腎衰竭；超過 18 小時才治療通常無法恢復。",
-   "text": "---\nslug: \"food:lily\"\ntype: food\ntitle: 百合花（含花粉、花瓶水）\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-15\n---\n\n# 百合花（含花粉、花瓶水）\n\n## 為什麼不能吃\n「真百合」，也就是百合屬（Lilium）和萱草屬（Hemerocallis），對貓有強烈的腎毒性。整株都有毒：莖、葉、花、花粉，連花瓶裡的水也是。毒素目前還沒被找出來，而且只有貓會腎衰竭；狗吃了頂多腸胃不適。名字有「百合」、但不屬於這兩屬的植物，危險程度不同，見 [[true-lily]]。\n\n## 中毒症狀\n0–12 小時：活動力下降、流口水、嘔吐、食慾變差。12–24 小時：腎臟開始受損，尿量變多、脫水。24–72 小時：腎衰竭，沒有治療會死亡。\n\n## 劑量與注意\n咬下一小塊葉子或花瓣、理毛時舔到幾粒花粉、喝到花瓶水，都可能在 3 天內造成致命的腎衰竭。越早治療，預後越好；吃下後超過 18 小時才治療，腎臟損傷通常無法恢復。**懷疑貓碰過百合，即使還沒有症狀，也要立刻就醫。**\n\n## 生活中要注意\n節慶花束、喜宴和告別式的花籃常有百合。家裡有貓，最好不要擺百合；貓會外出的話，花園也別種。就醫時把植物帶去，或用手機拍照，方便獸醫判斷是哪一種百合。\n\n## 拉鐵提醒\n百合花粉沾到毛上，我理毛時舔一下就可能傷腎。家裡的花束，拜託別放百合。\n"
+   "text": "---\nslug: \"food:lily\"\ntype: food\ntitle: 百合花（含花粉、花瓶水）\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-19\n---\n\n# 百合花（含花粉、花瓶水）\n\n## 為什麼不能吃\n「真百合」，也就是百合屬（Lilium）和萱草屬（Hemerocallis），對貓有強烈的腎毒性。整株都有毒：莖、葉、花、花粉，連花瓶裡的水也是。毒素目前還沒被找出來，而且只有貓會腎衰竭；狗吃了頂多腸胃不適。名字有「百合」、但不屬於這兩屬的植物，危險程度不同，見 [[true-lily]]。\n\n## 中毒症狀\n0–12 小時：活動力下降、流口水、嘔吐、食慾變差。12–24 小時：腎臟開始受損，尿量變多、脫水。24–72 小時：腎衰竭，沒有治療會死亡。\n\n## 劑量與注意\n咬下一小塊葉子或花瓣、理毛時舔到幾粒花粉、喝到花瓶水，都可能在 3 天內造成致命的腎衰竭。越早治療，預後越好；吃下後 18 小時以上才治療，通常會變成無法恢復的腎衰竭。**懷疑貓碰過百合，即使還沒有症狀，也要立刻就醫。**處理步驟見 [[emergency]]。\n\n## 生活中要注意\n節慶花束、喜宴和告別式的花籃常有百合；台灣原生的台灣百合（野百合）和金針花（萱草）也屬於這兩屬，一樣危險。家裡有貓，最好不要擺百合；貓會外出的話，花園也別種。就醫時把植物帶去，或用手機拍照，方便獸醫判斷是哪一種百合。\n\n## 拉鐵提醒\n百合花粉沾到毛上，我理毛時舔一下就可能傷腎。家裡的花束，拜託別放百合。\n"
   },
   "food:acetaminophen": {
    "path": "wiki/foods/acetaminophen.md",
@@ -101,7 +101,7 @@
     "乙醯胺酚"
    ],
    "line": "人用止痛藥（普拿疼／乙醯胺酚） — 貓的肝臟缺乏代謝這類藥物的酵素（葡萄糖醛酸化能力很弱），藥物會破壞紅血球與肝臟。",
-   "text": "---\nslug: \"food:acetaminophen\"\ntype: food\ntitle: 人用止痛藥（普拿疼／乙醯胺酚）\nlv: 3\ncat: 藥物\ntags: [飲食禁忌, 藥物]\nsources: [獸醫毒理學教科書, Merck Veterinary Manual]\nupdated: 2026-12-15\n---\n\n# 人用止痛藥（普拿疼／乙醯胺酚）\n\n## 為什麼不能吃\n貓的肝臟缺少代謝這類藥物的酵素（葡萄糖醛酸化的能力很弱），藥物會傷害紅血球和肝臟。\n\n## 中毒症狀\n牙齦發紫或呈咖啡色、呼吸困難、臉和腳掌水腫。\n\n## 劑量與注意\n人吃的一顆就可能致命。布洛芬等消炎止痛藥對貓同樣危險。**誤食時要立刻就醫。**\n\n## 生活中要注意\n家裡的退燒藥、止痛藥是給人吃的，貓不舒服時不能自己拿來餵，要由獸醫開藥。\n\n## 拉鐵提醒\n我不舒服的時候，帶我去看醫生就好。你的普拿疼對我來說，一顆就可能致命。\n"
+   "text": "---\nslug: \"food:acetaminophen\"\ntype: food\ntitle: 人用止痛藥（普拿疼／乙醯胺酚）\nlv: 3\ncat: 藥物\ntags: [飲食禁忌, 藥物]\nsources: [獸醫毒理學教科書, Merck Veterinary Manual]\nupdated: 2026-12-19\n---\n\n# 人用止痛藥（普拿疼／乙醯胺酚）\n\n## 為什麼不能吃\n貓的肝臟缺少代謝這類藥物的酵素（葡萄糖醛酸化的能力很弱），藥物會傷害紅血球和肝臟。精油裡的許多成分，貓也一樣難代謝（見 [[food:essential-oil]]）。\n\n## 中毒症狀\n牙齦發紫或呈咖啡色、呼吸困難、臉和腳掌水腫。\n\n## 劑量與注意\n人吃的一顆就可能致命。布洛芬等消炎止痛藥對貓同樣危險。**誤食時要立刻就醫。**處理步驟見 [[emergency]]。\n\n## 生活中要注意\n家裡的退燒藥、止痛藥是給人吃的，貓不舒服時不能自己拿來餵，要由獸醫開藥。\n\n## 拉鐵提醒\n我不舒服的時候，帶我去看醫生就好。你的普拿疼對我來說，一顆就可能致命。\n"
   },
   "food:allium": {
    "path": "wiki/foods/allium.md",
@@ -112,7 +112,7 @@
     "韭菜"
    ],
    "line": "洋蔥、大蒜、青蔥、韭菜 — 蔥屬（Allium）植物會破壞紅血球，造成溶血性貧血。",
-   "text": "---\nslug: \"food:allium\"\ntype: food\ntitle: 洋蔥、大蒜、青蔥、韭菜\nlv: 2\ncat: 蔬菜\ntags: [飲食禁忌, 蔬菜]\nsources:\n  - \"ASPCA: People Foods to Avoid Feeding Your Pets\"\nupdated: 2026-12-15\n---\n\n# 洋蔥、大蒜、青蔥、韭菜\n\n## 為什麼不能吃\n洋蔥、大蒜、青蔥、韭菜都是蔥屬（Allium）植物，會破壞紅血球，造成溶血性貧血。ASPCA 指出，貓比狗更容易受影響。\n\n## 中毒症狀\n虛弱、牙齦蒼白、尿液顏色變深、呼吸急促。症狀可能過幾天才出現。\n\n## 劑量與注意\n煮熟、乾燥或磨成粉，一樣有毒。量少但長期吃，傷害也會累積。\n\n## 生活中要注意\n滷汁、肉燥、湯和炒菜常加洋蔥、蒜或蔥，嬰兒副食品也常含有，這些都不適合分給貓。\n\n## 拉鐵提醒\n滷肉飯香歸香，裡面的洋蔥和蒜對貓有毒，煮熟了也一樣。\n"
+   "text": "---\nslug: \"food:allium\"\ntype: food\ntitle: 洋蔥、大蒜、青蔥、韭菜\nlv: 2\ncat: 蔬菜\ntags: [飲食禁忌, 蔬菜]\nsources:\n  - \"ASPCA: People Foods to Avoid Feeding Your Pets\"\nupdated: 2026-12-19\n---\n\n# 洋蔥、大蒜、青蔥、韭菜\n\n## 為什麼不能吃\n洋蔥、大蒜、青蔥、韭菜都是蔥屬（Allium）植物，會破壞紅血球，造成溶血性貧血。ASPCA 指出，貓比狗更容易受影響。\n\n## 中毒症狀\n嘔吐、腹瀉等腸胃不適；紅血球受損後會虛弱、牙齦蒼白、尿液顏色變深、呼吸急促。症狀可能過幾天才出現。\n\n## 劑量與注意\n煮熟、乾燥或磨成粉，一樣有毒。量少但長期吃，傷害也會累積。\n\n## 生活中要注意\n滷汁、肉燥、湯和炒菜常加洋蔥、蒜或蔥，嬰兒副食品也常含有，這些都不適合分給貓。\n\n## 拉鐵提醒\n滷肉飯香歸香，裡面的洋蔥和蒜對貓有毒，煮熟了也一樣。\n"
   },
   "food:chocolate": {
    "path": "wiki/foods/chocolate.md",
@@ -141,7 +141,7 @@
     "柑橘油等"
    ],
    "line": "精油（茶樹油、柑橘油等） — 和止痛藥一樣，貓難以代謝精油中的許多成分。",
-   "text": "---\nslug: \"food:essential-oil\"\ntype: food\ntitle: 精油（茶樹油、柑橘油等）\nlv: 2\ncat: 居家用品\ntags: [飲食禁忌, 居家用品]\nsources: [ASPCA Animal Poison Control]\nupdated: 2026-12-15\n---\n\n# 精油（茶樹油、柑橘油等）\n\n## 為什麼不能吃\n貓很難代謝精油裡的許多成分，這點和人用止痛藥的問題類似。\n\n## 中毒症狀\n流口水、嘔吐、走路不穩、呼吸困難。\n\n## 劑量與注意\n不只是吃到，皮膚直接接觸、理毛時舔到，或長時間吸入擴香，都可能出問題。\n\n## 生活中要注意\n使用擴香機、防蚊液、清潔劑前，先看看成分裡有沒有精油，例如茶樹油、柑橘油。\n\n## 拉鐵提醒\n擴香的味道你覺得香，我聞久了可能會不舒服。精油產品放遠一點，也別用在我身上。\n"
+   "text": "---\nslug: \"food:essential-oil\"\ntype: food\ntitle: 精油（茶樹油、柑橘油等）\nlv: 2\ncat: 居家用品\ntags: [飲食禁忌, 居家用品]\nsources: [ASPCA Animal Poison Control]\nupdated: 2026-12-19\n---\n\n# 精油（茶樹油、柑橘油等）\n\n## 為什麼不能吃\n貓很難代謝精油裡的許多成分，這點和人用止痛藥（見 [[food:acetaminophen]]）的問題類似。\n\n## 中毒症狀\n流口水、嘔吐、走路不穩、呼吸困難。\n\n## 劑量與注意\n不只是吃到，皮膚直接接觸、理毛時舔到，或長時間吸入擴香，都可能出問題。\n\n## 生活中要注意\n使用擴香機、防蚊液、清潔劑前，先看看成分裡有沒有精油，例如茶樹油、柑橘油。\n\n## 拉鐵提醒\n擴香的味道你覺得香，我聞久了可能會不舒服。精油產品放遠一點，也別用在我身上。\n"
   },
   "food:grape": {
    "path": "wiki/foods/grape.md",
@@ -176,7 +176,7 @@
     "骨頭"
    ],
    "line": "生肉、生蛋、骨頭 — 可能有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或阻塞腸胃。",
-   "text": "---\nslug: \"food:raw\"\ntype: food\ntitle: 生肉、生蛋、骨頭\nlv: 1\ncat: 肉類\ntags: [飲食禁忌, 肉類]\nsources:\n  - \"ASPCA: People Foods to Avoid Feeding Your Pets\"\nupdated: 2026-12-15\n---\n\n# 生肉、生蛋、骨頭\n\n## 為什麼不能吃\n生肉和生蛋可能帶有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或卡住腸胃道。\n\n## 中毒症狀\n細菌感染可能造成嘔吐、腹瀉；骨頭卡在腸胃裡，可能要開刀取出。\n\n## 劑量與注意\n肉和蛋煮熟再給。雞骨、魚刺這類細小的骨頭也要小心。\n\n## 生活中要注意\n吃剩的雞腿骨、魚刺丟進有蓋的垃圾桶，貓就比較翻不到。\n\n## 拉鐵提醒\n雞腿骨的味道太香了，垃圾桶沒有蓋子的話，我可不保證忍得住。\n"
+   "text": "---\nslug: \"food:raw\"\ntype: food\ntitle: 生肉、生蛋、骨頭\nlv: 1\ncat: 肉類\ntags: [飲食禁忌, 肉類]\nsources:\n  - \"ASPCA: People Foods to Avoid Feeding Your Pets\"\nupdated: 2026-12-19\n---\n\n# 生肉、生蛋、骨頭\n\n## 為什麼不能吃\n生肉和生蛋可能帶有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或卡住腸胃道。\n\n## 中毒症狀\n細菌感染可能造成嘔吐、腹瀉；骨頭卡在腸胃裡，可能要開刀取出。\n\n## 劑量與注意\n肉和蛋煮熟再給。雞骨、魚刺這類細小的骨頭也要小心。長期大量餵生魚的問題，見 [[food:raw-fish]]。\n\n## 生活中要注意\n吃剩的雞腿骨、魚刺丟進有蓋的垃圾桶，貓就比較翻不到。\n\n## 拉鐵提醒\n雞腿骨的味道太香了，垃圾桶沒有蓋子的話，我可不保證忍得住。\n"
   },
   "food:salty": {
    "path": "wiki/foods/salty.md",
@@ -200,12 +200,13 @@
     "長期大量餵生魚"
    ],
    "line": "長期大量餵生魚 — 部分生魚含有會分解維生素 B1 的酵素（硫胺素酶）。",
-   "text": "---\nslug: \"food:raw-fish\"\ntype: food\ntitle: 長期大量餵生魚\nlv: 1\ncat: 肉類\ntags: [飲食禁忌, 肉類]\nsources: [Merck Veterinary Manual]\nupdated: 2026-12-15\n---\n\n# 長期大量餵生魚\n\n## 為什麼不能吃\n有些生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n\n## 中毒症狀\n長期缺乏維生素 B1 可能出現神經症狀，例如走路不穩、抽搐。\n\n## 劑量與注意\n偶爾吃煮熟的魚沒問題，問題在長期大量拿生魚當主食。\n\n## 生活中要注意\n生魚片也不建議拿來餵貓，想給魚的話，煮熟再給。\n\n## 拉鐵提醒\n聽到「魚」我會從睡夢中跳起來，但請給我煮熟的，生魚片就免了。\n"
+   "text": "---\nslug: \"food:raw-fish\"\ntype: food\ntitle: 長期大量餵生魚\nlv: 1\ncat: 肉類\ntags: [飲食禁忌, 肉類]\nsources: [Merck Veterinary Manual]\nupdated: 2026-12-19\n---\n\n# 長期大量餵生魚\n\n## 為什麼不能吃\n有些生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n\n## 中毒症狀\n長期缺乏維生素 B1 可能出現神經症狀，例如走路不穩、抽搐。\n\n## 劑量與注意\n偶爾吃煮熟的魚沒問題，問題在長期大量拿生魚當主食。\n\n## 生活中要注意\n生魚片也不建議拿來餵貓，想給魚的話，煮熟再給，也要挑掉魚刺（見 [[food:raw]]）。\n\n## 拉鐵提醒\n聽到「魚」我會從睡夢中跳起來，但請給我煮熟的，生魚片就免了。\n"
   },
   "associations": {
    "path": "wiki/concepts/associations.md",
    "names": [
-    "CFA 與 TICA：兩大貓協會"
+    "CFA 與 TICA",
+    "兩大貓協會"
    ],
    "line": "CFA 與 TICA：兩大貓協會 — 本站收錄兩個協會的認可狀態，並標出意見不同的地方。",
    "text": "---\nslug: associations\ntype: concept\ntitle: CFA 與 TICA：兩大貓協會\nsum: CFA 與 TICA 簡介，以及兩者對本站品種認可狀態的差異。\ntags: [概念]\nsources: []\nupdated: 2026-12-15\n---\n\n# CFA 與 TICA：兩大貓協會\n\n| 協會 | 全名 | 成立 | 特色 |\n|---|---|---|---|\n| CFA | Cat Fanciers' Association | 1906 年，美國 | 歷史最悠久的大型協會之一，對新品種的認可較保守 |\n| TICA | The International Cat Association | 1979 年，美國 | 對新品種的認可較積極，以遺傳學為登錄依據 |\n\n**認可狀態不同的品種**\n- [[munchkin]]：TICA 認可，CFA 不認可。\n\n本站其餘 7 個品種，兩個協會都認可。歐洲的協會意見又不一樣：部分歐洲協會基於動物福利考量，不承認 [[scottish-fold]]。\n"
@@ -224,7 +225,7 @@
     "誤食時怎麼辦"
    ],
    "line": "誤食時怎麼辦 — 發現貓咪吃到危險東西時的處理步驟。",
-   "text": "---\nslug: emergency\ntype: concept\ntitle: 誤食時怎麼辦\nsum: 發現貓咪誤食危險物品時的處理步驟。\ntags: [概念]\nsources: []\nupdated: 2026-12-15\n---\n\n# 誤食時怎麼辦\n\n1. **移開剩下的東西**，避免貓咪繼續吃。\n2. **記錄三件事**：吃了什麼（可拍下包裝或成分表）、大約吃了多少、什麼時候吃的。\n3. **立即聯絡動物醫院**；夜間可聯絡 24 小時急診。\n4. **不要自行催吐**。用鹽水或雙氧水催吐對貓有危險，應交由獸醫處理。\n5. **沒有症狀也應就醫**。部分中毒（例如 [[food:lily]]、[[food:allium]]）的症狀會延遲出現。\n"
+   "text": "---\nslug: emergency\ntype: concept\ntitle: 誤食時怎麼辦\nsum: 發現貓咪誤食危險物品時的處理步驟。\ntags: [概念]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-19\n---\n\n# 誤食時怎麼辦\n\n1. **移開剩下的東西**，避免貓咪繼續吃。\n2. **記錄三件事**：吃了什麼（可拍下包裝或成分表）、大約吃了多少、什麼時候吃的。\n3. **立即聯絡動物醫院**；夜間可聯絡 24 小時急診。如果吃到的是植物，把植物帶去，或用手機拍照，方便獸醫判斷是哪一種。\n4. **不要自行催吐**。用鹽水或雙氧水催吐對貓有危險，應交由獸醫處理。\n5. **沒有症狀也應就醫**。有些中毒一開始看不太出來，例如 [[food:lily]]：早期只是沒精神、流口水、嘔吐，腎臟受損要 12–24 小時後才看得出來，但拖到 18 小時以上才治療，腎臟通常就救不回來了。\n"
   },
   "latte": {
    "path": "wiki/cats/latte.md",
@@ -234,7 +235,7 @@
     "貓大哥"
    ],
    "line": "拉鐵 — 網站導覽員・家裡的貓大哥",
-   "text": "---\nslug: latte\ntype: pet\ntitle: 拉鐵\nen: Latte\nalias: [貓大哥]\nrole: 網站導覽員・家裡的貓大哥\norigin: 待補\nera: 2016 年 4 月 11 日出生（10 歲）\nborn: 2016-04-11\nbreed: 待補\nsize: 胖胖的\nweight: 待補\ncoat: 半長毛\ncolors: 灰白雙色\neyes: 綠眼\ntraits: [灰白雙色, 半長毛, 胖胖的, 綠眼]\nrelated: [mui, maine-coon, ragdoll]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-15\n---\n\n# 拉鐵\n\n## 個性\n家裡的貓大哥。怕生，熟了以後很黏人。很愛吃，但只吃自己的東西，人的食物不碰。對喜歡的東西反應很大，聽到「魚」就醒，看到蝗蟲就興奮，連電視上的棒球冠軍賽都會看。\n\n## 喜歡的東西\n- 魚\n- 肉泥\n- 貓鮮魚肉\n- 逗貓棒\n- 細長條的棒子\n- 咬起來有塑膠聲的東西\n- 線、塑膠繩\n- 被梳毛\n- 氣球\n- 蝗蟲\n- 電視上的棒球冠軍賽\n- 自動貓砂機\n\n## 日常故事\n- 睡得再熟，只要有人說「魚」，他就會馬上跳起來。\n- 看醫生前一口飼料都不吃，一看完馬上怒吃。\n- 看到氣球就很開心。\n- 看到蝗蟲會非常興奮。\n- 電視轉播棒球冠軍賽時，他也會看。\n- 很喜歡家裡的自動貓砂機。\n- 很喜歡被梳毛。\n- 很怕生，熟了以後就變成黏人的貓大哥。\n\n## 健康\n- 曾做過鼻咽部阻塞手術\n- 其他健康紀錄：待補\n\n## 照顧重點\n半長毛，很喜歡被梳毛。只吃自己的飼料和點心，人的食物不碰。線和塑膠繩這類玩具，玩完就收起來。\n"
+   "text": "---\nslug: latte\ntype: pet\ntitle: 拉鐵\nen: Latte\nalias: [貓大哥]\nrole: 網站導覽員・家裡的貓大哥\norigin: 待補\nera: 2016 年 4 月 11 日出生\nborn: 2016-04-11\nbreed: 待補\nsize: 胖胖的\nweight: 待補\ncoat: 半長毛\ncolors: 灰白雙色\neyes: 綠眼\ntraits: [灰白雙色, 半長毛, 胖胖的, 綠眼]\nrelated: [mui, maine-coon, ragdoll]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-19\n---\n\n# 拉鐵\n\n## 個性\n家裡的貓大哥。怕生，熟了以後很黏人。很愛吃，但只吃自己的東西，人的食物不碰。對喜歡的東西反應很大，聽到「魚」就醒，看到蝗蟲就興奮，連電視上的棒球冠軍賽都會看。\n\n## 喜歡的東西\n- 魚\n- 肉泥\n- 貓鮮魚肉\n- 逗貓棒\n- 細長條的棒子\n- 咬起來有塑膠聲的東西\n- 線、塑膠繩\n- 被梳毛\n- 氣球\n- 蝗蟲\n- 電視上的棒球冠軍賽\n- 自動貓砂機\n\n## 日常故事\n- 睡得再熟，只要有人說「魚」，他就會馬上跳起來。\n- 看醫生前一口飼料都不吃，一看完馬上怒吃。\n- 看到氣球就很開心。\n- 看到蝗蟲會非常興奮。\n- 電視轉播棒球冠軍賽時，他也會看。\n- 很喜歡家裡的自動貓砂機。\n- 很喜歡被梳毛。\n- 很怕生，熟了以後就變成黏人的貓大哥。\n\n## 健康\n- 曾做過鼻咽部阻塞手術\n- 其他健康紀錄：待補\n\n## 照顧重點\n半長毛，很喜歡被梳毛。只吃自己的飼料和點心，人的食物不碰。很愛吃魚，餵魚要注意的事見 [[food:raw-fish]]。線和塑膠繩這類玩具，玩完就收起來。\n"
   },
   "mui": {
    "path": "wiki/cats/mui.md",
@@ -250,7 +251,7 @@
     "「真百合」與名字有百合的植物"
    ],
    "line": "「真百合」與名字有百合的植物 — 只有百合屬、萱草屬會讓貓腎衰竭；其他叫「百合」的植物危險程度不同。",
-   "text": "---\nslug: true-lily\ntype: concept\ntitle: 「真百合」與名字有百合的植物\nsum: 只有百合屬與萱草屬會導致貓腎衰竭；其他名稱帶「百合」的植物，危險程度各不相同。\ntags: [概念, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-15\n---\n\n# 「真百合」與名字有百合的植物\n\n許多植物的名稱帶有「百合」（英文 lily），對貓的危險程度卻差異很大。FDA 將它們分為三類：\n\n| 類別 | 植物 | 對貓的影響 | 本站頁面 |\n|---|---|---|---|\n| 導致腎衰竭（最危險） | 百合屬（Lilium）：香水百合、復活節百合（鐵炮百合）、亞洲百合、東方百合、卷丹（虎百合）等；萱草屬（Hemerocallis）：萱草 | 整株有毒，少量即可能在 3 天內引發致命的腎衰竭；狗不會出現腎衰竭 | [[food:lily]] |\n| 不傷腎，但同樣危險 | 鈴蘭、嘉蘭（火焰百合） | 鈴蘭會導致心律不整；嘉蘭的根與塊莖可導致多重器官衰竭；對貓狗都危險 | [[food:lily-of-the-valley]]、[[food:gloriosa]] |\n| 危害較小 | 海芋、白鶴芋、六出花（秘魯百合） | 海芋、白鶴芋含草酸鈣結晶，會刺激口腔與喉嚨；六出花須大量食入才會引起輕微腸胃不適；症狀通常會自行緩解 | [[food:calla-peace-lily]]、[[food:peruvian-lily]] |\n\n**無法確定是哪一種時，一律以最危險的情況處理**：帶著植物或照片，立即就醫（見 [[emergency]]）。\n"
+   "text": "---\nslug: true-lily\ntype: concept\ntitle: 「真百合」與名字有百合的植物\nsum: 只有百合屬與萱草屬會導致貓腎衰竭；其他名稱帶「百合」的植物，危險程度各不相同。\ntags: [概念, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-19\n---\n\n# 「真百合」與名字有百合的植物\n\n許多植物的名稱帶有「百合」（英文 lily），對貓的危險程度卻差異很大。FDA 將它們分為三類：\n\n| 類別 | 植物 | 對貓的影響 | 本站頁面 |\n|---|---|---|---|\n| 導致腎衰竭（最危險） | 百合屬（Lilium）：香水百合、復活節百合（鐵炮百合）、亞洲百合、東方百合、卷丹（虎百合）、台灣百合（野百合）等；萱草屬（Hemerocallis）：萱草（金針花） | 整株有毒，少量即可能在 3 天內引發致命的腎衰竭；狗不會出現腎衰竭 | [[food:lily]] |\n| 不傷腎，但同樣危險 | 鈴蘭、嘉蘭（火焰百合） | 鈴蘭會導致心律不整；嘉蘭的根與塊莖可導致多重器官衰竭；對貓狗都危險 | [[food:lily-of-the-valley]]、[[food:gloriosa]] |\n| 危害較小 | 海芋、白鶴芋、六出花（秘魯百合） | 海芋、白鶴芋含草酸鈣結晶，會刺激口腔與喉嚨；六出花須大量食入才會引起輕微腸胃不適；症狀通常會自行緩解 | [[food:calla-peace-lily]]、[[food:peruvian-lily]] |\n\n**無法確定是哪一種時，一律以最危險的情況處理**：帶著植物或照片，立即就醫（見 [[emergency]]）。\n"
   },
   "food:lily-of-the-valley": {
    "path": "wiki/foods/lily-of-the-valley.md",
@@ -258,7 +259,7 @@
     "鈴蘭"
    ],
    "line": "鈴蘭 — 含會造成心律不整的毒素，可能致命；貓狗都危險。",
-   "text": "---\nslug: \"food:lily-of-the-valley\"\ntype: food\ntitle: 鈴蘭\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-15\n---\n\n# 鈴蘭\n\n## 為什麼不能吃\n鈴蘭的英文是 lily-of-the-valley，但它不是會傷腎的「真百合」（見 [[true-lily]]）。鈴蘭的毒素會讓心臟跳動不正常，可能危及生命，貓和狗都一樣危險。\n\n## 中毒症狀\n心律不整，也可能嘔吐、腹瀉、虛弱。\n\n## 劑量與注意\n來源沒有提到安全劑量。鈴蘭影響的是心臟，**只要吃到就當成急症，立刻就醫。**\n\n## 生活中要注意\n鈴蘭常出現在新娘捧花和進口花材裡。收到花束時，先看看有沒有鈴蘭；有的話，放在貓碰不到的地方。\n\n## 拉鐵提醒\n一串小白鈴鐺垂下來，看起來很好撥，但我不會碰：鈴蘭會讓心臟亂跳。\n"
+   "text": "---\nslug: \"food:lily-of-the-valley\"\ntype: food\ntitle: 鈴蘭\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-19\n---\n\n# 鈴蘭\n\n## 為什麼不能吃\n鈴蘭的英文是 lily-of-the-valley，但它不是會傷腎的「真百合」（見 [[true-lily]]）。鈴蘭的毒素會讓心臟跳動不正常，可能危及生命，貓和狗都一樣危險。\n\n## 中毒症狀\n心律不整，也可能嘔吐、腹瀉、虛弱。\n\n## 劑量與注意\n來源沒有提到安全劑量。鈴蘭影響的是心臟，**只要吃到就當成急症，立刻就醫。**處理步驟見 [[emergency]]。\n\n## 生活中要注意\n鈴蘭常出現在新娘捧花和進口花材裡。收到花束時，先看看有沒有鈴蘭；有的話，放在貓碰不到的地方。\n\n## 拉鐵提醒\n一串小白鈴鐺垂下來，看起來很好撥，但我不會碰：鈴蘭會讓心臟亂跳。\n"
   },
   "food:gloriosa": {
    "path": "wiki/foods/gloriosa.md",
@@ -267,7 +268,7 @@
     "火焰百合"
    ],
    "line": "嘉蘭（火焰百合） — 根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。",
-   "text": "---\nslug: \"food:gloriosa\"\ntype: food\ntitle: 嘉蘭（火焰百合）\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-15\n---\n\n# 嘉蘭（火焰百合）\n\n## 為什麼不能吃\n嘉蘭又叫火焰百合（gloriosa lily、flame lily），它不是會傷腎的「真百合」（見 [[true-lily]]），但根和塊莖可能含有足量的毒素，貓狗啃咬後可能造成嚴重的多重器官衰竭。\n\n## 中毒症狀\n來源只提到多重器官衰竭，沒有列出早期症狀。**發現貓啃過根或塊莖，要立刻就醫。**\n\n## 劑量與注意\n毒性集中在根和塊莖，啃咬就可能中毒。\n\n## 生活中要注意\n嘉蘭是攀緣植物，花是紅黃色、花瓣往後翻，花市偶爾買得到盆栽或切花。換盆、整理花園時，翻出來的塊莖要收好，別讓貓接觸。\n\n## 拉鐵提醒\n它的花像一團火，真正可怕的卻是埋在土裡的塊莖。翻土的時候，別讓我湊過去。\n"
+   "text": "---\nslug: \"food:gloriosa\"\ntype: food\ntitle: 嘉蘭（火焰百合）\nlv: 3\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-19\n---\n\n# 嘉蘭（火焰百合）\n\n## 為什麼不能吃\n嘉蘭又叫火焰百合（gloriosa lily、flame lily），它不是會傷腎的「真百合」（見 [[true-lily]]），但根和塊莖可能含有足量的毒素，貓狗啃咬後可能造成嚴重的多重器官衰竭。\n\n## 中毒症狀\n來源只提到多重器官衰竭，沒有列出早期症狀。**發現貓啃過根或塊莖，要立刻就醫。**處理步驟見 [[emergency]]。\n\n## 劑量與注意\n毒性集中在根和塊莖，啃咬就可能中毒。\n\n## 生活中要注意\n嘉蘭是攀緣植物，花是紅黃色、花瓣往後翻，花市偶爾買得到盆栽或切花。換盆、整理花園時，翻出來的塊莖要收好，別讓貓接觸。\n\n## 拉鐵提醒\n它的花像一團火，真正可怕的卻是埋在土裡的塊莖。翻土的時候，別讓我湊過去。\n"
   },
   "food:calla-peace-lily": {
    "path": "wiki/foods/calla-peace-lily.md",
@@ -286,6 +287,56 @@
    ],
    "line": "六出花（秘魯百合） — 大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。",
    "text": "---\nslug: \"food:peruvian-lily\"\ntype: food\ntitle: 六出花（秘魯百合）\nlv: 1\ncat: 植物\ntags: [飲食禁忌, 植物]\nsources:\n  - \"FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）\"\nupdated: 2026-12-15\n---\n\n# 六出花（秘魯百合）\n\n## 為什麼不能吃\n六出花（Peruvian lily）會讓腸胃不舒服，但不會讓貓腎衰竭。它長得很像小一號的「真百合」，很容易認錯（見 [[true-lily]]）。\n\n## 中毒症狀\n輕微嘔吐、腹瀉，通常會自己好。\n\n## 劑量與注意\n要吃下大量才會出現症狀。不過它和真百合外觀相近，**分不出來的時候，就當成真百合處理**，帶著植物或照片就醫。\n\n## 生活中要注意\n六出花是花束裡很常見的配花，花瓣上有細細的斑紋。收到花束時，也順便確認裡面有沒有真百合。\n\n## 拉鐵提醒\n六出花本身不太毒，可是它跟百合長得太像了。整束花放在我碰不到的地方，最省事。\n"
+  },
+  "src:fda-lilies": {
+   "path": "wiki/summaries/fda-lilies.md",
+   "names": [
+    "FDA",
+    "百合與好奇的貓"
+   ],
+   "line": "FDA：百合與好奇的貓 — FDA 衛教文章：真百合與萱草讓貓腎衰竭的時間軸，以及其他名字有百合的植物。",
+   "text": "---\nslug: \"src:fda-lilies\"\ntype: source\ntitle: FDA：百合與好奇的貓\nsum: 美國 FDA 的衛教文章：哪些「百合」會讓貓腎衰竭、症狀時間軸，以及名字有百合但危險程度不同的植物。\npublisher: 美國食品藥物管理局（FDA）\npublished: 2021-09-16\nurl: \"https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination\"\nfile: 2026-12-15-fda-lilies.pdf\nchecked: 已存檔，全文已對照（2026-12-15）\ntags: [來源, 植物]\nsources: [sources/2026-12-15-fda-lilies.pdf]\nupdated: 2026-12-19\n---\n\n# FDA：百合與好奇的貓\n\n原文標題是「Lovely Lilies and Curious Cats: A Dangerous Combination」，美國政府公開資料，PDF 一起放在 sources/。\n\n## 重點\n\n- 百合屬（真百合）和萱草屬**整株有毒**：莖、葉、花、花粉，連花瓶裡的水都算。咬一小口葉子或花瓣、理毛時舔到幾粒花粉，就可能在 3 天內造成致命的腎衰竭。\n- 毒素只影響貓，目前還不知道是什麼成分；狗吃了頂多腸胃不適，不會腎衰竭。\n- 症狀時間軸：0–12 小時活動力下降、流口水、嘔吐、食慾變差；12–24 小時開始傷腎（尿量變多、脫水）；24–72 小時腎衰竭，不治療會死亡。\n- 越早治療預後越好；拖過 **18 小時**才治療，腎損傷通常無法恢復。\n- 鈴蘭會造成心律不整，嘉蘭的根和塊莖可能造成多重器官衰竭，兩者對貓狗都很危險，但不會傷腎。\n- 海芋、白鶴芋含不溶性草酸鈣結晶，會刺激口腔和喉嚨；六出花要吃很多才會輕微腸胃不適。症狀通常會自己緩解。\n- 懷疑誤食就馬上聯絡獸醫，最好把植物帶去或拍照。\n\n## 影響的頁面\n\n| 頁面 | 變動 |\n|---|---|\n| [[food:lily]] | 修改：補上症狀時間軸、18 小時期限、整株有毒、狗不會腎衰竭；來源改為 FDA |\n| [[true-lily]] | 新增：名字有「百合」的植物三類對照表 |\n| [[food:lily-of-the-valley]] | 新增 |\n| [[food:gloriosa]] | 新增 |\n| [[food:calla-peace-lily]] | 新增 |\n| [[food:peruvian-lily]] | 新增 |\n\n## 和舊內容的差異\n\n| 項目 | 匯入前的說法 | FDA 的說法 | 處理 |\n|---|---|---|---|\n| 症狀 | 嘔吐、流口水、食慾不振，1–3 天內可能腎衰竭 | 分三段：0–12 小時早期症狀、12–24 小時傷腎、24–72 小時腎衰竭 | 改成 FDA 的時間軸 |\n| 治療期限 | 沒寫 | 拖過 18 小時通常無法恢復 | 新增 |\n| 有毒部位 | 只提到花粉、花瓶水 | 整株有毒 | 改成整株 |\n| 對狗的影響 | 沒寫 | 狗不會腎衰竭 | 新增，說明毒素只影響貓 |\n| 來源 | ASPCA、Cornell（未核對） | FDA（已存檔） | 換成 FDA |\n\n兩邊沒有互相矛盾：FDA 的說法比較完整，舊內容的「1–3 天內腎衰竭」和 FDA 的「24–72 小時」一致。\n"
+  },
+  "src:aspca-people-foods": {
+   "path": "wiki/summaries/aspca-people-foods.md",
+   "names": [
+    "ASPCA",
+    "不要餵寵物吃的人類食物"
+   ],
+   "line": "ASPCA：不要餵寵物吃的人類食物 — ASPCA 的人類食物清單，本站大部分飲食禁忌頁的來源。",
+   "text": "---\nslug: \"src:aspca-people-foods\"\ntype: source\ntitle: ASPCA：不要餵寵物吃的人類食物\nsum: ASPCA 動物毒物控制中心整理的人類食物清單，是本站大部分飲食禁忌頁的主要來源。\npublisher: 美國防止虐待動物協會（ASPCA）\nurl: \"https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets\"\nchecked: 網頁內容已對照（2026-12-15）；有著作權，PDF 不放進公開的 repo\ntags: [來源, 飲食禁忌]\nsources: [\"ASPCA: People Foods to Avoid Feeding Your Pets\"]\nupdated: 2026-12-19\n---\n\n# ASPCA：不要餵寵物吃的人類食物\n\n原文標題是「People Foods to Avoid Feeding Your Pets」。這頁寫給所有寵物飼主，不是專門寫貓，所以有些項目的證據主要來自狗。\n\n## 重點\n\n- 洋蔥、大蒜、青蔥等蔥屬植物會破壞紅血球，貓比狗更容易受影響。\n- 巧克力、咖啡、含咖啡因的飲料含甲基黃嘌呤，會造成嘔吐、心律不整、顫抖，嚴重時致命。\n- 酒精對動物的影響和人一樣，但小動物少量就會中毒；生麵團會在胃裡發酵膨脹、產生酒精。\n- 葡萄和葡萄乾可能造成腎衰竭，目前主要在狗身上證實。\n- 木糖醇會讓狗的胰島素大量分泌、血糖過低，也可能傷肝。\n- 多數成貓消化不了乳糖，牛奶和乳製品容易造成腹瀉。\n- 生肉、生蛋可能帶有沙門氏菌、大腸桿菌；骨頭可能刺傷或卡住消化道。\n- 鹽分太多會造成鈉離子中毒。\n\n## 影響的頁面\n\n[[food:allium]]、[[food:chocolate]]、[[food:alcohol]]、[[food:grape]]、[[food:xylitol]]、[[food:milk]]、[[food:raw]]、[[food:salty]]\n\n## 還沒收錄的項目\n\nASPCA 這頁另外還列了酪梨、柑橘類、椰子和椰子油、夏威夷豆和其他堅果。本站還沒有這幾頁，是下一次 ingest 可以補的資料缺口。\n"
+  },
+  "src:home-records": {
+   "path": "wiki/summaries/home-records.md",
+   "names": [
+    "家裡的日常紀錄"
+   ],
+   "line": "家裡的日常紀錄 — 大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。",
+   "text": "---\nslug: \"src:home-records\"\ntype: source\ntitle: 家裡的日常紀錄\nsum: 拉鐵和 Mui 的主人大魚提供的日常紀錄和照片，是兩隻貓個人頁的來源。\npublisher: 大魚（拉鐵和 Mui 的主人）\nfile: private/\nchecked: 私人資料，不公開；原始檔在 sources/private/，不進 Git\ntags: [來源, 家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-19\n---\n\n# 家裡的日常紀錄\n\n拉鐵和 Mui 的主人大魚提供的資料，包括文字紀錄和照片。\n\n## 內容\n\n- 拉鐵：生日、外型、個性（怕生、熟了很黏人）、愛吃的東西、喜歡的玩具、日常故事、做過鼻咽部阻塞手術。\n- Mui：灰色虎斑、個性「仙女飄飄」、常拉肚子。\n- 照片：拉鐵 3 張、Mui 1 張、兩隻貓的合照 1 張。\n\n## 影響的頁面\n\n[[latte]]、[[mui]]\n\n## 隱私處理\n\n- 只寫貓：不放家人的名字和照片，主人只用暱稱「大魚」。\n- 不寫醫院名稱，也不寫資料是從哪個平台來的。\n- 照片先清掉 EXIF（拍攝位置、時間），裁掉人物後才放上網站。\n- 原始檔放在 sources/private/，不上傳到 GitHub。\n"
+  },
+  "qa:milk-tea": {
+   "path": "wiki/answers/milk-tea.md",
+   "names": [
+    "貓可以喝奶茶嗎？"
+   ],
+   "line": "貓可以喝奶茶嗎？ — 不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。",
+   "text": "---\nslug: \"qa:milk-tea\"\ntype: answer\ntitle: \"貓可以喝奶茶嗎？\"\nsum: \"不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [food:chocolate, food:milk]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 貓可以喝奶茶嗎？\n\n奶茶不能給貓喝喵！茶裡有咖啡因，會刺激貓的神經和心臟，可能造成嘔吐、躁動、心律不整，詳見 [[food:chocolate]]。奶茶裡的牛奶也是問題：多數成貓消化不了乳糖，喝了容易拉肚子、脹氣，詳見 [[food:milk]]。本大哥愛吃魚，人喝的東西一口都不碰，你們喝完記得收走，別放在桌上讓貓舔到。\n"
+  },
+  "qa:apartment-breeds": {
+   "path": "wiki/answers/apartment-breeds.md",
+   "names": [
+    "哪些貓適合住公寓？"
+   ],
+   "line": "哪些貓適合住公寓？ — 英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。",
+   "text": "---\nslug: \"qa:apartment-breeds\"\ntype: answer\ntitle: \"哪些貓適合住公寓？\"\nsum: \"英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [british-shorthair, persian, maine-coon]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 哪些貓適合住公寓？\n\n個性安靜、獨立，不需要太大活動空間的貓，最適合住公寓喵。[[british-shorthair]]個性獨立穩定、不太黏人，能適應公寓等室內環境；[[persian]]安靜溫和、喜歡規律作息，也很適合室內飼養。反過來說，[[maine-coon]]體型大，需要比較寬敞的活動空間，住小公寓要多考慮一下。\n"
+  },
+  "qa:ragdoll-vs-maine-coon": {
+   "path": "wiki/answers/ragdoll-vs-maine-coon.md",
+   "names": [
+    "布偶貓和緬因貓差在哪？"
+   ],
+   "line": "布偶貓和緬因貓差在哪？ — 兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。",
+   "text": "---\nslug: \"qa:ragdoll-vs-maine-coon\"\ntype: answer\ntitle: \"布偶貓和緬因貓差在哪？\"\nsum: \"兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [ragdoll, maine-coon]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 布偶貓和緬因貓差在哪？\n\n兩種都是大型的半長毛貓，差別主要在個性和照顧喵。[[ragdoll]]親人又溫順，常跟著主人在家裡走來走去，每週梳毛 2 次，貓砂盆和跳台要挑大尺寸。[[maine-coon]]骨架粗壯、耳尖有簇毛，個性聰明親人，被叫做「溫柔的巨人」，需要比較寬敞的活動空間，每週要梳毛 2–3 次。簡單說，一個是溫順的跟班，一個是健壯的好夥伴。\n"
   }
  }
 }

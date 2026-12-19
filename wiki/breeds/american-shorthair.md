@@ -18,7 +18,7 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: American Shorthair"
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 
 # 美國短毛貓
@@ -31,4 +31,3 @@ updated: 2026-12-15
 
 ## 常見遺傳疾病
 - [[hcm]]
-- 肥胖
