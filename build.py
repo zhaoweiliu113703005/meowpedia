@@ -1,5 +1,6 @@
 """MeowPedia 建置：schema.json ＋ wiki/*.md → dist/index.html（單一檔案網站，直接拖到 Vercel 部署）
-另外產生 wiki/index.md（依 schema 自動產生的目錄）與 preview/latte_preview.html（3D 拉鐵獨立預覽）。
+另外產生 wiki/index.md（依 schema 自動產生的目錄）、preview/latte_preview.html（3D 拉鐵獨立預覽）
+與 api/_wiki.json（問答後端 api/ask.py 讀的 wiki 資料，只含 track:true 的頁面）。
 用法：python build.py      不需要安裝任何套件（front matter 用 schema.json 規定的 YAML 子集，自己解析）
 
 LLM Wiki 三層：
@@ -27,6 +28,7 @@ R = Path(__file__).parent
 WIKI = R / "wiki"
 LINK = re.compile(r"\[\[([\w:.-]+)\]\]")
 WARN = []
+NAMES = {}  # slug → 問答檢索用的名稱（title 拆開、en、alias）
 
 
 def warn(where, msg):
@@ -202,6 +204,9 @@ def load(schema):
                 obj[pt.get("data_keys", {}).get(k, k)] = page[k]
         data[pt["data"]].append(obj)
         wiki_src[slug] = {"path": rel, "text": raw}
+        names = [w for w in re.split(r"[、（）／()/]", str(page.get("title", ""))) if w.strip()]
+        names += [str(page[k]) for k in ("en",) if page.get(k)] + [str(a).split("（")[0] for a in page.get("alias") or []]
+        NAMES[slug] = list(dict.fromkeys(n.strip() for n in names if n.strip()))
     for f in sorted(WIKI.glob("*/*.md")):
         if f.resolve() not in known_files:
             warn(str(f.relative_to(R)).replace("\\", "/"), "未登記：schema.json 沒有這頁的 PageSpec，不會發佈")
@@ -322,11 +327,18 @@ mountLatte(document.getElementById("stage"),{{onPoke(){{const b=document.getElem
     (out_dir / "preview").mkdir(parents=True, exist_ok=True)
     (out_dir / "preview/latte_preview.html").write_text(preview, encoding="utf-8")
 
+    # 問答後端（api/ask.py）用的資料：index.md ＋ 每個 track:true 頁面的原文
+    lines = dict(re.findall(r"^- \[\[([\w:.-]+)\]\] (.*)$", idx, re.M))
+    api = {"index": idx, "pages": {s: {"path": v["path"], "names": NAMES.get(s, []), "line": lines.get(s, ""), "text": v["text"]}
+                                   for s, v in wiki_src.items()}}
+    (out_dir / "api").mkdir(parents=True, exist_ok=True)
+    (out_dir / "api/_wiki.json").write_text(json.dumps(api, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+
     n = {k: len(v) for k, v in data.items()}
     print(f"wiki → {n}，log {len(log)} 筆；track:false {sum(1 for s in status.values() if s in ('proposed', 'hidden'))} 頁")
     for where, msg in WARN:
         print(f"  ⚠ {where}：{msg}")
-    print(f"built {out_dir / 'dist/index.html'}、{out_dir / 'preview/latte_preview.html'}、{out_dir / 'wiki/index.md'}")
+    print(f"built {out_dir / 'dist/index.html'}、{out_dir / 'preview/latte_preview.html'}、{out_dir / 'wiki/index.md'}、{out_dir / 'api/_wiki.json'}")
 
 
 if __name__ == "__main__":

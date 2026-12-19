@@ -13,10 +13,20 @@
 
 ## 開發
 ```
-python build.py   # schema.json + wiki/*.md → dist/index.html（網站）、wiki/index.md、preview/latte_preview.html
+python build.py   # schema.json + wiki/*.md → dist/index.html（網站）、wiki/index.md、api/_wiki.json、preview/latte_preview.html
 ```
 流程：讀 `schema.json` → 載入每個 `track: true` 頁面的 wiki 檔 → 檢查欄位（未知欄位、缺欄位、斷鏈、待建立會印出警告）→ 重建 `wiki/index.md` → 內嵌成單一 HTML。不需要安裝任何套件。
-改完記得重新 build，並把 `dist/index.html` 一起 commit；push 到 main 後 Vercel 會自動部署 `dist/`。
+改完記得重新 build，並把 `dist/index.html`、`api/_wiki.json` 一起 commit；push 到 main 後 Vercel 會自動部署 `dist/`。
+
+## 問答（Query）：拉鐵 × LLM
+網站的「問答」頁把問題送到 `/api/ask`（`api/ask.py`，Vercel Python serverless function）：
+1. 讀 `api/_wiki.json`（build 產生，只含 `track: true` 的頁面），用關鍵字從 index.md 找出最相關的 3 頁
+2. 組 prompt：system＝`api/latte_prompt.md`（拉鐵的說話規則）＋ `wiki/cats/latte.md`；user＝index.md ＋ 相關頁面原文 ＋ 問題
+3. 呼叫 Agnes AI（OpenAI 相容 API，模型 `agnes-3.0-flash`）
+4. 回答裡的 `[[slug]]` 由網站轉成連結；連不上 LLM 時，改用瀏覽器裡的關鍵字版本回答
+
+金鑰放在 Vercel → Settings → Environment Variables 的 `AGNES_API_KEY`，不寫進程式碼。打開 `/api/ask` 可以看到 `"ready": true/false`（只顯示有沒有設定，不顯示金鑰）。
+想改拉鐵的口吻，改 `api/latte_prompt.md`；想改他的個性，改 `wiki/cats/latte.md` 再 build。
 
 ## 其他檔案
 - `src/index.template.html`：網站模板（CSS + JS，hash 路由）

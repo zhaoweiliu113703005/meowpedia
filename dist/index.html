@@ -875,14 +875,30 @@ function ask(q){q=q.trim();if(!q)return null;const ql=q.toLowerCase();
  const top=BREEDS.map(b=>[b,score(b)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
  if(!top.length)return{v:"嗯……我把 index.md 翻遍了，還是找不到。",h:`<p>wiki 裡目前沒有相關資料。換個問法，或點上面的範例問題試試看。</p>`};
  return{v:V,h:`<p>找到 ${top.length} 個相關頁面：</p><ul>${top.map(([b])=>`<li>${wl(b.id)}：${esc(b.temper)}</li>`).join("")}</ul>`}}
+// LLM 的回答：[[slug]] 換成連結（不存在的頁面只留文字）、**粗體**、以「- 」開頭的行變成清單
+function llmHtml(t){const il=x=>esc(x).replace(/\[\[([\w:.-]+)\]\]/g,(m,id)=>href(id)?wl(id):"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+ let o="",li=[];const flush=()=>{if(li.length)o+=`<ul>${li.map(x=>`<li>${il(x)}</li>`).join("")}</ul>`;li=[]};
+ String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=/^[-*•]\s+(.*)$/.exec(x);if(m)li.push(m[1]);else{flush();o+=`<p>${il(x.replace(/^#+\s*/,""))}</p>`}});flush();return o}
 function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),...(P.mui?["Mui 為什麼常拉肚子？"]:[]),"貓可以吃洋蔥嗎？","貓可以喝奶茶嗎？","貓不能吃什麼？","哪些貓適合住公寓？","布偶貓和緬因貓差在哪？","曼赤肯"];
- $("#app").innerHTML=`<h1>問拉鐵</h1><p class="muted">拉鐵會先讀 <a href="#/index">index.md</a>，找出相關頁面，再根據頁面內容回答，並附上連結。<br>目前是示範版：在瀏覽器裡比對關鍵字、套用回答範本；串接 LLM API 的版本還在開發中。</p>
+ $("#app").innerHTML=`<h1>問拉鐵</h1><p class="muted">拉鐵會先讀 <a href="#/index">index.md</a>，找出相關的 wiki 頁面，再把頁面內容交給 LLM（Agnes AI）用拉鐵的口吻回答，並附上連結。wiki 沒寫的，他會說不確定。<br>連不上 LLM 時，改用瀏覽器裡的關鍵字比對回答。</p>
  <form class="ask" id="af"><input id="aq" placeholder="例如：貓可以吃洋蔥嗎？"><button class="btn fill">提問</button></form><div class="examples">${ex.map(e=>`<button class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
  <div class="chat">${stage("askStage")}<div><div class="who">${meAv("sm")}拉鐵</div><div class="answer" id="ans"><p class="voice">問我吧！</p><p>吃的、品種、我們家的貓都可以問。我會先翻 <a href="#/index">index.md</a>，回答都附上頁面連結。</p></div></div></div>`;
  const h3d=mountGuide("askStage",{rotY:-0.25,label:"3D 拉鐵：點一下他會跳"});
- const go=q=>{$("#aq").value=q;const r=ask(q);if(!r)return;$("#ans").innerHTML=`<div class="fade"><p class="voice">${r.v}</p>${r.h}</div>`;h3d&&h3d.jump()};
+ let turn=0;
+ const show=h=>{$("#ans").innerHTML=`<div class="fade">${h}</div>`};
+ const offline=(q,note)=>{const r=ask(q);if(!r)return;show(`<p class="voice">${r.v}</p>${r.h}${note?`<p class="muted">（${note}，這是離線版回答）</p>`:""}`);h3d&&h3d.jump()};
+ const go=async q=>{q=q.trim();$("#aq").value=q;if(!q)return;const my=++turn;
+  if(!location.protocol.startsWith("http"))return offline(q);
+  show(`<p class="voice">等我一下，本大哥翻一下 wiki……</p>`);
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+   const res=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q}),signal:ctl.signal});clearTimeout(tm);
+   const d=await res.json().catch(()=>({}));if(my!==turn)return;
+   if(!res.ok||!d.answer)return offline(q,{429:"拉鐵被問太多次了，休息一下",503:"LLM 還沒設定好"}[res.status]||"LLM 暫時連不上");
+   const pages=(d.pages||[]).filter(href);
+   show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
+  catch(e){if(my===turn)offline(q,"LLM 暫時連不上")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],["飲食禁忌 13 頁＋誤食處理",1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端",0],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源 → 自動更新相關頁面",1],["index.md／log.md／Lint 報告",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Ingest 示範三：家裡的日常紀錄 → 更新拉鐵、Mui 頁＋index.md＋log.md",DEMOS.some(d=>d.id==="home")?1:0],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI）",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">政大 資科三 劉昭緯 · 「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
  <h2>動機</h2><p>貓咪品種的資料散在各貓協會、維基百科和寵物網站，說法不一，中文資料又少；飼主最常問的「貓可以吃這個嗎？」，答案也東一篇、西一篇。</p>
