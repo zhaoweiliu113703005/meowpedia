@@ -4,6 +4,7 @@ LLM Wiki 的 Query 流程：
   ① 讀 index.md，用關鍵字找出和問題最相關的 wiki 頁面（最多 3 頁）
   ② 組 prompt：system＝拉鐵人設（api/latte_prompt.md ＋ wiki/cats/latte.md）
               user＝index.md ＋ 相關頁面的 Markdown 原文 ＋ 問題
+     找不到相關頁面、問題也跟貓無關 → 直接婉拒，不呼叫 LLM（第二道鎖在 latte_prompt.md 第 8 條）
   ③ 呼叫 Agnes AI（OpenAI 相容 API，跟 Colab 筆記本用的同一個服務）
   ④ 回傳答案；答案裡的 [[slug]] 由網站轉成可以點的連結
 
@@ -49,6 +50,10 @@ SYNONYMS = {
 
 # 問句裡常見、沒有區辨力的兩字詞
 STOP = {"可以", "什麼", "怎麼", "為什", "麼辦", "哪些", "比較", "一下", "這個", "那個", "有沒", "沒有", "如果", "因為", "可能", "需要", "我家", "你們", "請問", "知道", "一點", "喜歡"}
+
+# 第一道鎖：wiki 找不到相關頁面、問題裡也沒有貓相關的字 → 不呼叫 LLM，直接婉拒（也省額度）
+CAT_WORDS = ["貓", "喵", "拉鐵", "mui", "cat", "kitten", "獸醫", "飼料", "罐頭", "貓砂", "肉泥", "結紮", "疫苗", "毛球", "品種", "協會"]
+OFF_TOPIC = "這個本大哥不懂喵。我只聊貓的事：貓不能吃什麼、常見品種，還有我們家的貓。換個貓的問題問我吧！"
 
 _WIKI = None
 
@@ -136,6 +141,8 @@ class handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": "empty"})
         q = q[:MAX_Q]
         slugs = retrieve(q)
+        if not slugs and not any(w in q.lower() for w in CAT_WORDS):
+            return self._send(200, {"answer": OFF_TOPIC, "pages": [], "model": MODEL, "off_topic": True})
         try:
             answer = call_llm(build_messages(q, slugs))
         except RuntimeError:

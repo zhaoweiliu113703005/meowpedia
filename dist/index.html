@@ -895,6 +895,7 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),...(P.mui
    const d=await res.json().catch(()=>({}));if(my!==turn)return;
    if(!res.ok||!d.answer)return offline(q,{429:"拉鐵被問太多次了，休息一下",503:"LLM 還沒設定好"}[res.status]||"LLM 暫時連不上");
    const pages=(d.pages||[]).filter(href);
+   if(d.off_topic){show(llmHtml(d.answer));h3d&&h3d.jump();return}
    show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
   catch(e){if(my===turn)offline(q,"LLM 暫時連不上")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
