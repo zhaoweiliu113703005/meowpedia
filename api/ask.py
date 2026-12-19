@@ -155,7 +155,8 @@ class handler(BaseHTTPRequestHandler):
             return self._send(429 if e.code == 429 else 502, {"error": f"llm-{e.code}"})
         except Exception:
             return self._send(502, {"error": "llm-failed"})
-        self._send(200, {"answer": answer, "pages": slugs, "model": MODEL})
+        shown = (["latte"] if any(w in q.lower() for w in ("拉鐵", "latte")) else []) + slugs  # 拉鐵的頁面一直在 system 裡
+        self._send(200, {"answer": answer, "pages": shown, "model": MODEL})
 
     def log_message(self, *args):
         pass
