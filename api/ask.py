@@ -111,7 +111,7 @@ def call_llm(messages):
     key = os.environ.get("AGNES_API_KEY")
     if not key:
         raise RuntimeError("no-key")
-    body = json.dumps({"model": MODEL, "messages": messages, "temperature": 0.7, "max_tokens": 600}).encode("utf-8")
+    body = json.dumps({"model": MODEL, "messages": messages, "temperature": 0.3, "max_tokens": 600}).encode("utf-8")
     req = urllib.request.Request(f"{BASE_URL}/chat/completions", data=body, method="POST",
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     with urllib.request.urlopen(req, timeout=25) as r:
