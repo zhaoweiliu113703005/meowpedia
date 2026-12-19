@@ -2,8 +2,8 @@
 
 LLM Wiki 的 Query 流程：
   ① 讀 index.md，用關鍵字找出和問題最相關的 wiki 頁面（最多 3 頁）
-  ② 組 prompt：system＝拉鐵人設（api/latte_prompt.md ＋ wiki/cats/latte.md）
-              user＝index.md ＋ 相關頁面的 Markdown 原文 ＋ 問題
+  ② 組 prompt：system＝拉鐵人設（api/latte_prompt.md）＋ wiki/cats/latte.md ＋ index.md ＋ 相關頁面原文
+              user＝問題
      找不到相關頁面、問題也跟貓無關 → 直接婉拒，不呼叫 LLM（第二道鎖在 latte_prompt.md 第 8 條）
   ③ 呼叫 Agnes AI（OpenAI 相容 API，跟 Colab 筆記本用的同一個服務）
   ④ 回傳答案；答案裡的 [[slug]] 由網站轉成可以點的連結
@@ -96,14 +96,14 @@ def retrieve(q, k=TOP_K):
 
 
 def build_messages(q, slugs):
-    """② 組 prompt。"""
+    """② 組 prompt：wiki 內容放在 system，當成拉鐵本來就知道的事；user 只放問題。"""
     w = wiki()
-    system = (HERE / "latte_prompt.md").read_text(encoding="utf-8").replace("{{LATTE}}", w["pages"]["latte"]["text"])
-    pages = "\n\n".join(f"----- [[{s}]]（{w['pages'][s]['path']}）-----\n{w['pages'][s]['text']}" for s in slugs)
-    user = (f"【index.md】\n{w['index']}\n\n"
-            f"【相關頁面】\n{pages or '（沒有找到相關頁面，只能根據 index.md 回答）'}\n\n"
-            f"【問題】\n{q}")
-    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    pages = "\n\n".join(f"----- [[{s}]] -----\n{w['pages'][s]['text']}" for s in slugs)
+    system = ((HERE / "latte_prompt.md").read_text(encoding="utf-8")
+              .replace("{{LATTE}}", w["pages"]["latte"]["text"])
+              .replace("{{INDEX}}", w["index"])
+              .replace("{{PAGES}}", pages or "（這題沒有找到相關頁面，只能根據上面的目錄回答）"))
+    return [{"role": "system", "content": system}, {"role": "user", "content": q}]
 
 
 def call_llm(messages):
