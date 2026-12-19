@@ -53,6 +53,8 @@ STOP = {"可以", "什麼", "怎麼", "為什", "麼辦", "哪些", "比較", "�
 
 # 第一道鎖：wiki 找不到相關頁面、問題裡也沒有貓相關的字 → 不呼叫 LLM，直接婉拒（也省額度）
 CAT_WORDS = ["貓", "喵", "拉鐵", "mui", "cat", "kitten", "獸醫", "飼料", "罐頭", "貓砂", "肉泥", "結紮", "疫苗", "毛球", "品種", "協會"]
+GREETING = "嗨，我是拉鐵，這裡的導覽員喵！想知道貓不能吃什麼、哪個品種適合你，或是我們家的貓，都可以問我。"
+GREET_RE = re.compile(r"^(你好|您好|嗨|哈囉|哈嘍|安安|hi|hello|hey|喵+)[\s!！。～~,，、?？]*(拉鐵)?[\s!！。～~?？]*$", re.I)
 OFF_TOPIC = "這個本大哥不懂喵。我只聊貓的事：貓不能吃什麼、常見品種，還有我們家的貓。換個貓的問題問我吧！"
 
 _WIKI = None
@@ -140,6 +142,8 @@ class handler(BaseHTTPRequestHandler):
         if not q:
             return self._send(400, {"error": "empty"})
         q = q[:MAX_Q]
+        if GREET_RE.match(q):
+            return self._send(200, {"answer": GREETING, "pages": [], "model": MODEL, "off_topic": True})
         slugs = retrieve(q)
         if not slugs and not any(w in q.lower() for w in CAT_WORDS):
             return self._send(200, {"answer": OFF_TOPIC, "pages": [], "model": MODEL, "off_topic": True})
