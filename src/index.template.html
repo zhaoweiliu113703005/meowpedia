@@ -267,7 +267,7 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 <header><div class="bar">
 <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
 <nav id="nav">
-<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ask" data-k="ask">拉鐵式問答</a><details class="more" id="techMenu"><summary>技術</summary><div class="menu"><a href="#/llmwiki" data-k="llmwiki">LLM Wiki 是什麼</a><a href="#/howto" data-k="howto">怎麼新增資料</a><a href="#/askhow" data-k="askhow">拉鐵式問答怎麼做的</a></div></details><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/src" data-k="src">來源</a><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
+<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ask" data-k="ask">拉鐵式問答</a><details class="more" id="techMenu"><summary>技術</summary><div class="menu"><a href="#/llmwiki" data-k="llmwiki">LLM Wiki 是什麼</a><a href="#/howto" data-k="howto">怎麼新增資料</a><a href="#/askhow" data-k="askhow">拉鐵式問答怎麼做的</a></div></details><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/src" data-k="src">source</a><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
 </nav>
 <div class="search"><input id="q" placeholder="搜尋品種、食物、拉鐵" autocomplete="off"><div class="sr" id="sr"></div></div>
 </div></header>
@@ -587,15 +587,14 @@ function askhow(){
  <h2>連不上 LLM 的時候</h2><p>LLM 被限流、金鑰沒設好或連線失敗時，網站會改用瀏覽器裡的關鍵字比對回答，並標註「這是離線版回答」，展示時不會整個壞掉。</p>
  <h2>不保存任何提問</h2><p>問題只用來找頁面，再送到 Agnes AI 產生回答；本站後端不寫紀錄、不存資料庫，也不會把提問存回 wiki。Karpathy 的 LLM Wiki 原本是個人知識庫：你自己跟 LLM agent（例如 Claude Code）對話，好答案會存回 wiki。本站把問答做成網站上人人都能用的功能，提問者是陌生人，所以刻意不做這一步。</p>`}
 // ---- 來源：sources/ 的清單（sources/SOURCES.md）＋ 來源摘要頁（wiki/summaries/）----
-function sumFor(x){return SRCL.find(s=>(s.file&&x.file&&s.file===x.file)||(s.url&&x.url&&s.url===x.url))}
-function sourcesPage(){
- $("#app").innerHTML=`<h1>來源</h1><p class="muted">LLM Wiki 的第一層。原始來源放在 <a href="${GH}/tree/main/sources" target="_blank" rel="noopener">sources/</a>，放進去就不再修改；LLM 讀過的來源會在 wiki 裡寫一頁來源摘要，記下重點、影響了哪些頁面，以及和舊內容的差異。</p>
- <h2>來源摘要（${SRCL.length}）</h2><div class="grid">${SRCL.map(x=>`<a class="food" href="#/src/${x.id}"><span class="tag">${esc(x.publisher)}</span><h4>${esc(x.title)}</h4><p>${plain(x.sum)}</p></a>`).join("")}</div>
- <h2>完整來源清單（${SOURCE_LIST.length}）</h2><p class="muted">wiki 各頁引用的所有來源，來自 <a href="${GH}/blob/main/sources/SOURCES.md" target="_blank" rel="noopener">sources/SOURCES.md</a>。有著作權的網頁只列網址，不放檔案；家裡的日常紀錄不公開。</p>
- <div class="tablewrap"><table><tr><th>來源</th><th>原始檔</th><th>引用頁面</th><th>狀態</th></tr>${SOURCE_LIST.map(x=>{const sm=sumFor(x);return`<tr><td>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}${sm?`<br><a href="#/src/${sm.id}" style="font-size:13px">→ 來源摘要</a>`:""}</td><td>${x.file?(x.file.startsWith("private")?`<span class="muted">不公開</span>`:`<a href="${ghFile(x.file)}" target="_blank" rel="noopener">${esc(x.file)}</a>`):`<span class="muted">—</span>`}</td><td>${x.pages.map(t=>wl(t)).join("、")}</td><td style="font-size:13px">${esc(x.status)}</td></tr>`}).join("")}</table></div>`}
+function sourcesPage(){const kb=n=>n>=1024?Math.round(n/1024)+" KB":n+" B";
+ const rows=SOURCE_FILES.map((f,k)=>{const name=f.name+(f.dir?"/":""),pad=" ".repeat(Math.max(2,30-name.length));
+  return(k===SOURCE_FILES.length-1?"└── ":"├── ")+(f.dir?`${esc(name)}${pad}<span class="muted">不公開，不進 Git</span>`:`<a href="${ghFile(f.name)}" target="_blank" rel="noopener">${esc(name)}</a>${pad}<span class="muted">${kb(f.size)}</span>`)}).join("\n");
+ $("#app").innerHTML=`<h1>source</h1><p class="muted">原始來源放在 sources/，放進來就不再修改。<a href="${GH}/tree/main/sources" target="_blank" rel="noopener">在 GitHub 上看 ↗</a></p>
+ <pre>sources/\n${rows}</pre><h2>SOURCES.md</h2><pre>${esc(SOURCES_MD)}</pre>`}
 function srcPage(id){const x=SR[id];if(!x)return notFound("src/"+id);const slug="src:"+id;
  const meta=[["發布者",esc(x.publisher)],["發布日期",x.published?esc(x.published):""],["網址",x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.url)}</a>`:""],["原始檔",x.file?(x.file.startsWith("private")?`sources/${esc(x.file)}（不公開）`:`<a href="${ghFile(x.file)}" target="_blank" rel="noopener">sources/${esc(x.file)}</a>`):""],["核對狀態",esc(x.checked)]].filter(r=>r[1]);
- $("#app").innerHTML=`<div class="crumb"><a href="#/src">來源</a> › ${esc(x.title)}</div><h1>${esc(x.title)}</h1><p class="muted">${inline(x.sum)}</p>
+ $("#app").innerHTML=`<div class="crumb"><a href="#/src">source</a> › ${esc(x.title)}</div><h1>${esc(x.title)}</h1><p class="muted">${inline(x.sum)}</p>
  <div class="tablewrap"><table>${meta.map(([k,v])=>`<tr><th style="width:110px">${k}</th><td>${v}</td></tr>`).join("")}</table></div>${md(x.body)}
  <h2>連到這頁的頁面</h2><p>${[...(IN[slug]||[])].map(t=>wl(t)).join("、")||"—"}</p>${srcView(slug)}`;srcToggle()}
 function schemaPage(){const S=SCHEMA,T=S.page_types,prop=S.pages.filter(p=>p.status==="proposed");

@@ -259,6 +259,16 @@ def load_sources():
     return out
 
 
+def source_files():
+    """sources/ 資料夾的檔案清單（網站的 source 頁照原樣列出）；private/ 只列資料夾名稱，不列內容。"""
+    out = []
+    for f in sorted((R / "sources").iterdir(), key=lambda x: (x.is_dir(), x.name.lower())):
+        if f.name.startswith("."):
+            continue
+        out.append({"name": f.name, "dir": f.is_dir(), "size": 0 if f.is_dir() else f.stat().st_size})
+    return out
+
+
 def load_lint():
     """wiki/lint.md：LLM 最近一次 lint 的結果。開頭的「> 」行是說明，表格是 類型｜頁面｜問題｜處理。"""
     f = WIKI / "lint.md"
@@ -340,7 +350,7 @@ def main():
                    "pages": pages}
     gen = ("// ===== 以下由 build.py 從 schema.json ＋ wiki/*.md 產生，請改 wiki/ 或 schema.json，不要改這裡 =====\n"
            + "".join(js(k, v) for k, v in data.items())
-           + js("LOG", log) + js("SCHEMA", site_schema) + js("SOURCE_LIST", sources) + js("LINT_LLM", lint_llm) + js("ORPHANS", orphans) + js("WIKI_SRC", wiki_src) + js("INDEX_MD", idx))
+           + js("LOG", log) + js("SCHEMA", site_schema) + js("SOURCE_LIST", sources) + js("SOURCE_FILES", source_files()) + js("SOURCES_MD", (R / "sources/SOURCES.md").read_text(encoding="utf-8") if (R / "sources/SOURCES.md").is_file() else "") + js("LINT_LLM", lint_llm) + js("ORPHANS", orphans) + js("WIKI_SRC", wiki_src) + js("INDEX_MD", idx))
     site = (R / "src/site.js").read_text(encoding="utf-8")
     tpl = (R / "src/index.template.html").read_text(encoding="utf-8")
     three = (R / "vendor/three.r128.min.js").read_text(encoding="utf-8")
