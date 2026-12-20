@@ -906,18 +906,20 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可�
  const h3d=mountGuide("askStage",{rotY:-0.25,label:"3D 拉鐵：點一下他會跳"});
  let turn=0;
  const show=h=>{$("#ans").innerHTML=`<div class="fade">${h}</div>`};
- const offline=(q,note)=>{const r=ask(q);if(!r)return;show(`<p class="voice">${r.v}</p>${r.h}${note?`<p class="muted">（${note}，這是離線版回答）</p>`:""}`);h3d&&h3d.jump()};
+ // LLM 沒回應時，拉鐵先說一句可愛的話，再附上瀏覽器裡關鍵字版的回答
+ const OOPS={busy:"喵嗚……本大哥一次被問太多題，腦袋過熱了。等一下再來問我好嗎？",sleep:"呼嚕……本大哥剛剛好像睡著了。只有聽到「魚」才會馬上醒啦！等一下再問我一次喵。",stuck:"喵？這題把本大哥卡住了……換個問法，或等一下再問我好嗎？"};
+ const offline=(q,why)=>{const r=ask(q);if(!r)return;show(why?`<p class="voice">${OOPS[why]}</p><p class="muted">先給你看我從 wiki 翻到的：</p>${r.h}`:`<p class="voice">${r.v}</p>${r.h}`);h3d&&h3d.jump()};
  const go=async q=>{q=q.trim();$("#aq").value=q;if(!q)return;const my=++turn;
   if(!location.protocol.startsWith("http"))return offline(q);
   show(`<p class="voice">等我一下，本大哥翻一下 wiki……</p>`);
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
    const res=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q}),signal:ctl.signal});clearTimeout(tm);
    const d=await res.json().catch(()=>({}));if(my!==turn)return;
-   if(!res.ok||!d.answer)return offline(q,{429:"拉鐵被問太多次了，休息一下",503:"LLM 還沒設定好"}[res.status]||"LLM 暫時連不上");
+   if(!res.ok||!d.answer)return offline(q,res.status===429?"busy":"stuck");
    const pages=(d.pages||[]).filter(href);
    if(d.off_topic){show(llmHtml(d.answer));h3d&&h3d.jump();return}
    show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
-  catch(e){if(my===turn)offline(q,"LLM 暫時連不上")}};
+  catch(e){if(my===turn)offline(q,"sleep")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
 function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["Query：好答案存回 wiki（問答紀錄）",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
