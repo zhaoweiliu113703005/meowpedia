@@ -18,7 +18,7 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: Maine Coon"
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # 緬因貓
@@ -30,6 +30,6 @@ updated: 2026-12-15
 每週梳毛 2–3 次；體型大，需要較寬敞的活動空間。
 
 ## 常見遺傳疾病
-- [[hcm]]（已知 MYBPC3 突變，可做基因檢測）
+- [[hcm]]：已知 MYBPC3 突變，可做基因檢測
 - 脊髓性肌肉萎縮症（SMA）
 - 髖關節發育不良

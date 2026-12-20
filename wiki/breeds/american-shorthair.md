@@ -18,13 +18,13 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: American Shorthair"
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 美國短毛貓
 
 ## 性格與飼養環境
-適應力強，個性友善，通常能與小孩及其他寵物和睦相處。
+適應力強，個性友善，通常能和小孩、其他寵物相處融洽。
 
 ## 照顧重點
 梳毛需求低；需注意控制體重。

@@ -4,7 +4,7 @@ type: pet
 title: Mui
 en: Mui
 alias: []
-role: 家裡的貓・仙女飄飄
+role: 家裡的貓
 origin: 待補
 era: 待補
 born: 待補
@@ -18,7 +18,7 @@ traits: [灰色虎斑, 仙女飄飄]
 related: [latte, american-shorthair]
 tags: [家裡的貓]
 sources: [家裡的日常紀錄（手動整理）]
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # Mui

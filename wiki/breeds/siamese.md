@@ -18,13 +18,13 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: Siamese cat"
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # 暹羅貓
 
 ## 性格與飼養環境
-叫聲多，喜歡用叫聲與人互動；個性好動，需要較多陪伴。
+愛叫，喜歡用叫聲和人互動；個性好動，需要較多陪伴。
 
 ## 照顧重點
 需要較多互動與遊戲時間；梳毛需求低。

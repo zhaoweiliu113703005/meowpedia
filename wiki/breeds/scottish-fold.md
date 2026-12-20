@@ -18,13 +18,13 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: Scottish Fold"
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 蘇格蘭折耳貓
 
 ## 備註
-折耳基因與骨軟骨發育不良直接相關；部分歐洲協會基於動物福利考量，不承認此品種（見 [[associations]]）。
+折耳基因與骨軟骨發育不良直接相關；部分歐洲協會基於動物福利考量，不承認這個品種（見[[associations]]）。
 
 ## 性格與飼養環境
 個性溫和，適應力佳。

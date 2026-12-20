@@ -18,7 +18,7 @@ sources:
   - CFA Breed Profile
   - TICA Breed Standard
   - "Wikipedia: Persian cat"
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # 波斯貓
@@ -27,9 +27,9 @@ updated: 2026-12-15
 個性安靜、溫和，喜歡規律的作息，適合室內飼養。
 
 ## 照顧重點
-需每天梳毛並清潔淚痕；夏季應注意散熱。
+每天都要梳毛、清潔淚痕；夏天要注意散熱。
 
 ## 常見遺傳疾病
-- [[pkd]]（可用 PKD1 基因檢測篩檢）
+- [[pkd]]：可用 PKD1 基因檢測篩檢
 - 短頭顱症候群（呼吸道狹窄、淚溢）
 - 咬合不正

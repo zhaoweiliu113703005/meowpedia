@@ -6,13 +6,13 @@ lv: 2
 cat: 居家用品
 tags: [飲食禁忌, 居家用品]
 sources: [ASPCA Animal Poison Control]
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 精油（茶樹油、柑橘油等）
 
 ## 為什麼不能吃
-貓很難代謝精油裡的許多成分，這點和[[food:acetaminophen]]的問題類似。
+貓很難代謝精油裡的許多成分，原因和貓不能吃 [[food:acetaminophen]] 類似。
 
 ## 中毒症狀
 流口水、嘔吐、走路不穩、呼吸困難。

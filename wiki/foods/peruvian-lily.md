@@ -7,13 +7,13 @@ cat: 植物
 tags: [飲食禁忌, 植物]
 sources:
   - "FDA: Lovely Lilies and Curious Cats: A Dangerous Combination（2021-09-16）"
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # 六出花（秘魯百合）
 
 ## 為什麼不能吃
-六出花（Peruvian lily）會讓腸胃不舒服，但不會讓貓腎衰竭。它長得很像小一號的「真百合」，很容易認錯（見 [[true-lily]]）。
+六出花（Peruvian lily）會引起腸胃不適，但不會讓貓腎衰竭。它長得很像小一號的「真百合」，很容易認錯（見 [[true-lily]]）。
 
 ## 中毒症狀
 輕微嘔吐、腹瀉，通常會自己好。
