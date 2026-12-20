@@ -15,10 +15,10 @@ coat: 半長毛
 colors: 灰白雙色
 eyes: 綠眼
 traits: [灰白雙色, 半長毛, 胖胖的, 綠眼]
-related: [mui, maine-coon, ragdoll]
+related: [mui]
 tags: [家裡的貓]
 sources: [家裡的日常紀錄（手動整理）]
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 拉鐵

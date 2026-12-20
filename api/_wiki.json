@@ -235,7 +235,7 @@
     "貓大哥"
    ],
    "line": "拉鐵 — 網站導覽員・家裡的貓大哥",
-   "text": "---\nslug: latte\ntype: pet\ntitle: 拉鐵\nen: Latte\nalias: [貓大哥]\nrole: 網站導覽員・家裡的貓大哥\norigin: 待補\nera: 2016 年 4 月 11 日出生\nborn: 2016-04-11\nbreed: 待補\nsize: 胖胖的\nweight: 待補\ncoat: 半長毛\ncolors: 灰白雙色\neyes: 綠眼\ntraits: [灰白雙色, 半長毛, 胖胖的, 綠眼]\nrelated: [mui, maine-coon, ragdoll]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-19\n---\n\n# 拉鐵\n\n## 個性\n家裡的貓大哥。怕生，熟了以後很黏人。很愛吃，但只吃自己的東西，人的食物不碰。對喜歡的東西反應很大，聽到「魚」就醒，看到蝗蟲就興奮，連電視上的棒球冠軍賽都會看。\n\n## 喜歡的東西\n- 魚\n- 肉泥\n- 貓鮮魚肉\n- 逗貓棒\n- 細長條的棒子\n- 咬起來有塑膠聲的東西\n- 線、塑膠繩\n- 被梳毛\n- 氣球\n- 蝗蟲\n- 電視上的棒球冠軍賽\n- 自動貓砂機\n\n## 日常故事\n- 睡得再熟，只要有人說「魚」，他就會馬上跳起來。\n- 看醫生前一口飼料都不吃，一看完馬上怒吃。\n- 看到氣球就很開心。\n- 看到蝗蟲會非常興奮。\n- 電視轉播棒球冠軍賽時，他也會看。\n- 很喜歡家裡的自動貓砂機。\n- 很喜歡被梳毛。\n- 很怕生，熟了以後就變成黏人的貓大哥。\n\n## 健康\n- 曾做過鼻咽部阻塞手術\n- 其他健康紀錄：待補\n\n## 照顧重點\n半長毛，很喜歡被梳毛。只吃自己的飼料和點心，人的食物不碰。線和塑膠繩這類玩具，玩完就收起來。\n"
+   "text": "---\nslug: latte\ntype: pet\ntitle: 拉鐵\nen: Latte\nalias: [貓大哥]\nrole: 網站導覽員・家裡的貓大哥\norigin: 待補\nera: 2016 年 4 月 11 日出生\nborn: 2016-04-11\nbreed: 待補\nsize: 胖胖的\nweight: 待補\ncoat: 半長毛\ncolors: 灰白雙色\neyes: 綠眼\ntraits: [灰白雙色, 半長毛, 胖胖的, 綠眼]\nrelated: [mui]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-20\n---\n\n# 拉鐵\n\n## 個性\n家裡的貓大哥。怕生，熟了以後很黏人。很愛吃，但只吃自己的東西，人的食物不碰。對喜歡的東西反應很大，聽到「魚」就醒，看到蝗蟲就興奮，連電視上的棒球冠軍賽都會看。\n\n## 喜歡的東西\n- 魚\n- 肉泥\n- 貓鮮魚肉\n- 逗貓棒\n- 細長條的棒子\n- 咬起來有塑膠聲的東西\n- 線、塑膠繩\n- 被梳毛\n- 氣球\n- 蝗蟲\n- 電視上的棒球冠軍賽\n- 自動貓砂機\n\n## 日常故事\n- 睡得再熟，只要有人說「魚」，他就會馬上跳起來。\n- 看醫生前一口飼料都不吃，一看完馬上怒吃。\n- 看到氣球就很開心。\n- 看到蝗蟲會非常興奮。\n- 電視轉播棒球冠軍賽時，他也會看。\n- 很喜歡家裡的自動貓砂機。\n- 很喜歡被梳毛。\n- 很怕生，熟了以後就變成黏人的貓大哥。\n\n## 健康\n- 曾做過鼻咽部阻塞手術\n- 其他健康紀錄：待補\n\n## 照顧重點\n半長毛，很喜歡被梳毛。只吃自己的飼料和點心，人的食物不碰。線和塑膠繩這類玩具，玩完就收起來。\n"
   },
   "mui": {
    "path": "wiki/cats/mui.md",
@@ -243,7 +243,7 @@
     "Mui"
    ],
    "line": "Mui — 家裡的貓・仙女飄飄",
-   "text": "---\nslug: mui\ntype: pet\ntitle: Mui\nen: Mui\nalias: []\nrole: 家裡的貓\norigin: 待補\nera: 待補\nborn: 待補\nbreed: 待補\nsize: 待補\nweight: 待補\ncoat: 待補\ncolors: 灰色虎斑\neyes: 待補\ntraits: [灰色虎斑, 仙女飄飄]\nrelated: [latte, american-shorthair]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-20\n---\n\n# Mui\n\n## 個性\n個性很「仙女飄飄」，跟愛吃的貓大哥[[latte]]完全不同。\n\n## 喜歡的東西\n- 待補\n\n## 日常故事\n- 拉鐵一聽到「魚」就醒，Mui 則是一副仙女飄飄的樣子。\n\n## 健康\n- 常拉肚子\n\n## 照顧重點\n待補\n"
+   "text": "---\nslug: mui\ntype: pet\ntitle: Mui\nen: Mui\nalias: []\nrole: 家裡的貓\norigin: 待補\nera: 待補\nborn: 待補\nbreed: 待補\nsize: 待補\nweight: 待補\ncoat: 待補\ncolors: 灰色虎斑\neyes: 待補\ntraits: [灰色虎斑, 仙女飄飄]\nrelated: [latte]\ntags: [家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-20\n---\n\n# Mui\n\n## 個性\n個性很「仙女飄飄」，跟愛吃的貓大哥[[latte]]完全不同。\n\n## 喜歡的東西\n- 待補\n\n## 日常故事\n- 拉鐵一聽到「魚」就醒，Mui 則是一副仙女飄飄的樣子。\n\n## 健康\n- 常拉肚子\n\n## 照顧重點\n待補\n"
   },
   "true-lily": {
    "path": "wiki/concepts/true-lily.md",

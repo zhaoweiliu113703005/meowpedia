@@ -15,7 +15,7 @@ coat: 待補
 colors: 灰色虎斑
 eyes: 待補
 traits: [灰色虎斑, 仙女飄飄]
-related: [latte, american-shorthair]
+related: [latte]
 tags: [家裡的貓]
 sources: [家裡的日常紀錄（手動整理）]
 updated: 2026-12-20
