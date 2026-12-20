@@ -30,7 +30,7 @@ python build.py   # schema.json + wiki/*.md → dist/index.html（網站）、wi
 
 ## 三個操作在 repo 裡的位置
 - **Ingest**：原始檔放 `sources/`（清單在 `sources/SOURCES.md`）→ 來源摘要 `wiki/summaries/` → 更新相關頁面 → `wiki/log.md` 加一列
-- **Query**：`api/ask.py`；好答案用 `python tools/file_answer.py <id> "<問題>"` 存成 `wiki/answers/`，校對後 build
+- **Query**：`api/ask.py`；為了保護提問者隱私，不保存任何提問和回答
 - **Lint**：`python build.py` 會印出欄位、斷鏈、孤兒頁警告；LLM 檢查的結果寫在 `wiki/lint.md`
 
 ## 其他檔案

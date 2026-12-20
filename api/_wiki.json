@@ -1,5 +1,5 @@
 {
- "index": "# index.md\n\n> 由 build.py 依 schema.json 自動產生，請勿手動編輯。收錄 37 個 track:true 的頁面；問答（Query）會先讀這份目錄。\n\n## 家裡的貓（2）\n\n- [[latte]] 拉鐵 — 網站導覽員・家裡的貓大哥\n- [[mui]] Mui — 家裡的貓・仙女飄飄\n\n## 品種（8）\n\n- [[british-shorthair]] 英國短毛貓 — British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。\n- [[american-shorthair]] 美國短毛貓 — American Shorthair；適應力強、友善，和小孩、其他寵物都處得來。\n- [[ragdoll]] 布偶貓 — Ragdoll；非常黏人、溫順，常跟著主人走動。\n- [[maine-coon]] 緬因貓 — Maine Coon；親人、聰明，被稱為「溫柔的巨人」。\n- [[persian]] 波斯貓 — Persian；安靜、溫和、喜歡固定作息，非常適合室內生活。\n- [[siamese]] 暹羅貓 — Siamese；非常愛講話、好動，需要大量陪伴。\n- [[scottish-fold]] 蘇格蘭折耳貓 — Scottish Fold；溫和、適應力好。\n- [[munchkin]] 曼赤肯貓 — Munchkin；好奇、愛玩。\n\n## 飲食禁忌（17）\n\n- [[food:lily]] 百合花（含花粉、花瓶水） — 百合屬與萱草屬整株有毒（含花粉、花瓶水），少量就可能 3 天內腎衰竭；超過 18 小時才治療通常無法恢復。\n- [[food:acetaminophen]] 人用止痛藥（普拿疼／乙醯胺酚） — 貓的肝臟缺乏代謝這類藥物的酵素（葡萄糖醛酸化能力很弱），藥物會破壞紅血球與肝臟。\n- [[food:allium]] 洋蔥、大蒜、青蔥、韭菜 — 蔥屬（Allium）植物會破壞紅血球，造成溶血性貧血。\n- [[food:chocolate]] 巧克力、咖啡、茶（含奶茶） — 含甲基黃嘌呤（咖啡因、可可鹼），會刺激神經與心臟。\n- [[food:alcohol]] 酒精與生麵團 — 酒精吸收很快；生麵團在胃裡會繼續發酵膨脹並產生酒精。\n- [[food:essential-oil]] 精油（茶樹油、柑橘油等） — 和止痛藥一樣，貓難以代謝精油中的許多成分。\n- [[food:grape]] 葡萄、葡萄乾 — 會造成腎損傷，目前主要在狗身上證實；ASPCA 推測毒性成分是酒石酸。\n- [[food:xylitol]] 木糖醇 — 在狗身上會造成低血糖與肝損傷；貓的證據較少，但仍建議避免。\n- [[food:milk]] 牛奶與乳製品 — 成貓體內乳糖酶很少，無法好好消化乳糖。\n- [[food:raw]] 生肉、生蛋、骨頭 — 可能有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或阻塞腸胃。\n- [[food:salty]] 過鹹的食物 — 大量鹽分會造成過度口渴、多尿，嚴重時鈉離子中毒。\n- [[food:dog-food]] 長期用狗飼料代替貓飼料 — 貓是嚴格肉食動物，需要足量的牛磺酸，狗飼料的配方通常不夠。\n- [[food:raw-fish]] 長期大量餵生魚 — 部分生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n- [[food:lily-of-the-valley]] 鈴蘭 — 含會造成心律不整的毒素，可能致命；貓狗都危險。\n- [[food:gloriosa]] 嘉蘭（火焰百合） — 根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。\n- [[food:calla-peace-lily]] 海芋、白鶴芋 — 草酸鈣結晶刺激口腔與喉嚨，通常會自行緩解。\n- [[food:peruvian-lily]] 六出花（秘魯百合） — 大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。\n\n## 概念（4）\n\n- [[associations]] CFA 與 TICA：兩大貓協會 — 本站收錄兩個協會的認可狀態，並標出意見不同的地方。\n- [[diseases]] 常見遺傳疾病 — 本站品種頁提到的遺傳疾病總覽。\n- [[emergency]] 誤食時怎麼辦 — 發現貓咪吃到危險東西時的處理步驟。\n- [[true-lily]] 「真百合」與名字有百合的植物 — 只有百合屬、萱草屬會讓貓腎衰竭；其他叫「百合」的植物危險程度不同。\n\n## 來源摘要（3）\n\n- [[src:fda-lilies]] FDA：百合與好奇的貓 — FDA 衛教文章：真百合與萱草讓貓腎衰竭的時間軸，以及其他名字有百合的植物。\n- [[src:aspca-people-foods]] ASPCA：不要餵寵物吃的人類食物 — ASPCA 的人類食物清單，本站大部分飲食禁忌頁的來源。\n- [[src:home-records]] 家裡的日常紀錄 — 大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。\n\n## 問答紀錄（3）\n\n- [[qa:milk-tea]] 貓可以喝奶茶嗎？ — 不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。\n- [[qa:apartment-breeds]] 哪些貓適合住公寓？ — 英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。\n- [[qa:ragdoll-vs-maine-coon]] 布偶貓和緬因貓差在哪？ — 兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。\n",
+ "index": "# index.md\n\n> 由 build.py 依 schema.json 自動產生，請勿手動編輯。收錄 34 個 track:true 的頁面；問答（Query）會先讀這份目錄。\n\n## 家裡的貓（2）\n\n- [[latte]] 拉鐵 — 網站導覽員・家裡的貓大哥\n- [[mui]] Mui — 家裡的貓・仙女飄飄\n\n## 品種（8）\n\n- [[british-shorthair]] 英國短毛貓 — British Shorthair；獨立、穩定、不太黏人，適合上班族與公寓。\n- [[american-shorthair]] 美國短毛貓 — American Shorthair；適應力強、友善，和小孩、其他寵物都處得來。\n- [[ragdoll]] 布偶貓 — Ragdoll；非常黏人、溫順，常跟著主人走動。\n- [[maine-coon]] 緬因貓 — Maine Coon；親人、聰明，被稱為「溫柔的巨人」。\n- [[persian]] 波斯貓 — Persian；安靜、溫和、喜歡固定作息，非常適合室內生活。\n- [[siamese]] 暹羅貓 — Siamese；非常愛講話、好動，需要大量陪伴。\n- [[scottish-fold]] 蘇格蘭折耳貓 — Scottish Fold；溫和、適應力好。\n- [[munchkin]] 曼赤肯貓 — Munchkin；好奇、愛玩。\n\n## 飲食禁忌（17）\n\n- [[food:lily]] 百合花（含花粉、花瓶水） — 百合屬與萱草屬整株有毒（含花粉、花瓶水），少量就可能 3 天內腎衰竭；超過 18 小時才治療通常無法恢復。\n- [[food:acetaminophen]] 人用止痛藥（普拿疼／乙醯胺酚） — 貓的肝臟缺乏代謝這類藥物的酵素（葡萄糖醛酸化能力很弱），藥物會破壞紅血球與肝臟。\n- [[food:allium]] 洋蔥、大蒜、青蔥、韭菜 — 蔥屬（Allium）植物會破壞紅血球，造成溶血性貧血。\n- [[food:chocolate]] 巧克力、咖啡、茶（含奶茶） — 含甲基黃嘌呤（咖啡因、可可鹼），會刺激神經與心臟。\n- [[food:alcohol]] 酒精與生麵團 — 酒精吸收很快；生麵團在胃裡會繼續發酵膨脹並產生酒精。\n- [[food:essential-oil]] 精油（茶樹油、柑橘油等） — 和止痛藥一樣，貓難以代謝精油中的許多成分。\n- [[food:grape]] 葡萄、葡萄乾 — 會造成腎損傷，目前主要在狗身上證實；ASPCA 推測毒性成分是酒石酸。\n- [[food:xylitol]] 木糖醇 — 在狗身上會造成低血糖與肝損傷；貓的證據較少，但仍建議避免。\n- [[food:milk]] 牛奶與乳製品 — 成貓體內乳糖酶很少，無法好好消化乳糖。\n- [[food:raw]] 生肉、生蛋、骨頭 — 可能有沙門氏菌、大腸桿菌；生蛋白會干擾維生素吸收；骨頭可能刺傷或阻塞腸胃。\n- [[food:salty]] 過鹹的食物 — 大量鹽分會造成過度口渴、多尿，嚴重時鈉離子中毒。\n- [[food:dog-food]] 長期用狗飼料代替貓飼料 — 貓是嚴格肉食動物，需要足量的牛磺酸，狗飼料的配方通常不夠。\n- [[food:raw-fish]] 長期大量餵生魚 — 部分生魚含有會分解維生素 B1 的酵素（硫胺素酶）。\n- [[food:lily-of-the-valley]] 鈴蘭 — 含會造成心律不整的毒素，可能致命；貓狗都危險。\n- [[food:gloriosa]] 嘉蘭（火焰百合） — 根與塊莖的毒素可能造成多重器官衰竭；貓狗都危險。\n- [[food:calla-peace-lily]] 海芋、白鶴芋 — 草酸鈣結晶刺激口腔與喉嚨，通常會自行緩解。\n- [[food:peruvian-lily]] 六出花（秘魯百合） — 大量吃下才會輕微嘔吐、腹瀉，不會造成腎衰竭。\n\n## 概念（4）\n\n- [[associations]] CFA 與 TICA：兩大貓協會 — 本站收錄兩個協會的認可狀態，並標出意見不同的地方。\n- [[diseases]] 常見遺傳疾病 — 本站品種頁提到的遺傳疾病總覽。\n- [[emergency]] 誤食時怎麼辦 — 發現貓咪吃到危險東西時的處理步驟。\n- [[true-lily]] 「真百合」與名字有百合的植物 — 只有百合屬、萱草屬會讓貓腎衰竭；其他叫「百合」的植物危險程度不同。\n\n## 來源摘要（3）\n\n- [[src:fda-lilies]] FDA：百合與好奇的貓 — FDA 衛教文章：真百合與萱草讓貓腎衰竭的時間軸，以及其他名字有百合的植物。\n- [[src:aspca-people-foods]] ASPCA：不要餵寵物吃的人類食物 — ASPCA 的人類食物清單，本站大部分飲食禁忌頁的來源。\n- [[src:home-records]] 家裡的日常紀錄 — 大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。\n",
  "pages": {
   "british-shorthair": {
    "path": "wiki/breeds/british-shorthair.md",
@@ -313,30 +313,6 @@
    ],
    "line": "家裡的日常紀錄 — 大魚提供的拉鐵、Mui 日常紀錄和照片（私人資料，不公開）。",
    "text": "---\nslug: \"src:home-records\"\ntype: source\ntitle: 家裡的日常紀錄\nsum: 拉鐵和 Mui 的主人大魚提供的日常紀錄和照片，是兩隻貓個人頁的來源。\npublisher: 大魚（拉鐵和 Mui 的主人）\nfile: private/\nchecked: 私人資料，不公開；原始檔在 sources/private/，不進 Git\ntags: [來源, 家裡的貓]\nsources: [家裡的日常紀錄（手動整理）]\nupdated: 2026-12-19\n---\n\n# 家裡的日常紀錄\n\n拉鐵和 Mui 的主人大魚提供的資料，包括文字紀錄和照片。\n\n## 內容\n\n- 拉鐵：生日、外型、個性（怕生、熟了很黏人）、愛吃的東西、喜歡的玩具、日常故事、做過鼻咽部阻塞手術。\n- Mui：灰色虎斑、個性「仙女飄飄」、常拉肚子。\n- 照片：拉鐵 3 張、Mui 1 張、兩隻貓的合照 1 張。\n\n## 影響的頁面\n\n[[latte]]、[[mui]]\n\n## 隱私處理\n\n- 只寫貓：不放家人的名字和照片，主人只用暱稱「大魚」。\n- 不寫醫院名稱，也不寫資料是從哪個平台來的。\n- 照片先清掉 EXIF（拍攝位置、時間），裁掉人物後才放上網站。\n- 原始檔放在 sources/private/，不上傳到 GitHub。\n"
-  },
-  "qa:milk-tea": {
-   "path": "wiki/answers/milk-tea.md",
-   "names": [
-    "貓可以喝奶茶嗎？"
-   ],
-   "line": "貓可以喝奶茶嗎？ — 不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。",
-   "text": "---\nslug: \"qa:milk-tea\"\ntype: answer\ntitle: \"貓可以喝奶茶嗎？\"\nsum: \"不行：茶裡的咖啡因會刺激貓的神經和心臟，牛奶的乳糖又容易讓成貓拉肚子。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [food:chocolate, food:milk]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 貓可以喝奶茶嗎？\n\n奶茶不能給貓喝喵！茶裡有咖啡因，會刺激貓的神經和心臟，可能造成嘔吐、躁動、心律不整，詳見 [[food:chocolate]]。奶茶裡的牛奶也是問題：多數成貓消化不了乳糖，喝了容易拉肚子、脹氣，詳見 [[food:milk]]。本大哥愛吃魚，人喝的東西一口都不碰，你們喝完記得收走，別放在桌上讓貓舔到。\n"
-  },
-  "qa:apartment-breeds": {
-   "path": "wiki/answers/apartment-breeds.md",
-   "names": [
-    "哪些貓適合住公寓？"
-   ],
-   "line": "哪些貓適合住公寓？ — 英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。",
-   "text": "---\nslug: \"qa:apartment-breeds\"\ntype: answer\ntitle: \"哪些貓適合住公寓？\"\nsum: \"英短和波斯貓最適合：個性安靜、獨立，能適應室內環境；緬因貓體型大，需要比較寬敞的空間。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [british-shorthair, persian, maine-coon]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 哪些貓適合住公寓？\n\n個性安靜、獨立，不需要太大活動空間的貓，最適合住公寓喵。[[british-shorthair]]個性獨立穩定、不太黏人，能適應公寓等室內環境；[[persian]]安靜溫和、喜歡規律作息，也很適合室內飼養。反過來說，[[maine-coon]]體型大，需要比較寬敞的活動空間，住小公寓要多考慮一下。\n"
-  },
-  "qa:ragdoll-vs-maine-coon": {
-   "path": "wiki/answers/ragdoll-vs-maine-coon.md",
-   "names": [
-    "布偶貓和緬因貓差在哪？"
-   ],
-   "line": "布偶貓和緬因貓差在哪？ — 兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。",
-   "text": "---\nslug: \"qa:ragdoll-vs-maine-coon\"\ntype: answer\ntitle: \"布偶貓和緬因貓差在哪？\"\nsum: \"兩種都是大型半長毛貓：布偶貓溫順黏人、常跟著主人走；緬因貓骨架粗壯、聰明親人，需要比較大的空間。\"\nasked: 2026-12-19\nmodel: agnes-3.0-flash\npages: [ragdoll, maine-coon]\ntags: [問答紀錄]\nsources: [\"拉鐵式問答（agnes-3.0-flash）\"]\nupdated: 2026-12-19\n---\n\n# 布偶貓和緬因貓差在哪？\n\n兩種都是大型的半長毛貓，差別主要在個性和照顧喵。[[ragdoll]]親人又溫順，常跟著主人在家裡走來走去，每週梳毛 2 次，貓砂盆和跳台要挑大尺寸。[[maine-coon]]骨架粗壯、耳尖有簇毛，個性聰明親人，被叫做「溫柔的巨人」，需要比較寬敞的活動空間，每週要梳毛 2–3 次。簡單說，一個是溫順的跟班，一個是健壯的好夥伴。\n"
   }
  }
 }
