@@ -190,8 +190,8 @@ kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Con
 </style>
 <style>
 /* ---- 首頁：LLM Wiki 主軸（標題 → 流程 → 最新 ingest），拉鐵是旁邊的導覽員 ---- */
-.hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"text guide" "pipe pipe" "latest latest";gap:14px 36px;margin-bottom:6px}
-.hx-text{grid-area:text;align-self:center;min-width:0}.hx-guide{grid-area:guide;min-width:0}.hx-pipe{grid-area:pipe;min-width:0}.hx-latest{grid-area:latest;min-width:0}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"text guide";gap:14px 36px;margin-bottom:0}.hx+h2{margin-top:14px}
+.hx-text{grid-area:text;align-self:center;min-width:0}.hx-guide{grid-area:guide;min-width:0}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 12px;border-radius:999px;margin:0 0 10px}
 .hx h1{font-size:38px;margin:0 0 6px}.hx h1 span{font-weight:500;color:var(--muted);font-size:24px}
 .pitch{font-size:20px;line-height:1.55;margin:0 0 8px}
@@ -243,7 +243,7 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 .showcase .main.lowres{object-fit:scale-down;background:var(--accent-soft)}
 @media (max-width:1000px) and (min-width:761px){.pipe{gap:22px}.pbox{padding:9px 10px}.pbox b{font-size:22px}}
 @media (max-width:760px){
- .hx{grid-template-columns:1fr;grid-template-areas:"text" "pipe" "guide" "latest";gap:16px}
+ .hx{grid-template-columns:1fr;grid-template-areas:"text" "guide";gap:16px}
  .hx h1{font-size:29px}.hx h1 span{font-size:18px}.pitch{font-size:17px}.hx .sub{font-size:14px}
  .btn.big{padding:7px 14px;font-size:15px}.cta .sec{margin-left:2px}
  .hx-guide{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center}
