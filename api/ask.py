@@ -155,6 +155,8 @@ class handler(BaseHTTPRequestHandler):
             return self._send(429 if e.code == 429 else 502, {"error": f"llm-{e.code}"})
         except Exception:
             return self._send(502, {"error": "llm-failed"})
+        if answer.startswith("這個本大哥不懂喵"):  # LLM 判斷是無關的問題（第二道鎖）
+            return self._send(200, {"answer": answer, "pages": [], "model": MODEL, "off_topic": True})
         shown = (["latte"] if any(w in q.lower() for w in ("拉鐵", "latte")) else []) + slugs  # 拉鐵的頁面一直在 system 裡
         self._send(200, {"answer": answer, "pages": shown, "model": MODEL})
 
