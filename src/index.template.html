@@ -13,7 +13,7 @@
 :root{color-scheme:light}
 :root[data-theme=dark]{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}}
-.themebtn{margin-left:4px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--accent);border-color:var(--accent)}.themebtn svg{width:15px;height:15px}
+.themebtn{margin-left:4px;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--accent);border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
@@ -169,7 +169,7 @@ nav{align-items:center}
  #top.open nav>a,#top.open .more summary{padding:9px 12px;border-radius:10px}
  #top.open .more .menu{position:static;min-width:0;margin:2px 0 4px 14px;padding:0 0 0 10px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none;background:none}
  #top.open .more .menu a{padding:7px 10px}
- #top.open .themebtn{align-self:flex-start;margin:8px 0 0 8px;padding:6px 14px;font-size:14px}
+ #top.open .themebtn{align-self:flex-start;margin:8px 0 0 8px;width:40px;height:40px}
 }
 .more{position:relative}
 .more summary{list-style:none;cursor:pointer;color:var(--muted);padding:4px 7px;border-radius:999px;display:flex;align-items:center;gap:3px}
@@ -211,10 +211,10 @@ kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Con
 </style>
 <style>
 /* ---- 首頁：LLM Wiki 主軸（標題 → 流程 → 最新 ingest），拉鐵是旁邊的導覽員 ---- */
-.hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"text guide";gap:14px 36px;margin-bottom:0}.hx+h2{margin-top:14px}
-.hx-text{grid-area:text;align-self:center;min-width:0}.hx-guide{grid-area:guide;min-width:0}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"title guide" "text guide";gap:14px 36px;margin-bottom:0}.hx+h2{margin-top:14px}
+.hx-text{grid-area:text;align-self:start;min-width:0}.hx-guide{grid-area:guide;min-width:0}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 12px;border-radius:999px;margin:0 0 10px}
-.hx h1{font-size:38px;margin:0 0 6px}.hx h1 span{font-weight:500;color:var(--muted);font-size:24px}
+.hx-title{grid-area:title;justify-self:center;align-self:end;text-align:center;font-size:50px;line-height:1.25;letter-spacing:.04em;margin:4px 0 14px;padding:14px 40px;border:2.5px solid var(--accent);border-radius:20px;background:var(--panel);box-shadow:0 6px 0 var(--accent-soft)}.hx-title span{display:block;font-weight:500;color:var(--muted);font-size:20px;letter-spacing:.12em}
 .pitch{font-size:20px;line-height:1.55;margin:0 0 8px}
 .hx .sub{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 16px;max-width:680px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -264,8 +264,8 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 .showcase .main.lowres{object-fit:scale-down;background:var(--accent-soft)}
 @media (max-width:1000px) and (min-width:761px){.pipe{gap:22px}.pbox{padding:9px 10px}.pbox b{font-size:22px}}
 @media (max-width:760px){
- .hx{grid-template-columns:1fr;grid-template-areas:"text" "guide";gap:16px}
- .hx h1{font-size:29px}.hx h1 span{font-size:18px}.pitch{font-size:17px}.hx .sub{font-size:14px}
+ .hx{grid-template-columns:1fr;grid-template-areas:"title" "text" "guide";gap:16px}
+ .hx-title{font-size:34px;padding:10px 26px;margin-bottom:4px}.hx-title span{font-size:15px}.pitch{font-size:17px}.hx .sub{font-size:14px}
  .btn.big{padding:7px 14px;font-size:15px}.cta .sec{margin-left:2px}
  .hx-guide{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center}
  .hx-guide .stage3d{height:150px}.hx-guide .hint{display:none}
@@ -371,9 +371,11 @@ const emergencyBox=`<div class="alert"><b>貓咪誤食了？</b>記下吃了什�
 // ---- 3D 拉鐵：每次換頁先釋放上一頁的 WebGL context（#app 會整個被換掉）----
 let MOUNTS=[],lineK=0;
 const nextLine=()=>LINES[lineK++%LINES.length];
-const THEMES={auto:["跟隨系統",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'],light:["淺色",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'],dark:["深色",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>']};
-function getTheme(){try{const t=localStorage.getItem("meow-theme");return THEMES[t]?t:"auto"}catch(e){return"auto"}}
-function setTheme(t){const r=document.documentElement;if(t==="auto")delete r.dataset.theme;else r.dataset.theme=t;try{t==="auto"?localStorage.removeItem("meow-theme"):localStorage.setItem("meow-theme",t)}catch(e){}const b=$("#themeBtn");if(b){const[n,ic]=THEMES[t];b.innerHTML=ic+"<span>"+n+"</span>";b.title="外觀："+n+"（點一下切換）";b.setAttribute("aria-label","切換外觀，目前："+n)}}
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const sysDark=matchMedia("(prefers-color-scheme: dark)");
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":sysDark.matches}
+function themeIcon(){const b=$("#themeBtn");if(!b)return;const d=isDark();b.innerHTML=d?SUN:MOON;b.title=d?"切換成淺色":"切換成深色";b.setAttribute("aria-label",b.title)}
+function toggleTheme(){const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("meow-theme",t)}catch(e){}themeIcon()}
 function say(b,t,ms=2200){if(!b)return;b.textContent=t;b.classList.add("show");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("show"),ms)}
 const stage=(id,hint,style="")=>`<div class="stage3d" id="${id}"${style?` style="${style}"`:""}><div class="bubble" id="${id}B" aria-live="polite"></div>${hint?`<span class="hint">${hint}</span>`:""}</div>`;
 function mountGuide(id,opts={}){const el=document.getElementById(id),b=document.getElementById(id+"B");if(!el)return null;
@@ -404,7 +406,8 @@ function lastIngest(){const r=LOG.find(x=>x[1]==="ingest"&&x[2].includes("source
  return{r,src,file,add,mod,notes,spec,index:/index\.md/.test(body)}}
 function home(){
  $("#app").innerHTML=`<section class="hx">
- <div class="hx-text"><h1>喵基百科 <span>MeowPedia</span></h1>
+ <h1 class="hx-title">喵基百科 <span>MeowPedia</span></h1>
+ <div class="hx-text">
   <p class="pitch">由 <b>LLM 整理、撰寫並持續更新</b>的中文貓咪知識庫。</p>
   <p class="sub">收錄台灣常見的 ${BREEDS.length} 個品種，對照 CFA、TICA 兩大協會是否認可；另外整理了 ${FOODS.length} 種貓咪不能吃的東西。</p>
   <div class="cta"><a class="btn fill big" href="#/food">貓咪不能吃什麼</a><a class="btn big" href="#/cat/latte">認識拉鐵</a><span class="sec"><button type="button" class="lnk" id="goSearch">搜尋</button></span></div></div>
@@ -571,7 +574,7 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可�
    show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
   catch(e){if(my===turn)offline(q,"sleep")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["深色模式（預設跟隨系統，可以手動切換）、手機版選單",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["深色模式、手機版選單",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
  <div class="people"><div class="card author"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdebd9"/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#9cc3e4" stroke-width="1.4"/><circle cx="21" cy="12.5" r="1.7" fill="none" stroke="#9cc3e4" stroke-width="1.2"/><path d="M41 34 51 26.5Q53 26 52.6 28.2L50.5 34l2.1 5.8Q53 42 51 41.5z" fill="#e0682f"/><ellipse cx="32" cy="34" rx="12.5" ry="8.5" fill="#f08a4b"/><path d="M30 26.2q3-5 8-3.4-2.6 2.2-3.3 4.6z" fill="#e0682f"/><path d="M33 40.6q2 4.2 5.6 3.6-1.6-2-1.9-4.2z" fill="#e0682f"/><path d="M34.5 28.5q2.4 5.5 0 11" fill="none" stroke="#e0682f" stroke-width="1.3" stroke-linecap="round"/><circle cx="25.5" cy="32" r="2.6" fill="#fff"/><circle cx="25" cy="32.2" r="1.4" fill="#2b2622"/><circle cx="25.6" cy="31.5" r=".5" fill="#fff"/><path d="M21.2 36.4q1.6 1.2 3.2.2" fill="none" stroke="#a54a1f" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="29" cy="37.4" rx="1.6" ry="1" fill="#f6b38b"/></svg></span><div><span class="tag">作者</span><h4>劉昭緯</h4><p>政大 資科三。設計網站、整理資料，和 LLM 一起維護這份 wiki。</p></div></div><div class="card"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e3eef8"/><circle cx="10.5" cy="15" r="2.2" fill="none" stroke="#9cc3e4" stroke-width="1.3"/><circle cx="15" cy="9.5" r="1.4" fill="none" stroke="#9cc3e4" stroke-width="1.1"/><path d="M47 33 61 21q2.4-1.4 2 1.6L60 33l3 10.4q.4 3-2 1.6z" fill="#3e6fa6"/><path d="M24 15.5q10-8.5 20-3-5.8 1.6-8 5.5z" fill="#3e6fa6"/><path d="M27 50q4 7 11 5.6-3.4-2.4-4-6.6z" fill="#3e6fa6"/><ellipse cx="29" cy="33" rx="21" ry="16" fill="#5a8cc4"/><ellipse cx="27" cy="38.5" rx="15" ry="8" fill="#8fb6de"/><g fill="none" stroke="#3e6fa6" stroke-width="1.3" stroke-linecap="round"><path d="M31 23q3.5 3.4 0 7"/><path d="M37 21.5q3.5 3.4 0 7"/><path d="M37 29.5q3.5 3.4 0 7"/><path d="M43 25q3.5 3.4 0 7"/><path d="M43 33q3.5 3.4 0 7"/><path d="M21 24.5q4 9 0 17.5" stroke-width="1.6"/></g><circle cx="15.5" cy="29.5" r="4" fill="#fff"/><circle cx="15" cy="29.8" r="2.2" fill="#1f2a36"/><circle cx="15.9" cy="28.8" r=".8" fill="#fff"/><path d="M9.6 37q2.4 2 5 .6" fill="none" stroke="#24476e" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="19.5" cy="36" rx="2.2" ry="1.3" fill="#f2a7b0" opacity=".8"/></svg></span><div><span class="tag">資料提供</span><h4>大魚</h4><p>拉鐵和 Mui 的主人，提供兩隻貓的日常紀錄。</p></div></div></div>
@@ -727,7 +730,7 @@ $("#burger").onclick=()=>setMenu(!$("#top").classList.contains("open"));$("#nav"
 addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 document.querySelectorAll("#nav details.more").forEach(m=>m.addEventListener("toggle",()=>{if(m.open)document.querySelectorAll("#nav details.more").forEach(o=>{if(o!==m)o.open=false})}));
 $("#breedMenu .menu").innerHTML=BREEDS.map(b=>`<a href="#/breed/${b.id}" data-k="breed:${b.id}">${esc(b.zh)}<small>${esc(b.en)}</small></a>`).join("");
-setTheme(getTheme());$("#themeBtn").onclick=()=>{const o=["auto","light","dark"];setTheme(o[(o.indexOf(getTheme())+1)%3])};
+themeIcon();$("#themeBtn").onclick=toggleTheme;sysDark.addEventListener("change",themeIcon);
 addEventListener("hashchange",route);route();
 const q=$("#q"),sr=$("#sr");
 q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){sr.style.display="none";return}
