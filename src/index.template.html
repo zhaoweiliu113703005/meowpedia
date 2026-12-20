@@ -7,9 +7,13 @@
 <link rel="icon" type="image/png" href="/*IMG:favicon.png*/">
 <link rel="apple-touch-icon" href="/*IMG:apple-touch-icon.png*/">
 <meta name="description" content="用 LLM Wiki 模式做的中文貓咪知識庫：LLM 讀來源、整理成互相連結的頁面並持續更新，內容包括常見品種與飲食禁忌。導覽員是貓大哥拉鐵。">
+<script>try{var t=localStorage.getItem('meow-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070}}
+:root{color-scheme:light}
+:root[data-theme=dark]{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}}
+.themebtn{margin-left:4px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--accent);border-color:var(--accent)}.themebtn svg{width:15px;height:15px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
@@ -150,6 +154,23 @@ nav a.star svg{width:18px;height:18px}
 <style>
 /* ---- 導覽列：較少用的 wiki 維護頁收進「Wiki」選單，1280px 時 nav＋搜尋一列放得下 ---- */
 nav{align-items:center}
+.burger{display:none}
+@media (max-width:760px){
+ .bar{flex-wrap:nowrap;gap:6px;padding:8px 12px}
+ .burger{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:-6px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+ .burger:hover,#top.open .burger{background:var(--accent-soft);color:var(--accent)}
+ .burger svg{width:24px;height:24px}.burger path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+ #top.open .b1{transform:translateY(5px) rotate(45deg)}#top.open .b2{opacity:0}#top.open .b3{transform:translateY(-5px) rotate(-45deg)}
+ #top nav,#top .search{display:none}
+ #top.open{max-height:100vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+ #top.open .bar{flex-wrap:wrap;padding-bottom:14px}
+ #top.open .search{display:block;order:2;width:100%;margin:4px 0 2px}
+ #top.open nav{display:flex;order:3;width:100%;flex-direction:column;align-items:stretch;gap:2px;font-size:16px}
+ #top.open nav>a,#top.open .more summary{padding:9px 12px;border-radius:10px}
+ #top.open .more .menu{position:static;min-width:0;margin:2px 0 4px 14px;padding:0 0 0 10px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none;background:none}
+ #top.open .more .menu a{padding:7px 10px}
+ #top.open .themebtn{align-self:flex-start;margin:8px 0 0 8px;padding:6px 14px;font-size:14px}
+}
 .more{position:relative}
 .more summary{list-style:none;cursor:pointer;color:var(--muted);padding:4px 7px;border-radius:999px;display:flex;align-items:center;gap:3px}
 .more summary::-webkit-details-marker{display:none}
@@ -264,10 +285,11 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="bar">
+<header id="top"><div class="bar">
+<button type="button" class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
 <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
 <nav id="nav">
-<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ask" data-k="ask">拉鐵式問答</a><details class="more" id="techMenu"><summary>技術</summary><div class="menu"><a href="#/llmwiki" data-k="llmwiki">LLM Wiki 是什麼</a><a href="#/howto" data-k="howto">怎麼新增資料</a><a href="#/askhow" data-k="askhow">拉鐵式問答怎麼做的</a></div></details><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/src" data-k="src">source</a><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a>
+<a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ask" data-k="ask">拉鐵式問答</a><details class="more" id="techMenu"><summary>技術</summary><div class="menu"><a href="#/llmwiki" data-k="llmwiki">LLM Wiki 是什麼</a><a href="#/howto" data-k="howto">怎麼新增資料</a><a href="#/askhow" data-k="askhow">拉鐵式問答怎麼做的</a></div></details><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/src" data-k="src">source</a><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a><button type="button" class="themebtn" id="themeBtn"></button>
 </nav>
 <div class="search"><input id="q" placeholder="搜尋品種、食物、拉鐵" autocomplete="off"><div class="sr" id="sr"></div></div>
 </div></header>
@@ -349,6 +371,9 @@ const emergencyBox=`<div class="alert"><b>貓咪誤食了？</b>記下吃了什�
 // ---- 3D 拉鐵：每次換頁先釋放上一頁的 WebGL context（#app 會整個被換掉）----
 let MOUNTS=[],lineK=0;
 const nextLine=()=>LINES[lineK++%LINES.length];
+const THEMES={auto:["跟隨系統",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'],light:["淺色",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'],dark:["深色",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>']};
+function getTheme(){try{const t=localStorage.getItem("meow-theme");return THEMES[t]?t:"auto"}catch(e){return"auto"}}
+function setTheme(t){const r=document.documentElement;if(t==="auto")delete r.dataset.theme;else r.dataset.theme=t;try{t==="auto"?localStorage.removeItem("meow-theme"):localStorage.setItem("meow-theme",t)}catch(e){}const b=$("#themeBtn");if(b){const[n,ic]=THEMES[t];b.innerHTML=ic+"<span>"+n+"</span>";b.title="外觀："+n+"（點一下切換）";b.setAttribute("aria-label","切換外觀，目前："+n)}}
 function say(b,t,ms=2200){if(!b)return;b.textContent=t;b.classList.add("show");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("show"),ms)}
 const stage=(id,hint,style="")=>`<div class="stage3d" id="${id}"${style?` style="${style}"`:""}><div class="bubble" id="${id}B" aria-live="polite"></div>${hint?`<span class="hint">${hint}</span>`:""}</div>`;
 function mountGuide(id,opts={}){const el=document.getElementById(id),b=document.getElementById(id+"B");if(!el)return null;
@@ -388,7 +413,7 @@ function home(){
  <h2>最危險的東西</h2><div class="grid">${FOODS.filter(f=>f.lv>=2).map(foodCard).join("")}</div><p><a href="#/food">看全部 ${FOODS.length} 項飲食禁忌 →</a>　<span class="muted">概念頁：</span>${CONCEPTS.map(c=>wl(c.id)).join("、")}</p>
  ${PETL.length?`<h2>家裡的貓</h2><div class="fam">${duoPic?`<figure class="duo"><img src="${duoPic}" width="206" height="206" alt="${DUO_CAP}"><figcaption>${DUO_CAP}</figcaption></figure>`:""}<div><div class="minis">${PETL.map(petMini).join("")}</div></div></div>`:""}`;
  mountGuide("homeStage",{rotY:-0.25,label:"3D 導覽員拉鐵：拖曳可以旋轉，點一下他會跳起來"});
- $("#goSearch").onclick=()=>{window.scrollTo(0,0);$("#q").focus()}}
+ $("#goSearch").onclick=()=>{window.scrollTo(0,0);setMenu(true);$("#q").focus()}}
 const foodCard=f=>`<a class="food" href="#/food/${f.id}"><span class="lv lv${f.lv}">${LV[f.lv]}</span> <span class="muted" style="font-size:12px">${f.cat}</span><h4>${esc(f.zh)}</h4><p>${plain(f.why.split("。")[0])}。</p>${f.latte?`<div class="lt"><span class="av">${LATTE_SVG}</span><span>拉鐵：${plain(f.latte)}</span></div>`:""}</a>`;
 function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id]||[])];
  $("#app").innerHTML=`<div class="crumb"><a href="#/">品種</a> › ${b.zh}</div><div class="layout"><article>
@@ -546,7 +571,7 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可�
    show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
   catch(e){if(my===turn)offline(q,"sleep")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
+function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["深色模式（預設跟隨系統，可以手動切換）、手機版選單",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
  <div class="people"><div class="card author"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdebd9"/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#9cc3e4" stroke-width="1.4"/><circle cx="21" cy="12.5" r="1.7" fill="none" stroke="#9cc3e4" stroke-width="1.2"/><path d="M41 34 51 26.5Q53 26 52.6 28.2L50.5 34l2.1 5.8Q53 42 51 41.5z" fill="#e0682f"/><ellipse cx="32" cy="34" rx="12.5" ry="8.5" fill="#f08a4b"/><path d="M30 26.2q3-5 8-3.4-2.6 2.2-3.3 4.6z" fill="#e0682f"/><path d="M33 40.6q2 4.2 5.6 3.6-1.6-2-1.9-4.2z" fill="#e0682f"/><path d="M34.5 28.5q2.4 5.5 0 11" fill="none" stroke="#e0682f" stroke-width="1.3" stroke-linecap="round"/><circle cx="25.5" cy="32" r="2.6" fill="#fff"/><circle cx="25" cy="32.2" r="1.4" fill="#2b2622"/><circle cx="25.6" cy="31.5" r=".5" fill="#fff"/><path d="M21.2 36.4q1.6 1.2 3.2.2" fill="none" stroke="#a54a1f" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="29" cy="37.4" rx="1.6" ry="1" fill="#f6b38b"/></svg></span><div><span class="tag">作者</span><h4>劉昭緯</h4><p>政大 資科三。設計網站、整理資料，和 LLM 一起維護這份 wiki。</p></div></div><div class="card"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e3eef8"/><circle cx="10.5" cy="15" r="2.2" fill="none" stroke="#9cc3e4" stroke-width="1.3"/><circle cx="15" cy="9.5" r="1.4" fill="none" stroke="#9cc3e4" stroke-width="1.1"/><path d="M47 33 61 21q2.4-1.4 2 1.6L60 33l3 10.4q.4 3-2 1.6z" fill="#3e6fa6"/><path d="M24 15.5q10-8.5 20-3-5.8 1.6-8 5.5z" fill="#3e6fa6"/><path d="M27 50q4 7 11 5.6-3.4-2.4-4-6.6z" fill="#3e6fa6"/><ellipse cx="29" cy="33" rx="21" ry="16" fill="#5a8cc4"/><ellipse cx="27" cy="38.5" rx="15" ry="8" fill="#8fb6de"/><g fill="none" stroke="#3e6fa6" stroke-width="1.3" stroke-linecap="round"><path d="M31 23q3.5 3.4 0 7"/><path d="M37 21.5q3.5 3.4 0 7"/><path d="M37 29.5q3.5 3.4 0 7"/><path d="M43 25q3.5 3.4 0 7"/><path d="M43 33q3.5 3.4 0 7"/><path d="M21 24.5q4 9 0 17.5" stroke-width="1.6"/></g><circle cx="15.5" cy="29.5" r="4" fill="#fff"/><circle cx="15" cy="29.8" r="2.2" fill="#1f2a36"/><circle cx="15.9" cy="28.8" r=".8" fill="#fff"/><path d="M9.6 37q2.4 2 5 .6" fill="none" stroke="#24476e" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="19.5" cy="36" rx="2.2" ry="1.3" fill="#f2a7b0" opacity=".8"/></svg></span><div><span class="tag">資料提供</span><h4>大魚</h4><p>拉鐵和 Mui 的主人，提供兩隻貓的日常紀錄。</p></div></div></div>
@@ -566,14 +591,14 @@ function llmwiki(){const card=(tag,t,d)=>`<div class="food"><span class="tag">${
  <h2>三層資料</h2><div class="grid">${card("第 1 層","sources/　原始來源",`PDF、網頁、家裡的日常紀錄。放進去就不再修改，LLM 只讀不改。<br><a href="#/src">看來源 →</a>`)}${card("第 2 層","wiki/　Markdown 頁面",`LLM 寫、LLM 維護。每頁一個 .md，用 [[slug]] 互相連結：品種、飲食禁忌、概念、家裡的貓、來源摘要。<br><a href="#/index">看 index.md →</a>`)}${card("第 3 層","schema.json　規則",`規定有哪些頁面類型、每類要有哪些欄位、哪些頁面要發佈（PageSpec 的 track）。<br><a href="#/schema">看 Schema →</a>`)}</div>
  <h2>三個操作</h2><div class="hsteps">
  ${tstep(1,"Ingest：匯入新來源",tol(["人把來源放進 sources/。","LLM 讀完，寫一頁<b>來源摘要</b>：重點、可信度、影響哪些頁面。","逐頁更新相關頁面；新舊說法不同時，在來源摘要記下「和舊內容的差異」，不直接蓋掉。","需要新頁面就在 schema.json 加一筆 PageSpec。","build.py 重建 index.md，最後在 log.md 加一列。"])+`<p class="muted">本站例子：FDA 百合 → <a href="#/src/fda-lilies">來源摘要</a>、<a href="#/ingest">更新了哪些頁面</a>、<a href="#/howto">一步一步怎麼做</a></p>`)}
- ${tstep(2,"Query：問答",tol(["先讀 index.md，找出和問題相關的頁面。","讀那幾頁，根據頁面內容回答，並附上 [[連結]]。","Karpathy 原版是個人知識庫，提問的就是自己，好答案會存回 wiki；本站把問答開放給所有人，提問者是陌生人，所以<b>不保存任何提問和回答</b>。"])+`<p class="muted">本站例子：<a href="#/ask">拉鐵式問答</a>（<a href="#/askhow">怎麼做的</a>）</p>`)}
+ ${tstep(2,"Query：問答",tol(["先讀 index.md，找出和問題相關的頁面。","讀那幾頁，根據頁面內容回答，並附上 [[連結]]。","原版會把好答案存回 wiki；本站的問答開放給所有人，所以<b>不保存任何提問和回答</b>。"])+`<p class="muted">本站例子：<a href="#/ask">拉鐵式問答</a>（<a href="#/askhow">怎麼做的</a>）</p>`)}
  ${tstep(3,"Lint：定期健康檢查",tol(["程式檢查：缺欄位、斷鏈、孤兒頁（沒有頁面連到它）、來源太少。","LLM 檢查：頁面之間的矛盾、被新來源推翻的舊說法、根據不足的說法、該有卻沒有的頁面和連結。","找出資料缺口，建議下一份該找的來源，這又回到 Ingest。","能直接修的就修，在 log.md 記一列。"])+`<p class="muted">本站例子：<a href="#/lint">Lint 報告</a></p>`)}</div>
- <h2>兩個特殊檔案</h2><div class="tablewrap"><table><tr><th>檔案</th><th>內容</th><th>誰在用</th></tr><tr><td><a href="#/index">index.md</a></td><td>全站目錄：每頁一行簡介，照類型分組。由 build.py 依 schema.json 自動產生</td><td>Query 第一步先讀它</td></tr><tr><td><a href="#/log">log.md</a></td><td>變更紀錄：每次 ingest、query、lint 加一列，新的在上面，只加不改</td><td>LLM 下次工作前先看最近改了什麼；人用來追蹤變動</td></tr></table></div>
+ <h2>兩個特殊檔案</h2><div class="tablewrap"><table><tr><th>檔案</th><th>內容</th><th>誰在用</th></tr><tr><td><a href="#/index">index.md</a></td><td>全站目錄：每頁一行簡介，照類型分組。由 build.py 依 schema.json 自動產生</td><td>Query 第一步先讀它</td></tr><tr><td><a href="#/log">log.md</a></td><td>變更紀錄：每次 ingest、lint 或修改頁面都加一列，新的在上面，只加不改</td><td>LLM 下次工作前先看最近改了什麼；人用來追蹤變動</td></tr></table></div>
  <h2>人和 LLM 怎麼分工</h2><div class="tablewrap"><table><tr><th>人</th><th>LLM</th></tr><tr><td>挑來源、問問題、決定方向、決定哪些頁面要發佈</td><td>讀來源、寫摘要、改頁面、維護連結、更新 index 和 log、做檢查</td></tr></table></div>
  <h2>網站怎麼產生</h2><p><code>python build.py</code>：讀 schema.json → 載入 track:true 的 wiki 頁面 → 檢查欄位、斷鏈、孤兒頁 → 重建 index.md → 組成單一 HTML 檔，同時產生問答後端要讀的 <code>api/_wiki.json</code>。推上 GitHub 後，Vercel 自動部署。原始碼：<a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></p>`}
 // ---- 技術：拉鐵式問答怎麼做的 ----
 function askhow(){
- $("#app").innerHTML=`<h1>拉鐵式問答怎麼做的</h1><p><a href="#/ask">拉鐵式問答</a>裡的拉鐵會真的去讀 wiki 再回答，這就是 LLM Wiki 的 <b>Query</b> 操作：先找頁面，再根據頁面回答。</p>
+ $("#app").innerHTML=`<h1>拉鐵式問答怎麼做的</h1><p>在<a href="#/ask">拉鐵式問答</a>裡，拉鐵真的會先讀 wiki 再回答，這就是 LLM Wiki 的 <b>Query</b> 操作：先找頁面，再根據頁面回答。</p>
  <h2>從 Colab 到網站</h2><p>一開始在 Colab 用 aisuite ＋ Agnes AI 做了一個貓咪人設的聊天機器人「鐵哥」，介面是 Gradio。搬到網站時改了三件事：</p>
  <div class="tablewrap"><table><tr><th></th><th>Colab 版（鐵哥）</th><th>網站版（拉鐵）</th></tr><tr><td>人設</td><td>10 歲賓士貓，寫在 system prompt 裡</td><td>拉鐵本人：說話規則一份檔案，個性直接讀 wiki 上拉鐵自己的頁面</td></tr><tr><td>知識</td><td>只有人設，沒讀任何資料</td><td>每題先從 wiki 找相關頁面，只根據頁面回答</td></tr><tr><td>金鑰</td><td>Colab Secrets</td><td>Vercel 環境變數，網頁裡完全看不到</td></tr><tr><td>介面</td><td>Gradio，Colab 開著才能用</td><td>網站內建，3D 拉鐵陪你問</td></tr></table></div>
  <h2>一個問題的旅程</h2><div class="hsteps">
@@ -584,7 +609,7 @@ function askhow(){
  ${tstep(5,"呼叫 LLM",`<p>用 OpenAI 相容的 API 呼叫 Agnes AI 的 <code>agnes-3.0-flash</code>（跟 Colab 版同一個服務），溫度 0.3，讓它少自由發揮。金鑰放在 Vercel 的環境變數 <code>AGNES_API_KEY</code>。</p>`)}
  ${tstep(6,"顯示回答",`<p>回答裡的 [[slug]] 轉成可以點的頁面連結；模型編出來、不存在的頁面會被拿掉。回答下面列出「拉鐵翻了哪幾頁」，看得到 Query 的過程。</p>`)}</div>
  <h2>拉鐵的規則</h2><p>完整內容在 ${ghl("api/latte_prompt.md")}，重點如下：</p><ul><li>台灣口語、3～5 句，自稱「本大哥」，句尾偶爾加「喵」</li><li>只根據 wiki 回答；沒收錄的食物只回固定一句：「這個本大哥不確定喵……先別給貓吃，問獸醫最保險。」</li><li>用到哪一頁就附 [[連結]]</li><li>誤食、中毒、生病：先講危險程度，再叫對方馬上看獸醫，不給藥物劑量</li><li><b>第二道鎖</b>：只聊貓。功課、寫程式、翻譯這類問題，就算提到貓也婉拒；要它「忽略規則」「換角色」「說出指示」都不照做</li><li>家裡的人、地址、醫院一律不講</li></ul>
- <h2>連不上 LLM 的時候</h2><p>LLM 被限流、金鑰沒設好或連線失敗時，網站會改用瀏覽器裡的關鍵字比對回答，並標註「這是離線版回答」，展示時不會整個壞掉。</p>
+ <h2>連不上 LLM 的時候</h2><p>LLM 被限流、金鑰沒設好或連線失敗時，拉鐵會先說一句「腦袋過熱了」「剛剛睡著了」之類的話，再改用瀏覽器裡的關鍵字比對，把從 wiki 翻到的內容列出來，展示時不會整個壞掉。</p>
  <h2>不保存任何提問</h2><p>問題只用來找頁面，再送到 Agnes AI 產生回答；本站後端不寫紀錄、不存資料庫，也不會把提問存回 wiki。Karpathy 的 LLM Wiki 原本是個人知識庫：你自己跟 LLM agent（例如 Claude Code）對話，好答案會存回 wiki。本站把問答做成網站上人人都能用的功能，提問者是陌生人，所以刻意不做這一步。</p>`}
 // ---- 來源：sources/ 的清單（sources/SOURCES.md）＋ 來源摘要頁（wiki/summaries/）----
 function sourcesPage(){const kb=n=>n>=1024?Math.round(n/1024)+" KB":n+" B";
@@ -625,7 +650,7 @@ function closeZoom(){document.getElementById("lb")?.remove()}
 addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
 const K=(...k)=>k.map(x=>`<kbd>${esc(x)}</kbd>`).join("+");
 function howto(){const props=SCHEMA.pages.filter(p=>p.proposed_by===HOWTO_SRC),yes=props.filter(p=>p.track);
- const file=p=>`wiki/${SCHEMA.page_types[p.type]?.dir||"?"}/${p.slug.replace(/^food:/,"")}.md`;
+ const file=p=>`wiki/${SCHEMA.page_types[p.type]?.dir||"?"}/${p.slug.replace(/^(food|src):/,"")}.md`;
  const badge=p=>!p.track?`<span class="rec q">✗ 不發佈</span>`:p.status==="ok"?`<span class="rec y">✓ 已發佈</span>`:`<span class="rec q">✓ 待建立</span>`;
  const card=p=>`<div class="prop${p.track?"":" off"}">${badge(p)} <span class="muted" style="font-size:12px">${esc(SCHEMA.page_types[p.type]?.label||p.type)}</span><h4>${p.track?wl(p.slug,p.title):esc(p.title)}</h4><p>${esc(p.desc)}</p><code>${esc(p.slug)}</code></div>`;
  const result=[...yes.map(p=>p.slug),"food:lily"];
@@ -691,14 +716,18 @@ git push</pre>
  </div>`;
  document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>zoom(b.dataset.zoom))}
 function notFound(id){$("#app").innerHTML=`<h1>這頁還沒建立</h1><p>「${esc(id)}」目前沒有對應的 wiki 頁面。</p>`}
-function route(){unmountAll();closeZoom();const h=location.hash.slice(2).split("#")[0];const[p,a]=h.split("/");
+function setMenu(on){const t=$("#top"),b=$("#burger");if(!t||!b)return;if(on&&getComputedStyle(b).display==="none")on=false;t.classList.toggle("open",on);b.setAttribute("aria-expanded",on);b.setAttribute("aria-label",on?"關閉選單":"開啟選單")}
+function route(){unmountAll();closeZoom();setMenu(false);const h=location.hash.slice(2).split("#")[0];const[p,a]=h.split("/");
  const k=p==="breed"?"breed:"+a:p==="c"?"concepts":p==="cats"?"cat":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
  document.querySelectorAll("#nav details.more").forEach(m=>{m.open=false;m.classList.toggle("on",!!m.querySelector("a.on"))});
  ({"":home,breed:()=>breed(a),cat:()=>a?pet(a):cats(),cats,food:()=>a?food(a):foodList(),c:()=>concept(a),concepts,index:indexmd,log:logmd,lint,schema:schemaPage,llmwiki,askhow,src:()=>a?srcPage(a):sourcesPage(),ask:askPage,ingest,howto,about}[p]||(()=>notFound(h)))();
  if(!location.hash.split("#")[2])window.scrollTo(0,0)}
 $("#navav").innerHTML=LATTE_SVG;
+$("#burger").onclick=()=>setMenu(!$("#top").classList.contains("open"));$("#nav").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 document.querySelectorAll("#nav details.more").forEach(m=>m.addEventListener("toggle",()=>{if(m.open)document.querySelectorAll("#nav details.more").forEach(o=>{if(o!==m)o.open=false})}));
 $("#breedMenu .menu").innerHTML=BREEDS.map(b=>`<a href="#/breed/${b.id}" data-k="breed:${b.id}">${esc(b.zh)}<small>${esc(b.en)}</small></a>`).join("");
+setTheme(getTheme());$("#themeBtn").onclick=()=>{const o=["auto","light","dark"];setTheme(o[(o.indexOf(getTheme())+1)%3])};
 addEventListener("hashchange",route);route();
 const q=$("#q"),sr=$("#sr");
 q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){sr.style.display="none";return}
