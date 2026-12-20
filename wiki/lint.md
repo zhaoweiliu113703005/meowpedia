@@ -12,7 +12,7 @@
 | 資料缺口 | [[true-lily]]、[[food:lily]] | 台灣最常見的台灣百合（野百合）和金針花（萱草）沒寫出來，兩種都屬於最危險的那一類 | 已修正：兩頁都補上 |
 | 缺連結 | [[food:lily]]、[[food:acetaminophen]]、[[food:lily-of-the-valley]]、[[food:gloriosa]] | 都寫了「立刻就醫」，卻沒連到 [[emergency]] | 已修正 |
 | 缺連結 | [[food:essential-oil]]、[[food:acetaminophen]] | 精油頁說「和止痛藥類似」卻沒互連 | 已修正：兩頁互連 |
-| 缺連結 | [[food:raw-fish]]、[[food:raw]]、[[latte]] | 生魚和生肉兩頁內容相關卻沒互連；拉鐵愛吃魚，頁面也沒連到生魚 | 已修正 |
+| 缺連結 | [[food:raw-fish]]、[[food:raw]]、[[latte]] | 生魚和生肉兩頁內容相關卻沒互連；拉鐵愛吃魚，頁面也沒連到生魚 | 已修正生魚和生肉互連；[[latte]] 不連：他吃的是貓鮮魚肉，連到生魚頁會被誤會成餵生魚 |
 | 缺連結 | [[british-shorthair]]、[[scottish-fold]] | 英短提到和波斯貓雜交卻沒連 [[persian]]；折耳提到歐洲協會不承認卻沒連 [[associations]] | 已修正 |
 | 過時 | [[latte]] | 生日欄寫死「10 歲」，明年生日過後就會錯 | 已修正：刪掉年齡，只留生日 |
 | 孤兒頁 | [[food:dog-food]] | build 檢查到沒有任何頁面連到這頁（原本有 11 頁，補連結和來源摘要後剩這一頁） | 待處理：新增貓營養或肥胖的概念頁時連過來 |

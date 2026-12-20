@@ -4,6 +4,7 @@
 
 | 時間 | 動作 | 變更內容 |
 |---|---|---|
+| 2026-12-20 15:10 | 修改 | [[latte]] 照顧重點拿掉連到 [[food:raw-fish]] 的句子：拉鐵吃的是貓鮮魚肉，那句讀起來像在餵生魚（上次 lint 的建議不採用，wiki/lint.md 同步更新）；[[food:essential-oil]]、[[food:raw]] 的連結句改寫，避免和頁面標題重複 |
 | 2026-12-20 14:40 | 修改 | 拿掉問答紀錄：為了保護提問者的隱私，問答不保存任何提問和回答，也不存回 wiki；刪除 schema.json 的 answer 頁面類型與 3 筆 PageSpec |
 | 2026-12-19 23:55 | lint | LLM 檢查全部頁面，找到 22 個問題，記在 wiki/lint.md：已修正 11 項（[[emergency]]、[[food:lily]] 依 FDA 更新；[[british-shorthair]]、[[american-shorthair]] 刪掉「肥胖」；[[munchkin]] 加註爭議；[[true-lily]]、[[food:lily]] 補上台灣百合和金針花；補上 8 組缺少的連結），其餘待找新來源；程式檢查的孤兒頁由 11 頁降到 1 頁（[[food:dog-food]]） |
 | 2026-12-19 23:30 | ingest | 補上 Ingest 第一步「來源摘要」：新增 [[src:fda-lilies]]（含和舊內容的差異對照）、[[src:aspca-people-foods]]、[[src:home-records]]；schema.json 新增 source 頁面類型 |
