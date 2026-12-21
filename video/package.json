@@ -1,0 +1,16 @@
+{
+  "name": "meowpedia-intro",
+  "private": true,
+  "description": "喵基百科介紹影片（Remotion）",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Intro out/meowpedia-intro.mp4 --codec h264 --crf 18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.551"
+  }
+}
