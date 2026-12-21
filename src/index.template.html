@@ -453,7 +453,8 @@ function breed(id){const b=B[id];if(!b)return notFound(id);const back=[...(IN[id
 function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]||[])];
  const look=[["體型",p.size],["體重",p.weight],["毛質",p.coat],["毛色",p.colors],["眼睛",p.eyes],["品種",p.breed]];
  const todo=look.filter(x=>!has(x[1])).map(x=>x[0]);
- const list=a=>has(a)?`<ul>${a.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul>`:`<p>${pend}（紀錄裡還沒寫到）</p>`;
+ const list=a=>`<ul>${a.filter(x=>x&&x!==TBD).map(x=>`<li>${inline(x)}</li>`).join("")}</ul>`;
+ const sec=(h,v,body)=>has(v)?`<h2>${h}</h2>${body}`:"";
  const is3d=p.id==="latte";
  const pics=PET_PICS[p.id]||[];
  const show=is3d?`<div class="showcase">${lattePic?`<figure><img class="main" id="mainPic" src="${lattePic}" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:""}<figure>${stage("petStage","拖著轉轉看・點我會跳")}<figcaption><b>3D 拉鐵</b>・參考照片，用 Three.js 程序化建模</figcaption></figure></div>`:"";
@@ -462,23 +463,23 @@ function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]|
  ${has(p.role)?`<p class="muted" style="margin-top:0">${inline(p.role)}</p>`:""}
  <div class="tags">${p.traits.filter(has).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  ${show}
- <h2>外觀</h2><p>${look.filter(x=>has(x[1])).map(([k,v])=>`${k}：${esc(v)}`).join("。")||pend}。</p>${todo.length?`<p class="muted" style="font-size:14px">待補：${todo.join("、")}（紀錄裡還沒寫到）</p>`:""}
- <h2>個性</h2><p>${has(p.temper)?inline(p.temper):pend}</p>
- <h2>喜歡的東西</h2>${list(p.likes)}
- <h2>日常故事</h2>${list(p.stories)}
- <h2>健康</h2>${list(p.health)}<p class="muted" style="font-size:14px">這裡只記錄發生過的事，不是診斷。</p>
- <h2>照顧重點</h2><p>${has(p.care)?inline(p.care):pend}</p><p class="muted" style="font-size:14px">每隻貓都要注意的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
+ ${look.some(x=>has(x[1]))?`<h2>外觀</h2><p>${look.filter(x=>has(x[1])).map(([k,v])=>`${k}：${esc(v)}`).join("。")}。</p>`:""}
+ ${sec("個性",p.temper,`<p>${inline(p.temper||"")}</p>`)}
+ ${sec("喜歡的東西",p.likes,list(p.likes||[]))}
+ ${sec("日常故事",p.stories,list(p.stories||[]))}
+ ${sec("健康",p.health,list(p.health||[])+`<p class="muted" style="font-size:14px">這裡只記錄發生過的事，不是診斷。</p>`)}
+ <h2>照顧重點</h2>${has(p.care)?`<p>${inline(p.care)}</p>`:""}<p class="muted" style="font-size:14px">每隻貓都要注意的飲食禁忌：${wl("food:lily")}、${wl("food:allium")}、${wl("food:acetaminophen")}…（<a href="#/food">全部</a>）</p>
  <h2>相關頁面</h2><div class="tags">${(p.related||[]).map(r=>`<span class="tag">${wl(r)}</span>`).join("")||"（無）"}</div>
  <h2>連到這頁的頁面</h2><p>${back.length?back.map(x=>wl(x)).join("、"):"（無）"}</p>
  <h2>資料來源</h2><ul>${p.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
  ${srcView(id)}
  </article><aside class="infobox">${is3d?"":pics.length?`<figure class="petfig"><img id="mainPic" src="${pics[0][0]}" width="206" height="206" alt="${esc(pics[0][1])}"><figcaption id="picCap">${esc(pics[0][1])}</figcaption>${thumbsHtml(pics)}</figure>`:`${petAv(p,"iimg")}<p class="credit">照片待提供</p>`}<dl>
- <dt>英文名</dt><dd>${val(p.en)}</dd><dt>別名</dt><dd>${(p.alias||[]).length?p.alias.map(esc).join("、"):"—"}</dd><dt>身分</dt><dd>${has(p.role)?plain(p.role):pend}</dd><dt>品種</dt><dd>${val(p.breed)}</dd><dt>毛色</dt><dd>${val(p.colors)}</dd><dt>毛長</dt><dd>${val(p.coat)}</dd><dt>眼睛</dt><dd>${val(p.eyes)}</dd><dt>生日</dt><dd>${bornTxt(p)}</dd><dt>體重</dt><dd>${val(p.weight)}</dd><dt>出身</dt><dd>${val(p.origin)}</dd>${ageOf(p.born)===null?`<dt>年代</dt><dd>${val(p.era)}</dd>`:""}
+ ${[["英文名",has(p.en)&&esc(p.en)],["別名",(p.alias||[]).filter(has).map(esc).join("、")],["身分",has(p.role)&&plain(p.role)],["品種",has(p.breed)&&esc(p.breed)],["毛色",has(p.colors)&&esc(p.colors)],["毛長",has(p.coat)&&esc(p.coat)],["眼睛",has(p.eyes)&&esc(p.eyes)],["生日",has(p.born)&&bornTxt(p)],["體重",has(p.weight)&&esc(p.weight)],["出身",has(p.origin)&&esc(p.origin)],["年代",ageOf(p.born)===null&&has(p.era)&&esc(p.era)]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}
  </dl></aside></div>`;
  srcToggle();
  document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap,small,pos]=pics[+b.dataset.pic],m=$("#mainPic");m.src=src;m.alt=cap;m.style.objectPosition=pos||"";m.classList.toggle("lowres",!!small);$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
  if(is3d)mountGuide("petStage",{rotY:-0.2})}
-function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">導覽員拉鐵和 Mui 的個人頁，欄位跟品種頁一樣。內容來自家裡的日常紀錄，還沒寫到的欄位標「待補」。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
+function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">導覽員拉鐵和 Mui 的個人頁，欄位跟品種頁一樣。內容來自家裡的日常紀錄。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
 function foodList(){const cats=[...new Set(FOODS.map(f=>f.cat))];
  $("#app").innerHTML=`<h1>貓咪不能吃什麼</h1><p class="muted">依危險程度分成三級：<span class="lv lv3">危急</span> 少量就可能致命，誤食要馬上就醫；<span class="lv lv2">高風險</span> 可能中毒；<span class="lv lv1">避免</span> 可能腸胃不適，或長期下來營養失衡。</p>${emergencyBox}
  ${[3,2,1].map(l=>`<h2>${LV[l]}</h2><div class="grid">${FOODS.filter(f=>f.lv===l).map(foodCard).join("")}</div>`).join("")}
@@ -514,7 +515,7 @@ function lint(){const rows=[];
  const todo=SCHEMA.pages.filter(p=>p.status==="missing").map(p=>["err",p.slug,"待建立：schema.json 設為 track:true，但 wiki/ 還沒有這個檔案"]);rows.unshift(...todo);
  SCHEMA.pages.forEach(p=>{if(p.status==="hidden")rows.push(["info",p.slug,"未發佈：schema.json 設為 track:false，wiki/ 有檔案，但網站上不顯示"]);if(p.status==="proposed")rows.push(["info",p.slug,`新頁面提議：LLM 讀來源時提議的頁面${p.proposed_by?`（來源：${p.proposed_by}）`:""}，目前 track:false，不發佈；改成 true 就會建立`])});
  const col={err:["n","錯誤"],warn:["q","待查證"],info:["y","提示"]};
- $("#app").innerHTML=`<h1>Lint 報告</h1><p class="muted">Lint 是 wiki 的定期檢查，分成兩部分：程式依規則找出缺漏的必填欄位、斷掉的連結、孤兒頁和來源太少的頁面（家裡的貓標「待補」的欄位也算在內）；LLM 則讀過所有頁面，找出矛盾、過時和根據不足的說法（見最下面「LLM 檢查」）。另外會對照 <a href="#/schema">schema.json</a>，列出 track:true 但還沒建立的頁面，以及 track:false 的新頁面提議。</p>
+ $("#app").innerHTML=`<h1>Lint 報告</h1><p class="muted">Lint 是 wiki 的定期檢查，分成兩部分：程式依規則找出缺漏的必填欄位、斷掉的連結、孤兒頁和來源太少的頁面（家裡的貓還沒寫到的欄位也算在內）；LLM 則讀過所有頁面，找出矛盾、過時和根據不足的說法（見最下面「LLM 檢查」）。另外會對照 <a href="#/schema">schema.json</a>，列出 track:true 但還沒建立的頁面，以及 track:false 的新頁面提議。</p>
  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0"><div class="stat"><b>${(ok/tot*100).toFixed(1)}%</b><span>必填欄位完整率</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="err").length}</b><span>錯誤</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="warn").length}</b><span>待查證</span></div><div class="stat"><b>${rows.filter(r=>r[0]==="info").length}</b><span>提示</span></div></div>
  <h2>程式檢查</h2><p class="muted">build.py 和這一頁依規則檢查：欄位、斷鏈、孤兒頁、來源數量、schema 狀態。</p>
  ${rows.map(r=>`<div class="lint-row"><span class="lvl rec ${col[r[0]][0]}">${col[r[0]][1]}</span><div>${wl(r[1])}：${esc(r[2])}</div></div>`).join("")||"<p>沒有問題。</p>"}
@@ -540,12 +541,12 @@ function run(d){let s=0;const S=["1. 讀取來源","2. 抽出重點","3. 找出�
 const V="我翻了一下 <a href=\"#/index\">index.md</a>：";
 function petAns(p,q){const me=p.id==="latte",name=me?"我":esc(p.zh),ref=`<p class="muted">參考頁面：${wl(p.id)}</p>`;
  if(/喜歡|愛|興趣|最愛/.test(q))return has(p.likes)?{v:me?"問我喜歡什麼？那可多了：":`${esc(p.zh)} 喜歡的東西，我幫你查了：`,h:`<p>${name}喜歡的東西：</p><ul>${p.likes.filter(has).map(x=>`<li>${inline(x)}</li>`).join("")}</ul>${ref}`}
-  :{v:"這題我不亂猜：",h:`<p>家裡的紀錄還沒寫到 ${esc(p.zh)} 喜歡什麼（${pend}）。之後有新紀錄匯入，${wl(p.id)} 這頁就會補上。</p>`};
- if(/健康|生病|病|手術|醫生|看醫/.test(q))return{v:me?"我的健康紀錄在這裡，不過我不是獸醫喔：":`這是 ${esc(p.zh)} 的健康紀錄，不過我不是獸醫喔：`,h:`<ul>${p.health.map(x=>`<li>${x===TBD?pend:inline(x)}</li>`).join("")}</ul><p class="muted">這裡只記錄發生過的事，不是診斷。</p>${ref}`};
+  :{v:"這題我不亂猜：",h:`<p>家裡的紀錄還沒寫到 ${esc(p.zh)} 喜歡什麼。之後有新紀錄匯入，${wl(p.id)} 這頁就會補上。</p>`};
+ if(/健康|生病|病|手術|醫生|看醫/.test(q))return{v:me?"我的健康紀錄在這裡，不過我不是獸醫喔：":`這是 ${esc(p.zh)} 的健康紀錄，不過我不是獸醫喔：`,h:`<ul>${p.health.filter(x=>x!==TBD).map(x=>`<li>${inline(x)}</li>`).join("")}</ul><p class="muted">這裡只記錄發生過的事，不是診斷。</p>${ref}`};
  return{v:me?"問我就對了，本大哥本人在此：":`我來介紹一下 ${esc(p.zh)}：`,h:`<p><b>${esc(p.zh)}</b>${has(p.role)?`：${inline(p.role)}`:""}。${[p.colors,p.coat,p.eyes].filter(has).map(esc).join("、")}${[p.colors,p.coat,p.eyes].some(has)?"。":""}</p>${has(p.temper)?`<p>個性：${inline(p.temper)}</p>`:""}${has(p.likes)?`<p>喜歡：${p.likes.filter(has).map(inline).join("、")}</p>`:""}${ref}`}}
 function diarrheaAns(pets){const who=pets.find(p=>p.id!=="latte")||pets[0];
  return{v:who&&who.id!=="latte"?`${esc(who.zh)} 的事我知道一些，不過我不是獸醫：`:"先說好，我不是獸醫喔：",
-  h:`<p>拉肚子的原因很多，像是吃的東西、壓力、寄生蟲或腸胃疾病，光看這裡沒辦法判斷是哪一種。</p><p>拉了一兩天還沒好、反覆發生、便便帶血，或同時有嘔吐、沒精神、不吃東西的情況，就該<b>帶去給獸醫看</b>了。</p>${who?`<p>${wl(who.id)} 的健康紀錄：${who.health.map(x=>x===TBD?pend:inline(x)).join("；")}。</p>`:""}${F.milk?`<p>另外，多數成貓消化不了乳糖，人喝的牛奶容易讓貓拉肚子 → ${wl("food:milk")}</p>`:""}<p class="muted">參考頁面：${[...(who?[wl(who.id)]:[]),...(F.milk?[wl("food:milk")]:[]),wl("emergency")].join("、")}</p>`}}
+  h:`<p>拉肚子的原因很多，像是吃的東西、壓力、寄生蟲或腸胃疾病，光看這裡沒辦法判斷是哪一種。</p><p>拉了一兩天還沒好、反覆發生、便便帶血，或同時有嘔吐、沒精神、不吃東西的情況，就該<b>帶去給獸醫看</b>了。</p>${who?`<p>${wl(who.id)} 的健康紀錄：${who.health.filter(x=>x!==TBD).map(inline).join("；")}。</p>`:""}${F.milk?`<p>另外，多數成貓消化不了乳糖，人喝的牛奶容易讓貓拉肚子 → ${wl("food:milk")}</p>`:""}<p class="muted">參考頁面：${[...(who?[wl(who.id)]:[]),...(F.milk?[wl("food:milk")]:[]),wl("emergency")].join("、")}</p>`}}
 function ask(q){q=q.trim();if(!q)return null;const ql=q.toLowerCase();
  const pets=PETL.filter(p=>[p.zh,p.en,...(p.alias||[])].some(n=>n&&ql.includes(n.toLowerCase())));
  const hitsF=FOODS.filter(f=>f.zh.split(/[、（）／]/).some(w=>w.length>=2&&q.includes(w.replace(/[（）]/g,"")))||(f.id==="acetaminophen"&&/普拿疼|止痛|退燒/.test(q))||(f.id==="chocolate"&&/奶茶|咖啡|茶/.test(q))||(f.id==="allium"&&/蔥|蒜|韭/.test(q))||(f.id==="milk"&&/奶/.test(q)&&!/奶茶/.test(q))||(f.id==="raw-fish"&&/生魚/.test(q))||(f.id==="lily"&&/花/.test(q)));
@@ -588,17 +589,13 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可�
    show(`${llmHtml(d.answer)}<p class="muted">拉鐵翻了：${pages.length?pages.map(x=>wl(x)).join("、"):"只看了 "+wl("index.md")}</p><p class="muted">由 ${esc(d.model||"LLM")} 根據 wiki 頁面產生，內容僅供參考。</p>`);h3d&&h3d.jump()}
   catch(e){if(my===turn)offline(q,"sleep")}};
  $("#af").onsubmit=e=>{e.preventDefault();go($("#aq").value)};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(b.dataset.q))}
-function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["深色模式、手機版選單",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
- const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
+function about(){
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
  <div class="people"><div class="card author"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdebd9"/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#b4c3cf" stroke-width="1.4"/><circle cx="21" cy="12.5" r="1.7" fill="none" stroke="#b4c3cf" stroke-width="1.2"/><path d="M41 34 51 26.5Q53 26 52.6 28.2L50.5 34l2.1 5.8Q53 42 51 41.5z" fill="#c98563"/><ellipse cx="32" cy="34" rx="12.5" ry="8.5" fill="#d89a76"/><path d="M30 26.2q3-5 8-3.4-2.6 2.2-3.3 4.6z" fill="#c98563"/><path d="M33 40.6q2 4.2 5.6 3.6-1.6-2-1.9-4.2z" fill="#c98563"/><path d="M34.5 28.5q2.4 5.5 0 11" fill="none" stroke="#c98563" stroke-width="1.3" stroke-linecap="round"/><circle cx="25.5" cy="32" r="2.6" fill="#fff"/><circle cx="25" cy="32.2" r="1.4" fill="#2b2622"/><circle cx="25.6" cy="31.5" r=".5" fill="#fff"/><path d="M21.2 36.4q1.6 1.2 3.2.2" fill="none" stroke="#a54a1f" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="29" cy="37.4" rx="1.6" ry="1" fill="#e8c0a6"/></svg></span><div><span class="tag">作者</span><h4>劉昭緯</h4><p>政大 資科三。設計網站、整理資料，和 LLM 一起維護這份 wiki。</p></div></div><div class="card"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e3eef8"/><circle cx="10.5" cy="15" r="2.2" fill="none" stroke="#b4c3cf" stroke-width="1.3"/><circle cx="15" cy="9.5" r="1.4" fill="none" stroke="#b4c3cf" stroke-width="1.1"/><path d="M47 33 61 21q2.4-1.4 2 1.6L60 33l3 10.4q.4 3-2 1.6z" fill="#6a8297"/><path d="M24 15.5q10-8.5 20-3-5.8 1.6-8 5.5z" fill="#6a8297"/><path d="M27 50q4 7 11 5.6-3.4-2.4-4-6.6z" fill="#6a8297"/><ellipse cx="29" cy="33" rx="21" ry="16" fill="#8199ad"/><ellipse cx="27" cy="38.5" rx="15" ry="8" fill="#a9bccb"/><g fill="none" stroke="#6a8297" stroke-width="1.3" stroke-linecap="round"><path d="M31 23q3.5 3.4 0 7"/><path d="M37 21.5q3.5 3.4 0 7"/><path d="M37 29.5q3.5 3.4 0 7"/><path d="M43 25q3.5 3.4 0 7"/><path d="M43 33q3.5 3.4 0 7"/><path d="M21 24.5q4 9 0 17.5" stroke-width="1.6"/></g><circle cx="15.5" cy="29.5" r="4" fill="#fff"/><circle cx="15" cy="29.8" r="2.2" fill="#1f2a36"/><circle cx="15.9" cy="28.8" r=".8" fill="#fff"/><path d="M9.6 37q2.4 2 5 .6" fill="none" stroke="#4f6272" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="19.5" cy="36" rx="2.2" ry="1.3" fill="#f2a7b0" opacity=".8"/></svg></span><div><span class="tag">資料提供</span><h4>大魚</h4><p>拉鐵和 Mui 的主人，提供兩隻貓的日常紀錄。</p></div></div></div>
  <h2>GitHub 連結</h2><p><a href="${GH}" target="_blank" rel="noopener">${GH} ↗</a><br><span class="muted">網站原始碼、wiki 的 Markdown 頁面、schema.json 和原始來源都在這裡。</span></p>
  <h2>動機</h2><p>貓咪品種的資料散在各貓協會、維基百科和寵物網站，說法不一，中文資料又少；飼主最常問的「貓可以吃這個嗎？」，答案也東一篇、西一篇。</p>
  <h2>範圍調整</h2><p>原本打算收錄全球 70–100 個品種。依助教建議，第一版縮小成<b>台灣常見的 8 個品種</b>，對照 <b>CFA、TICA</b> 兩個協會，再加上飼主最需要的<b>飲食禁忌</b>；重點放在示範「新增一筆來源後，頁面怎麼跟著更新」。</p>
- <h2>主角：拉鐵</h2><p>帶路的是家裡的貓大哥<b>拉鐵</b>（灰白雙色、半長毛、綠眼睛）。首頁的 3D 拉鐵用 Three.js 以球體和圓錐組成，可以拖曳旋轉，點他會跳起來說話。問答由他回答，每項飲食禁忌也附一句「拉鐵提醒」。拉鐵和 Mui 還有自己的個人頁，欄位跟品種頁一樣，說明同一套 wiki schema 也能用在自家的貓身上。</p>
- <h2>做法：LLM Wiki 三層架構</h2><div class="tablewrap"><table><tr><th>層</th><th>內容</th><th>誰負責</th></tr><tr><td><b>sources/</b></td><td>原始資料：公開來源存成 PDF；家裡的日常紀錄放 sources/private/，不進 Git。放進來就不再修改</td><td>人放入，LLM 只讀不改</td></tr><tr><td><b>wiki/</b></td><td>每頁一個 Markdown 檔：YAML front matter＋本文，用 [[slug]] 互相連結；index.md 自動產生，log.md 記錄每次變更</td><td>LLM 撰寫和維護</td></tr><tr><td><b>schema.json</b></td><td>規則、各頁面類型的欄位，以及 PageSpec（每頁一筆設定）：track:true 的頁面會發佈，track:false 的不發佈；LLM 提議的新頁面先設為 track:false（<a href="#/schema">看 Schema</a>）</td><td>人決定要收錄哪些頁面</td></tr></table></div><p>網站用 <code>python build.py</code> 產生：讀 schema.json → 載入 track:true 頁面的 wiki 檔 → 檢查欄位和斷鏈 → 重建 index.md → 輸出成單一 HTML 檔。平常的維護分成三種操作：</p><div class="tablewrap"><table><tr><th>操作</th><th>說明</th></tr><tr><td><b>Ingest</b></td><td>匯入新來源：放進 sources/ → 寫一頁<a href="#/src">來源摘要</a> → 找出相關頁面逐頁修改，新舊說法不同時記下差異 → 需要新頁面就加 PageSpec → 重建 index.md → 寫入 log.md（<a href="#/ingest">示範</a>）</td></tr><tr><td><b>Query</b></td><td>問答：先讀 index.md 找出相關頁面，再交給 LLM（Agnes）用拉鐵的口吻回答並附上連結，無關的問題不回答（<a href="#/ask">試試看</a>）；為了保護提問者的隱私，不保存任何提問</td></tr><tr><td><b>Lint</b></td><td>定期檢查：程式找出缺漏的欄位、斷鏈、孤兒頁和來源不足的頁面；LLM 找出矛盾、過時、根據不足的說法和資料缺口，能直接修的就修，寫入 log.md（<a href="#/lint">報告</a>）</td></tr></table></div>
- <h2>目前進度：約 ${pct}%</h2><div class="prog"><i style="width:${pct}%"></i></div><ul class="check">${done.map(([t,v])=>`<li>${v===1?"✅":v>0?"🟡":"⬜"} ${esc(t)}</li>`).join("")}</ul>
- <h2>評估方式</h2><p>必填欄位完整率、Lint 問題數是否持續減少、每次 ingest 正確更新的頁面比例，以及隨機抽頁與原始資料比對的正確率。</p>`}
+ <h2>主角：拉鐵</h2><p>帶路的是家裡的貓大哥<b>拉鐵</b>（灰白雙色、半長毛、綠眼睛）。首頁的 3D 拉鐵用 Three.js 以球體和圓錐組成，可以拖曳旋轉，點他會跳起來說話。問答由他回答，每項飲食禁忌也附一句「拉鐵提醒」。拉鐵和 Mui 還有自己的個人頁，欄位跟品種頁一樣，說明同一套 wiki schema 也能用在自家的貓身上。</p>`}
 // ---- 技術：LLM Wiki 是什麼 ----
 const tstep=(n,t,body)=>`<section class="hstep"><div class="hnum">${n}</div><div><h2>${t}</h2>${body}</div></section>`;
 const tol=items=>`<ol class="sub">${items.map(x=>`<li>${x}</li>`).join("")}</ol>`;
