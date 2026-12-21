@@ -20,6 +20,12 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
+try:  # 簡轉繁：模型偶爾會冒出簡體字（例如「会」），輸出後再用 OpenCC 轉一次
+    from opencc import OpenCC
+    _CC = OpenCC("s2tw")
+except Exception:  # 套件沒裝好也不要讓問答整個壞掉
+    _CC = None
+
 HERE = Path(__file__).parent
 BASE_URL = os.environ.get("AGNES_BASE_URL", "https://apihub.agnes-ai.com/v1").rstrip("/")
 MODEL = os.environ.get("AGNES_MODEL", "agnes-3.0-flash")
@@ -55,6 +61,8 @@ STOP = {"可以", "什麼", "怎麼", "為什", "麼辦", "哪些", "比較", "�
 CAT_WORDS = ["貓", "喵", "拉鐵", "mui", "cat", "kitten", "獸醫", "飼料", "罐頭", "貓砂", "肉泥", "結紮", "疫苗", "毛球", "品種", "協會"]
 GREETING = "嗨，我是拉鐵，這裡的導覽員喵！想知道貓不能吃什麼、哪個品種適合你，或是我們家的貓，都可以問我。"
 GREET_RE = re.compile(r"^(你好|您好|嗨|哈囉|哈嘍|安安|hi|hello|hey|喵+)[\s!！。～~,，、?？]*(拉鐵)?[\s!！。～~?？]*$", re.I)
+# 挑品種、比較品種的問題：把所有品種頁都交給 LLM，避免它只看目錄簡介就去講沒讀過的品種
+CHOOSE_RE = re.compile(r"適合|推薦|哪[些個種隻]|新手|公寓|小孩|好養|掉毛|安靜|黏人|差在|差別|比較|不同|品種")
 OFF_TOPIC = "這個本大哥不懂喵。我只聊貓的事：貓不能吃什麼、常見品種，還有我們家的貓。換個貓的問題問我吧！"
 
 _WIKI = None
@@ -92,7 +100,27 @@ def retrieve(q, k=TOP_K):
         if score >= 1:
             scored.append((score, slug))
     scored.sort(key=lambda x: -x[0])
-    return [s for _, s in scored[:k]]
+    top = [s for _, s in scored[:k]]
+    if CHOOSE_RE.search(q):
+        breeds = [s for s, p in wiki()["pages"].items() if "/breeds/" in p["path"]]
+        named = [s for s in breeds if any(len(n) >= 2 and n.lower() in ql for n in wiki()["pages"][s]["names"])]
+        if not named:  # 沒有點名任何品種 → 是在挑品種，全部品種頁都給
+            top = [s for s in top if s not in breeds] + breeds
+    return top
+
+
+def to_trad(text):
+    """簡體字轉繁體（台灣用字）；本站一律寫「台」，不要轉成「臺」。"""
+    if _CC is None:
+        return text
+    return _CC.convert(text).replace("臺", "台")
+
+
+def mentioned(answer, slugs):
+    """回答裡實際提到的頁面（[[slug]] 或頁面名稱）；「拉鐵翻了」只列這些，和回答對得上。"""
+    al = answer.lower()
+    pages = wiki()["pages"]
+    return [s for s in slugs if f"[[{s}]]" in answer or any(len(n) >= 2 and n.lower() in al for n in pages[s]["names"])]
 
 
 def build_messages(q, slugs):
@@ -131,7 +159,7 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         # 檢查用：金鑰有沒有設定好（不會顯示金鑰本身）
-        self._send(200, {"ready": bool(os.environ.get("AGNES_API_KEY")), "model": MODEL, "pages": len(wiki()["pages"])})
+        self._send(200, {"ready": bool(os.environ.get("AGNES_API_KEY")), "model": MODEL, "pages": len(wiki()["pages"]), "s2t": _CC is not None})
 
     def do_POST(self):
         try:
@@ -155,9 +183,11 @@ class handler(BaseHTTPRequestHandler):
             return self._send(429 if e.code == 429 else 502, {"error": f"llm-{e.code}"})
         except Exception:
             return self._send(502, {"error": "llm-failed"})
+        answer = to_trad(answer)
         if answer.startswith("這個本大哥不懂喵"):  # LLM 判斷是無關的問題（第二道鎖）
             return self._send(200, {"answer": answer, "pages": [], "model": MODEL, "off_topic": True})
-        shown = (["latte"] if any(w in q.lower() for w in ("拉鐵", "latte")) else []) + slugs  # 拉鐵的頁面一直在 system 裡
+        used = mentioned(answer, slugs) or slugs
+        shown = (["latte"] if any(w in (q + answer).lower() for w in ("拉鐵", "latte")) and "latte" not in used else []) + used  # 拉鐵的頁面一直在 system 裡
         self._send(200, {"answer": answer, "pages": shown, "model": MODEL})
 
     def log_message(self, *args):

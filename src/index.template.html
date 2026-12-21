@@ -7,6 +7,15 @@
 <link rel="icon" type="image/png" href="/*IMG:favicon.png*/">
 <link rel="apple-touch-icon" href="/*IMG:apple-touch-icon.png*/">
 <meta name="description" content="用 LLM Wiki 模式做的中文貓咪知識庫：LLM 讀來源、整理成互相連結的頁面並持續更新，內容包括常見品種與飲食禁忌。導覽員是貓大哥拉鐵。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="喵基百科 MeowPedia">
+<meta property="og:title" content="喵基百科 MeowPedia：貓大哥拉鐵帶你認識貓">
+<meta property="og:description" content="台灣常見 8 個品種、17 種貓咪不能吃的東西，還能直接問拉鐵。由 LLM 整理並持續更新的中文貓咪知識庫。">
+<meta property="og:url" content="https://meowpedia-five.vercel.app/">
+<meta property="og:image" content="https://meowpedia-five.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('meow-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
@@ -341,7 +350,8 @@ const hue=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%360;return h};
 const mono=(b)=>`<div class="mono" style="background:hsl(${hue(b.id)} 45% 52%)">${b.zh[0]}</div>`;
 const photoUrl=id=>{const p=PHOTOS[id];return p?`https://upload.wikimedia.org/wikipedia/commons/thumb/${p[0]}/500px-${p[0].split("/").pop()}`:null};
 const filePage=id=>`https://commons.wikimedia.org/wiki/File:${PHOTOS[id][0].split("/").pop()}`;
-const photo=(b,cls)=>photoUrl(b.id)?`<img class="${cls}" src="${photoUrl(b.id)}" alt="${esc(b.zh)}照片" loading="lazy" onerror="this.outerHTML='<div class=&quot;mono ${cls}&quot; style=&quot;background:hsl(${hue(b.id)} 45% 52%)&quot;>${b.zh[0]}</div>'">`:mono(b);
+const PHOTO_POS={siamese:"50% 0%",munchkin:"50% 0%","scottish-fold":"50% 20%"};// 照片裁切的對焦位置（貓頭在上方的照片往上對）
+const photo=(b,cls)=>photoUrl(b.id)?`<img class="${cls}" src="${photoUrl(b.id)}" alt="${esc(b.zh)}照片" loading="lazy" style="object-position:${PHOTO_POS[b.id]||"50% 30%"}" onerror="this.outerHTML='<div class=&quot;mono ${cls}&quot; style=&quot;background:hsl(${hue(b.id)} 45% 52%)&quot;>${b.zh[0]}</div>'">`:mono(b);
 const credit=b=>PHOTOS[b.id]?`<p class="credit">照片：<a href="${filePage(b.id)}" target="_blank" rel="noopener">${esc(PHOTOS[b.id][1])}</a>，${PHOTOS[b.id][2]}，via Wikimedia Commons</p>`:"";
 function title(id){if(id.startsWith("src:"))return SR[id.slice(4)]?.title;if(id.startsWith("food:"))return F[id.slice(5)]?.zh;if(B[id])return B[id].zh;if(P[id])return P[id].zh;if(C[id])return C[id].title;if(ANCHOR[id]&&C[ANCHOR[id][0]])return ANCHOR[id][1];if(id==="index.md"||id==="log.md")return id;return null}
 function href(id){if(id.startsWith("src:"))return SR[id.slice(4)]?"#/src/"+id.slice(4):null;if(id.startsWith("food:"))return F[id.slice(5)]?"#/food/"+id.slice(5):null;if(B[id])return"#/breed/"+id;if(P[id])return"#/cat/"+id;if(C[id])return"#/c/"+id;if(ANCHOR[id]&&C[ANCHOR[id][0]])return"#/c/"+ANCHOR[id][0];if(id==="index.md")return"#/index";if(id==="log.md")return"#/log";return null}
@@ -607,10 +617,10 @@ function askhow(){
  <h2>一個問題的旅程</h2><div class="hsteps">
  ${tstep(1,"送出問題",`<p>瀏覽器把問題送到 <code>/api/ask</code>：這是放在 Vercel 上的 Python 小後端（${ghl("api/ask.py")}），問題最多 200 字。</p>`)}
  ${tstep(2,"第一道鎖：是不是在問貓？",`<p>「你好」「嗨」這類招呼，拉鐵直接自我介紹。如果 wiki 找不到相關頁面，問題裡也沒有「貓」「拉鐵」這類字，就直接婉拒，<b>不呼叫 LLM</b>，也省下免費額度。</p>`)}
- ${tstep(3,"找頁面",`<p>讀 ${ghl("api/_wiki.json")}（build.py 從 track:true 的頁面產生），幫每一頁打分數，取前 3 頁：</p>`+tol(["問題裡出現頁面名稱或別名（例如「布偶貓」）：+10","出現同義詞（例如「奶茶」對到巧克力、咖啡、茶那頁）：+6","和 index.md 那一行簡介有相同的中文詞：每個 +1"])+`<p class="muted">找頁面用程式而不是 LLM，是為了每題只呼叫 LLM 一次：比較快，也不容易撞到免費方案的次數上限。</p>`)}
+ ${tstep(3,"找頁面",`<p>讀 ${ghl("api/_wiki.json")}（build.py 從 track:true 的頁面產生），幫每一頁打分數，取前 3 頁：</p>`+tol(["問題裡出現頁面名稱或別名（例如「布偶貓」）：+10","出現同義詞（例如「奶茶」對到巧克力、咖啡、茶那頁）：+6","和 index.md 那一行簡介有相同的中文詞：每個 +1"])+`<p class="muted">「哪些貓適合住公寓」這種挑品種、但沒點名品種的問題，8 個品種頁全部交給 LLM，免得它只看目錄簡介就講起沒讀過的品種。找頁面用程式而不是 LLM，是為了每題只呼叫 LLM 一次：比較快，也不容易撞到免費方案的次數上限。</p>`)}
  ${tstep(4,"組 prompt",`<div class="tablewrap"><table><tr><th>角色</th><th>內容</th></tr><tr><td>system</td><td>拉鐵的說話規則（${ghl("api/latte_prompt.md")}）＋拉鐵自己的頁面＋index.md＋找到的 3 頁原文</td></tr><tr><td>user</td><td>只有問題本身</td></tr></table></div><p class="muted">wiki 內容放在 system，當成拉鐵本來就知道的事；放在 user 的話，模型會說出「根據你提供的資料」這種話。</p>`)}
  ${tstep(5,"呼叫 LLM",`<p>用 OpenAI 相容的 API 呼叫 Agnes AI 的 <code>agnes-3.0-flash</code>（跟 Colab 版同一個服務），溫度 0.3，讓它少自由發揮。金鑰放在 Vercel 的環境變數 <code>AGNES_API_KEY</code>。</p>`)}
- ${tstep(6,"顯示回答",`<p>回答裡的 [[slug]] 轉成可以點的頁面連結；模型編出來、不存在的頁面會被拿掉。回答下面列出「拉鐵翻了哪幾頁」，看得到 Query 的過程。</p>`)}</div>
+ ${tstep(6,"顯示回答",`<p>模型偶爾會冒出簡體字，後端先用 OpenCC 把回答轉成繁體。回答裡的 [[slug]] 轉成可以點的頁面連結；模型編出來、不存在的頁面會被拿掉。回答下面列出「拉鐵翻了哪幾頁」：只列回答裡真的有提到的頁面，看得到 Query 的過程。</p>`)}</div>
  <h2>拉鐵的規則</h2><p>完整內容在 ${ghl("api/latte_prompt.md")}，重點如下：</p><ul><li>台灣口語、3～5 句，自稱「本大哥」，句尾偶爾加「喵」</li><li>只根據 wiki 回答；沒收錄的食物只回固定一句：「這個本大哥不確定喵……先別給貓吃，問獸醫最保險。」</li><li>用到哪一頁就附 [[連結]]</li><li>誤食、中毒、生病：先講危險程度，再叫對方馬上看獸醫，不給藥物劑量</li><li><b>第二道鎖</b>：只聊貓。功課、寫程式、翻譯這類問題，就算提到貓也婉拒；要它「忽略規則」「換角色」「說出指示」都不照做</li><li>家裡的人、地址、醫院一律不講</li></ul>
  <h2>連不上 LLM 的時候</h2><p>LLM 被限流、金鑰沒設好或連線失敗時，拉鐵會先說一句「腦袋過熱了」「剛剛睡著了」之類的話，再改用瀏覽器裡的關鍵字比對，把從 wiki 翻到的內容列出來，展示時不會整個壞掉。</p>
  <h2>不保存任何提問</h2><p>問題只用來找頁面，再送到 Agnes AI 產生回答；本站後端不寫紀錄、不存資料庫，也不會把提問存回 wiki。Karpathy 的 LLM Wiki 原本是個人知識庫：你自己跟 LLM agent（例如 Claude Code）對話，好答案會存回 wiki。本站把問答做成網站上人人都能用的功能，提問者是陌生人，所以刻意不做這一步。</p>`}
@@ -724,6 +734,7 @@ function route(){unmountAll();closeZoom();setMenu(false);const h=location.hash.s
  const k=p==="breed"?"breed:"+a:p==="c"?"concepts":p==="cats"?"cat":p;document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
  document.querySelectorAll("#nav details.more").forEach(m=>{m.open=false;m.classList.toggle("on",!!m.querySelector("a.on"))});
  ({"":home,breed:()=>breed(a),cat:()=>a?pet(a):cats(),cats,food:()=>a?food(a):foodList(),c:()=>concept(a),concepts,index:indexmd,log:logmd,lint,schema:schemaPage,llmwiki,askhow,src:()=>a?srcPage(a):sourcesPage(),ask:askPage,ingest,howto,about}[p]||(()=>notFound(h)))();
+ const h1=$("#app h1");document.title=p===""||!h1?"喵基百科 MeowPedia":h1.textContent.replace(/\s+/g," ").trim()+"｜喵基百科";
  if(!location.hash.split("#")[2])window.scrollTo(0,0)}
 $("#navav").innerHTML=LATTE_SVG;
 $("#burger").onclick=()=>setMenu(!$("#top").classList.contains("open"));$("#nav").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});

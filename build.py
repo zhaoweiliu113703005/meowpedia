@@ -381,6 +381,8 @@ def main():
     html = re.sub(r"/\*(?:(DATA|THREE|LATTE3D)|IMG:([\w./-]+))\*/", sub, tpl)
     (out_dir / "dist").mkdir(parents=True, exist_ok=True)
     (out_dir / "dist/index.html").write_text(html, encoding="utf-8")
+    if (R / "assets/og.png").exists():  # 分享到 LINE 等通訊軟體時的預覽圖（Open Graph）
+        (out_dir / "dist/og.png").write_bytes((R / "assets/og.png").read_bytes())
 
     icons = "".join(f'<link rel="{rel}"{typ} href="{IMGS[n]}">' for rel, typ, n in
                     (("icon", ' type="image/png"', "favicon.png"), ("apple-touch-icon", "", "apple-touch-icon.png")) if n in IMGS)
