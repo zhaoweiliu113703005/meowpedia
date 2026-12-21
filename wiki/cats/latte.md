@@ -8,17 +8,17 @@ role: 網站導覽員・家裡的貓大哥
 origin: 待補
 era: 2016 年 4 月 11 日出生
 born: 2016-04-11
-breed: 待補
+breed: 英國短毛貓
 size: 胖胖的
 weight: 待補
 coat: 半長毛
 colors: 灰白雙色
 eyes: 綠眼
 traits: [灰白雙色, 半長毛, 胖胖的, 綠眼]
-related: [mui]
+related: [mui, british-shorthair]
 tags: [家裡的貓]
 sources: [家裡的日常紀錄（手動整理）]
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # 拉鐵

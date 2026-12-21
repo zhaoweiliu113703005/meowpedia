@@ -13,12 +13,12 @@ size: 待補
 weight: 待補
 coat: 待補
 colors: 灰色虎斑
-eyes: 待補
-traits: [灰色虎斑, 仙女飄飄]
+eyes: 綠眼
+traits: [灰色虎斑, 綠眼, 仙女飄飄]
 related: [latte]
 tags: [家裡的貓]
 sources: [家裡的日常紀錄（手動整理）]
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Mui
