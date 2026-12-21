@@ -381,6 +381,11 @@ def main():
     html = re.sub(r"/\*(?:(DATA|THREE|LATTE3D)|IMG:([\w./-]+))\*/", sub, tpl)
     (out_dir / "dist").mkdir(parents=True, exist_ok=True)
     (out_dir / "dist/index.html").write_text(html, encoding="utf-8")
+    pets = R / "assets/pets"  # 拉鐵、Mui 的生活照：直接複製成獨立檔案（不轉 base64），網站載入比較快
+    if pets.is_dir():
+        (out_dir / "dist/pets").mkdir(parents=True, exist_ok=True)
+        for f in pets.glob("*.jpg"):
+            (out_dir / "dist/pets" / f.name).write_bytes(f.read_bytes())
     if (R / "assets/og.png").exists():  # 分享到 LINE 等通訊軟體時的預覽圖（Open Graph）
         (out_dir / "dist/og.png").write_bytes((R / "assets/og.png").read_bytes())
 

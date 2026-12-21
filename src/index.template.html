@@ -145,7 +145,7 @@ nav a.star svg{width:18px;height:18px}
 .showcase figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .showcase figcaption b{color:var(--ink)}
 .showcase .stage3d{height:auto;aspect-ratio:524/628}
-.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;width:64px;height:64px;cursor:pointer;background:none}
 .thumbs button.on{border-color:var(--accent)}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .me{display:inline-block;flex:none;width:46px;height:46px;border-radius:50%;background-size:240%;background-position:59% 10%;background-repeat:no-repeat;vertical-align:middle;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
@@ -268,8 +268,8 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 .pmini{align-items:center}.pmini p{font-size:13px}
 .pav{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
 .petgrid{grid-template-columns:repeat(auto-fill,minmax(200px,240px))}
-.petfig{margin:0 0 12px;text-align:center}.petfig img{display:block;width:100%;max-width:206px;height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;object-fit:cover}
-.petfig figcaption{font-size:13px;color:var(--muted);margin-top:6px}.petfig .thumbs{justify-content:center}
+.petfig{margin:0 0 12px;text-align:center}.petfig img{display:block;width:100%;height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;object-fit:cover}
+.petfig #mainPic.lowres{max-width:206px}.petfig .thumbs img{aspect-ratio:auto;height:100%}.petfig figcaption{font-size:13px;color:var(--muted);margin-top:6px}.petfig .thumbs{justify-content:center}
 .showcase .main.lowres{object-fit:scale-down;background:var(--accent-soft)}
 @media (max-width:1000px) and (min-width:761px){.pipe{gap:22px}.pbox{padding:9px 10px}.pbox b{font-size:22px}}
 @media (max-width:760px){
@@ -336,9 +336,13 @@ const lattePic=LATTE_PICS.length?LATTE_PICS[0][0]:null;
 const img0=s=>s.startsWith("data:")?s:null;
 const muiPic=img0("/*IMG:mui.jpg*/"),duoPic=img0("/*IMG:latte_mui.jpg*/");
 const DUO_CAP="Mui（左）與拉鐵（右）";
-const PET_PIC={latte:lattePic,mui:muiPic};
+// 家裡提供的生活照：放在 assets/pets/，build.py 複製到 dist/pets/（不轉 base64，網站不會變大；已去除拍攝資訊）｜[檔名, 圖說, 對焦位置]
+const LATTE_MORE=[["latte_stand","站在沙發上"],["latte_sit","坐得很端正"],["latte_belly","在地板上翻肚"],["latte_bowl","窩在圓碗裡"],["latte_shelf","在櫃子上睡著，手掛下來","38% 50%"],["latte_table","趴在桌子底下","74% 50%"]];
+const MUI_MORE=[["mui_face","正面特寫"],["mui_lie","趴著休息","62% 50%"],["mui_yawn","打哈欠","45% 50%"],["mui_tongue","忘記收舌頭","48% 50%"],["mui_ball","捲成一顆球睡覺"],["mui_sit","坐著往旁邊看"]];
+const morePics=(a,pre)=>a.map(([f,c,pos])=>["pets/"+f+".jpg",pre+c,0,pos]);
+const PET_PIC={latte:lattePic,mui:"pets/mui_face.jpg"};
 // 個人頁的照片切換：[src, 圖說, 是否為小圖（小圖在大框裡不放大）]
-const PET_PICS={latte:[...LATTE_PICS.map(([s,c])=>[s,"拉鐵本人・"+c,0]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])],mui:[...(muiPic?[[muiPic,"Mui 本人",1]]:[]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])]};
+const PET_PICS={latte:[...LATTE_PICS.map(([s,c])=>[s,"拉鐵本人・"+c,0]),...morePics(LATTE_MORE,"拉鐵本人・"),...(duoPic?[[duoPic,DUO_CAP,1]]:[])],mui:[...morePics(MUI_MORE,"Mui 本人・"),...(muiPic?[[muiPic,"Mui 本人・舊照",1]]:[]),...(duoPic?[[duoPic,DUO_CAP,1]]:[])]};
 const meAv=(cls="")=>lattePic?`<span class="me ${cls}" style="background-image:url('${lattePic}')" role="img" aria-label="拉鐵的照片"></span>`:`<span class="av ${cls}" style="width:${cls?22:46}px;height:${cls?22:46}px">${LATTE_SVG}</span>`;
 // 生日 → 今天幾歲（每次開頁面重新計算）
 function ageOf(b){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(b||"");if(!m)return null;const n=new Date();let a=n.getFullYear()-+m[1];if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[3]))a--;return a}
@@ -401,7 +405,7 @@ const petPhoto=(p,cls)=>PET_PIC[p.id]?`<img class="${cls}" src="${PET_PIC[p.id]}
 const petCard=p=>`<a class="card pcard" href="#/cat/${p.id}">${petPhoto(p,"cimg")}<div class="cbody"><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).map(plain).join("・")}</p>${PET_PIC[p.id]?"":`<p style="font-size:12px">照片待提供</p>`}</div></a>`;
 // 首頁用的精簡卡片：圓形頭像＋名字＋身分
 const petMini=p=>`<a class="card pmini" href="#/cat/${p.id}">${p.id==="latte"&&lattePic?meAv():PET_PIC[p.id]?`<img class="pav" src="${PET_PIC[p.id]}" alt="${esc(p.zh)}的照片">`:petAv(p)}<div><h4>${esc(p.zh)}${p.en&&p.en!==p.zh?` <span class="muted" style="font-weight:500;font-size:13px">${esc(p.en)}</span>`:""}</h4><p>${plain(p.role)}${has(p.born)&&ageOf(p.born)!==null?`・${ageOf(p.born)} 歲`:""}</p><p>${p.traits.filter(has).slice(0,3).map(plain).join("・")}</p></div></a>`;
-const thumbsHtml=pics=>pics.length>1?`<div class="thumbs">${pics.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="切換照片：${esc(cap)}"><img src="${src}" alt=""></button>`).join("")}</div>`:"";
+const thumbsHtml=pics=>pics.length>1?`<div class="thumbs">${pics.map(([src,cap],i)=>`<button type="button" class="${i?"":"on"}" data-pic="${i}" aria-label="切換照片：${esc(cap)}"><img src="${src}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`:"";
 
 // ---- 首頁：主軸是 LLM Wiki（來源 → LLM → wiki → schema → 網站），拉鐵是導覽員 ----
 // 最新一次「公開來源」的 ingest（含 sources/ 檔案的那一列；家裡照片這類小 ingest 不上首頁）→ 拆出來源、新增／修改的頁面
@@ -472,7 +476,7 @@ function pet(id){const p=P[id];if(!p)return notFound(id);const back=[...(IN[id]|
  <dt>英文名</dt><dd>${val(p.en)}</dd><dt>別名</dt><dd>${(p.alias||[]).length?p.alias.map(esc).join("、"):"—"}</dd><dt>身分</dt><dd>${has(p.role)?plain(p.role):pend}</dd><dt>品種</dt><dd>${val(p.breed)}</dd><dt>毛色</dt><dd>${val(p.colors)}</dd><dt>毛長</dt><dd>${val(p.coat)}</dd><dt>眼睛</dt><dd>${val(p.eyes)}</dd><dt>生日</dt><dd>${bornTxt(p)}</dd><dt>體重</dt><dd>${val(p.weight)}</dd><dt>出身</dt><dd>${val(p.origin)}</dd>${ageOf(p.born)===null?`<dt>年代</dt><dd>${val(p.era)}</dd>`:""}
  </dl></aside></div>`;
  srcToggle();
- document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap,small]=pics[+b.dataset.pic],m=$("#mainPic");m.src=src;m.alt=cap;m.classList.toggle("lowres",!!small);$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
+ document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const [src,cap,small,pos]=pics[+b.dataset.pic],m=$("#mainPic");m.src=src;m.alt=cap;m.style.objectPosition=pos||"";m.classList.toggle("lowres",!!small);$("#picCap").textContent=cap;document.querySelectorAll("[data-pic]").forEach(x=>x.classList.toggle("on",x===b))});
  if(is3d)mountGuide("petStage",{rotY:-0.2})}
 function cats(){$("#app").innerHTML=`<h1>家裡的貓</h1><p class="muted">導覽員拉鐵和 Mui 的個人頁，欄位跟品種頁一樣。內容來自家裡的日常紀錄，還沒寫到的欄位標「待補」。</p><div class="grid petgrid">${PETL.map(petCard).join("")}</div>`}
 function foodList(){const cats=[...new Set(FOODS.map(f=>f.cat))];
