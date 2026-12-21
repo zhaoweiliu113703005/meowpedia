@@ -18,26 +18,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('meow-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#faf6f0;--panel:#fff;--ink:#2b2622;--muted:#7a6f66;--line:#e8dfd4;--accent:#c2622d;--accent-soft:#f6e3d6;--ok:#2f7d4f;--ok-soft:#dff0e5;--no:#a8382f;--no-soft:#f6dedb;--warn:#9a6a00;--warn-soft:#fbefcc;--link:#b0521f}
+:root{--bg:#f5efe6;--nav:#efe8dd;--panel:#faf7f2;--ink:#4a423b;--muted:#7e746b;--line:#ddd3c6;--accent:#c08465;--accent-ink:#8f5e46;--accent-soft:#efe2d6;--on-accent:#fffbf5;--ok:#5e7f62;--ok-soft:#e4eadf;--no:#a5574a;--no-soft:#f1e0d9;--warn:#8a6c30;--warn-soft:#f1e7cf;--link:#8f5e46;--shadow:rgba(74,66,59,.08)}
 :root{color-scheme:light}
-:root[data-theme=dark]{--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1916;--panel:#26221e;--ink:#eee6dc;--muted:#a99d91;--line:#3a332d;--accent:#e88a52;--accent-soft:#3d2a1e;--ok:#7cc79a;--ok-soft:#1f3328;--no:#ef8a80;--no-soft:#3a2220;--warn:#e8c066;--warn-soft:#3a301a;--link:#f0a070;color-scheme:dark}}
-.themebtn{margin-left:4px;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--accent);border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
+:root[data-theme=dark]{--bg:#1f1b18;--nav:#24201c;--panel:#2a2521;--ink:#ebe3d8;--muted:#a89d92;--line:#3d3631;--accent:#c99476;--accent-ink:#d8a98e;--accent-soft:#3a2d25;--on-accent:#1f1b18;--ok:#93b597;--ok-soft:#26302a;--no:#d99a8e;--no-soft:#3a2723;--warn:#d4b87c;--warn-soft:#352e20;--link:#d8a98e;--shadow:rgba(0,0,0,.25);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f1b18;--nav:#24201c;--panel:#2a2521;--ink:#ebe3d8;--muted:#a89d92;--line:#3d3631;--accent:#c99476;--accent-ink:#d8a98e;--accent-soft:#3a2d25;--on-accent:#1f1b18;--ok:#93b597;--ok-soft:#26302a;--no:#d99a8e;--no-soft:#3a2723;--warn:#d4b87c;--warn-soft:#352e20;--link:#d8a98e;--shadow:rgba(0,0,0,.25);color-scheme:dark}}
+.themebtn{margin-left:4px;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.themebtn:hover{color:var(--accent-ink);border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 a.broken{color:var(--no);border-bottom:1px dashed var(--no)}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line)}
 .bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .logo{font-weight:800;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .logo svg{width:28px;height:28px}
 .logo small{font-weight:500;color:var(--muted);font-size:13px}
 nav{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
 nav a{color:var(--muted);padding:4px 10px;border-radius:999px}
-nav a.on,nav a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+nav a.on,nav a:hover{background:var(--accent-soft);color:var(--accent-ink);text-decoration:none}
 .search{margin-left:auto;position:relative}
-.search input{width:220px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
-.sr{position:absolute;right:0;top:40px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+.search input{width:220px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+.sr{position:absolute;right:0;top:40px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px var(--shadow);display:none;max-height:60vh;overflow:auto}
 .sr a{display:block;padding:8px 12px;color:var(--ink);border-bottom:1px solid var(--line)}.sr a:hover{background:var(--accent-soft);text-decoration:none}
 .sr small{color:var(--muted)}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
@@ -51,11 +51,11 @@ h1{font-size:30px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:30px 0
 .stat span{font-size:13px;color:var(--muted)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);display:flex;gap:12px}
 .card:hover{border-color:var(--accent);text-decoration:none}
-.mono{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.mono{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--on-accent)}
 .card h4{margin:0;font-size:16px}.card p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .layout{display:grid;grid-template-columns:1fr 300px;gap:28px}
 .infobox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;align-self:start;position:sticky;top:76px}
@@ -65,14 +65,14 @@ h1{font-size:30px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:30px 0
 .recs{display:flex;gap:6px;flex-wrap:wrap}
 .rec{font-size:12px;padding:2px 8px;border-radius:6px;font-weight:600}
 .rec.y{background:var(--ok-soft);color:var(--ok)}.rec.n{background:var(--no-soft);color:var(--no)}.rec.q{background:var(--warn-soft);color:var(--warn)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:2px 10px;border-radius:999px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:var(--accent-soft);color:var(--accent-ink);font-size:13px;padding:2px 10px;border-radius:999px}
 .note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft)}
 .tablewrap{overflow-x:auto}
 pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.55}
-.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
-.btn.fill{background:var(--accent);color:#fff}
+.btn{display:inline-block;border:1px solid var(--line);color:var(--accent-ink);background:var(--panel);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
 .ask{display:flex;gap:8px}.ask input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .answer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
@@ -88,15 +88,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 40p
 </style>
 <style>
 .lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
-.lv3{background:var(--no);color:#fff}.lv2{background:var(--no-soft);color:var(--no)}.lv1{background:var(--warn-soft);color:var(--warn)}
+.lv3{background:var(--no);color:var(--on-accent)}.lv2{background:var(--no-soft);color:var(--no)}.lv1{background:var(--warn-soft);color:var(--warn)}
 .food{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);display:block}
 .food:hover{border-color:var(--accent);text-decoration:none}
 .food h4{margin:6px 0 2px;font-size:16px}.food p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
 .alert{background:var(--no-soft);border:1px solid var(--no);color:var(--ink);border-radius:12px;padding:12px 16px;margin:14px 0}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .step{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
-.step.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.step.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+.step.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.step.done{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-soft)}
 .diff{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 14px}
 .diff div{padding:3px 12px;white-space:pre-wrap}
 .diff .a{background:var(--ok-soft);color:var(--ok)}.diff .d{background:var(--no-soft);color:var(--no);text-decoration:line-through}
@@ -114,14 +114,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 40p
 <style>
 /* ---- 拉鐵（網站主角）---- */
 .bar{gap:10px}nav a{padding:4px 7px}.search input{width:170px}@media (max-width:760px){.search input{width:100%}}
-nav a.star{color:var(--accent);font-weight:700;border:1px solid var(--accent-soft);display:inline-flex;align-items:center;gap:4px}
+nav a.star{color:var(--accent-ink);font-weight:700;border:1px solid var(--accent-soft);display:inline-flex;align-items:center;gap:4px}
 nav a.star svg{width:18px;height:18px}
 .av{flex:none;display:inline-grid;place-items:center}.av svg{width:100%;height:100%;display:block}
 .stage3d{position:relative;min-width:0;height:380px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,var(--accent-soft),transparent 68%)}
 .stage3d canvas{position:absolute;inset:0;outline:none}
 .stage3d canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);border-radius:16px}
 .stage3d .fallback{position:absolute;inset:18% 25%;cursor:pointer}
-.bubble{position:absolute;z-index:2;top:12px;right:12px;max-width:75%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.08);opacity:0;transform:translateY(6px) scale(.96);transition:.22s;pointer-events:none}
+.bubble{position:absolute;z-index:2;top:12px;right:12px;max-width:75%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font-size:15px;font-weight:700;box-shadow:none;opacity:0;transform:translateY(6px) scale(.96);transition:.22s;pointer-events:none}
 .bubble.show{opacity:1;transform:none}
 .bubble::after{content:"";position:absolute;bottom:-7px;left:28px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 .hint{position:absolute;z-index:1;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
@@ -130,14 +130,14 @@ nav a.star svg{width:18px;height:18px}
 .speech::before{content:"";position:absolute;left:-8px;top:26px;width:14px;height:14px;background:var(--panel);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 .speech b.hi{font-size:22px;display:block;margin-bottom:2px}.speech p{margin:4px 0}
 .latte-tip{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border:1px solid var(--accent-soft);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:15px}
-.latte-tip .av{width:40px;height:40px}.latte-tip p+p,.latte-tip p+ul,.latte-tip ul+p{margin-top:8px}.latte-tip b{color:var(--accent);font-size:13px;display:block}.latte-tip p{margin:0}
+.latte-tip .av{width:40px;height:40px}.latte-tip p+p,.latte-tip p+ul,.latte-tip ul+p{margin-top:8px}.latte-tip b{color:var(--accent-ink);font-size:13px;display:block}.latte-tip p{margin:0}
 .food .lt{display:flex;gap:6px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink);line-height:1.5}
 .food .lt .av{width:18px;height:18px;margin-top:1px}
 .card .av{width:46px;height:46px}
 .people{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px;max-width:640px}
 .people .card{align-items:center;gap:16px}.people h4{margin:4px 0 2px;font-size:18px}.people p{margin:0;font-size:14px;color:var(--muted)}
-.people .author{padding:20px 22px;border-color:var(--accent-soft);box-shadow:0 2px 10px rgba(0,0,0,.05)}.people .author h4{font-size:28px;letter-spacing:.04em;margin:6px 0 4px}.people .author p{font-size:15px}
-.pav{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#fff}.pav svg{width:100%;height:100%;display:block}
+.people .author{padding:20px 22px;border-color:var(--accent-soft);box-shadow:none}.people .author h4{font-size:28px;letter-spacing:.04em;margin:6px 0 4px}.people .author p{font-size:15px}
+.pav{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:var(--panel)}.pav svg{width:100%;height:100%;display:block}
 .author .pav{width:96px;height:96px;border:3px solid var(--accent-soft)}
 .showcase{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 4px}
 .showcase figure{margin:0;min-width:0}
@@ -157,7 +157,7 @@ nav a.star svg{width:18px;height:18px}
 .chat .stage3d{height:170px;background:radial-gradient(ellipse at 50% 75%,var(--accent-soft),transparent 70%)}
 .chat .answer{margin-top:0;position:relative;border-radius:4px 14px 14px 14px}
 .chat .who{font-size:12px;color:var(--muted);margin-bottom:4px}
-.voice{font-weight:700;color:var(--accent);margin-top:0}
+.voice{font-weight:700;color:var(--accent-ink);margin-top:0}
 @media (max-width:760px){.hero.guide{grid-template-columns:1fr}.stage3d{height:290px}.speech::before{display:none}.chat{grid-template-columns:92px 1fr}.chat .stage3d{height:110px}}
 </style>
 <style>
@@ -167,11 +167,11 @@ nav{align-items:center}
 @media (max-width:760px){
  .bar{flex-wrap:nowrap;gap:6px;padding:8px 12px}
  .burger{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:-6px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
- .burger:hover,#top.open .burger{background:var(--accent-soft);color:var(--accent)}
+ .burger:hover,#top.open .burger{background:var(--accent-soft);color:var(--accent-ink)}
  .burger svg{width:24px;height:24px}.burger path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
  #top.open .b1{transform:translateY(5px) rotate(45deg)}#top.open .b2{opacity:0}#top.open .b3{transform:translateY(-5px) rotate(-45deg)}
  #top nav,#top .search{display:none}
- #top.open{max-height:100vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+ #top.open{max-height:100vh;overflow:auto;box-shadow:0 8px 20px var(--shadow)}
  #top.open .bar{flex-wrap:wrap;padding-bottom:14px}
  #top.open .search{display:block;order:2;width:100%;margin:4px 0 2px}
  #top.open nav{display:flex;order:3;width:100%;flex-direction:column;align-items:stretch;gap:2px;font-size:16px}
@@ -184,8 +184,8 @@ nav{align-items:center}
 .more summary{list-style:none;cursor:pointer;color:var(--muted);padding:4px 7px;border-radius:999px;display:flex;align-items:center;gap:3px}
 .more summary::-webkit-details-marker{display:none}
 .more summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-1px);margin-left:3px}
-.more summary:hover,.more.on summary,.more[open] summary{background:var(--accent-soft);color:var(--accent)}
-.more .menu{position:absolute;left:0;top:calc(100% + 6px);z-index:6;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:2px}
+.more summary:hover,.more.on summary,.more[open] summary{background:var(--accent-soft);color:var(--accent-ink)}
+.more .menu{position:absolute;left:0;top:calc(100% + 6px);z-index:6;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px var(--shadow);padding:6px;display:flex;flex-direction:column;gap:2px}
 .more .menu a{border-radius:8px;padding:5px 10px;white-space:nowrap}
 .more .bmenu{min-width:230px}.more .bmenu a{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}.more .bmenu small{color:var(--muted);font-size:12px}
 /* ---- 新增資料示範（#/howto）---- */
@@ -195,20 +195,20 @@ nav{align-items:center}
 .hsteps{margin-top:8px}
 .hstep{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;position:relative;padding-bottom:30px}
 .hstep:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
-.hnum{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.hnum{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;display:grid;place-items:center}
 .hstep h2{margin:5px 0 8px;padding:0;border:0;font-size:20px}
 .hstep h2 small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
 .hstep p{margin:6px 0}
 .shot{margin:12px 0 4px;max-width:100%}
 .shot button{display:block;padding:0;border:0;background:none;cursor:zoom-in;max-width:100%}
-.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:none}
 .shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .props{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
 .prop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
 .prop.off{opacity:.72;border-style:dashed}
 .prop h4{margin:6px 0 2px;font-size:16px}.prop p{margin:0;color:var(--muted);line-height:1.5}
 .prop code{font-size:12px;color:var(--muted)}
-.hstep ol.sub{margin:8px 0;padding-left:24px}.hstep ol.sub li{margin:6px 0;padding-left:2px}.hstep ol.sub li::marker{color:var(--accent);font-weight:700}
+.hstep ol.sub{margin:8px 0;padding-left:24px}.hstep ol.sub li{margin:6px 0;padding-left:2px}.hstep ol.sub li::marker{color:var(--accent-ink);font-weight:700}
 .hstep pre{margin:10px 0}.hstep .note{margin:12px 0}.hstep table{font-size:13px}
 kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0 6px;margin:0 1px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--panel);color:var(--ink);white-space:nowrap;vertical-align:1px}
 .logrow{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
@@ -222,8 +222,8 @@ kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Con
 /* ---- 首頁：LLM Wiki 主軸（標題 → 流程 → 最新 ingest），拉鐵是旁邊的導覽員 ---- */
 .hx{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"title guide" "text guide";gap:14px 36px;margin-bottom:0}.hx+h2{margin-top:14px}
 .hx-text{grid-area:text;align-self:start;min-width:0}.hx-guide{grid-area:guide;min-width:0}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 12px;border-radius:999px;margin:0 0 10px}
-.hx-title{grid-area:title;justify-self:stretch;align-self:end;text-align:center;font-size:50px;line-height:1.25;letter-spacing:.04em;margin:4px 0 14px;padding:14px 40px;border:2.5px solid var(--accent);border-radius:20px;background:var(--panel);box-shadow:0 6px 0 var(--accent-soft)}.hx-title span{display:block;font-weight:500;color:var(--muted);font-size:20px;letter-spacing:.12em}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:1px 12px;border-radius:999px;margin:0 0 10px}
+.hx-title{grid-area:title;justify-self:stretch;align-self:end;text-align:center;font-size:50px;line-height:1.25;letter-spacing:.04em;margin:4px 0 14px;padding:14px 40px;border:2.5px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:none}.hx-title span{display:block;font-weight:500;color:var(--muted);font-size:20px;letter-spacing:.12em}
 .pitch{font-size:20px;line-height:1.55;margin:0 0 8px}
 .hx .sub{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 16px;max-width:680px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -238,21 +238,21 @@ kbd{display:inline-block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Con
 .sec-h{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:6px 0 10px}.sec-h b{font-size:17px}.sec-h span{font-size:13px}
 .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
 .pbox{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink)}
-.pbox:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.pbox:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800;font-size:18px;line-height:1}
-.pbox .k{align-self:flex-start;font:700 12px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:6px;white-space:nowrap}
+.pbox:hover{border-color:var(--accent);text-decoration:none;box-shadow:none}
+.pbox:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--accent-ink);font-weight:800;font-size:18px;line-height:1}
+.pbox .k{align-self:flex-start;font:700 12px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent-ink);background:var(--accent-soft);padding:0 8px;border-radius:6px;white-space:nowrap}
 .pbox b{font-size:26px;line-height:1.2;margin-top:6px}.pbox b small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
 .pbox p{margin:4px 0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);flex:1}
 .pbox .go{font-size:12.5px;color:var(--link);font-weight:600}
-.pbox.llm{background:var(--accent);border-color:var(--accent);color:#fff}.pbox.llm .k{background:rgba(255,255,255,.22);color:#fff}.pbox.llm b small,.pbox.llm p,.pbox.llm .go{color:rgba(255,255,255,.92)}
+.pbox.llm{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.pbox.llm .k{background:rgba(255,251,245,.2);color:var(--on-accent)}.pbox.llm b small,.pbox.llm p,.pbox.llm .go{color:var(--on-accent);opacity:.92}
 .ops{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px}
-.op{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px}.op:hover{border-color:var(--accent);text-decoration:none}.op b{color:var(--accent);margin-right:6px}
+.op{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px}.op:hover{border-color:var(--accent);text-decoration:none}.op b{color:var(--accent-ink);margin-right:6px}
 .li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 18px 14px}
 .li-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.li-h b{font-size:17px}
 .li-grid{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.9fr);gap:12px;align-items:start}
-.li .k{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:6px}
+.li .k{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:0 8px;border-radius:6px}
 .li-src h3{margin:6px 0 4px;font-size:16px;line-height:1.45}.li-src code{font-size:12px;color:var(--muted);word-break:break-all}
-.li-arrow{color:var(--accent);font-weight:800;font-size:20px;align-self:center;text-align:center}
+.li-arrow{color:var(--accent-ink);font-weight:800;font-size:20px;align-self:center;text-align:center}
 .li-nums{display:flex;gap:4px 18px;flex-wrap:wrap;margin-bottom:6px;font-size:13px;color:var(--muted)}.li-nums b{font-size:22px;color:var(--ink);margin-right:4px}
 .li-row{display:flex;gap:8px;align-items:baseline;margin:4px 0}.li-row .lbl{flex:none;font-size:12px;color:var(--muted);width:30px}
 .li .tags{gap:5px}.li .tag{font-size:12.5px;padding:1px 9px}.li .tag a{color:inherit}
@@ -296,7 +296,7 @@ h3.sh{font-size:17px;margin:24px 0 10px}
 <body>
 <header id="top"><div class="bar">
 <button type="button" class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
-<a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="20" cy="19" r="1.8" fill="#fff"/></svg>喵基百科 <small>MeowPedia</small></a>
+<a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l6 5h10l6-5v18z" fill="var(--accent)"/><circle cx="12" cy="19" r="1.8" fill="var(--panel)"/><circle cx="20" cy="19" r="1.8" fill="var(--panel)"/></svg>喵基百科 <small>MeowPedia</small></a>
 <nav id="nav">
 <a href="#/cat/latte" data-k="cat" class="star"><span class="av" id="navav"></span>拉鐵</a><a href="#/" data-k="">首頁</a><details class="more" id="breedMenu"><summary>品種</summary><div class="menu bmenu"></div></details><a href="#/food" data-k="food">飲食禁忌</a><a href="#/ask" data-k="ask">拉鐵式問答</a><details class="more" id="techMenu"><summary>技術</summary><div class="menu"><a href="#/llmwiki" data-k="llmwiki">LLM Wiki 是什麼</a><a href="#/howto" data-k="howto">怎麼新增資料</a><a href="#/askhow" data-k="askhow">拉鐵式問答怎麼做的</a></div></details><details class="more" id="more"><summary>Wiki</summary><div class="menu"><a href="#/src" data-k="src">source</a><a href="#/schema" data-k="schema">Schema</a><a href="#/index" data-k="index">index.md</a><a href="#/log" data-k="log">log.md</a><a href="#/lint" data-k="lint">Lint</a></div></details><a href="#/about" data-k="about">關於</a><button type="button" class="themebtn" id="themeBtn"></button>
 </nav>
@@ -587,7 +587,7 @@ function askPage(){const ex=[...(P.latte?["拉鐵喜歡什麼？"]:[]),"貓可�
 function about(){const done=[["定義 wiki schema（YAML front matter 欄位）",1],["三層架構：sources/ → wiki/（Markdown）→ schema.json；build.py 依 schema 從 wiki 產生網站",1],["依助教建議縮小範圍：台灣常見 8 個品種 × CFA、TICA",1],["品種頁 8 頁，含兩協會認可對照",1],[`飲食禁忌 ${FOODS.length} 頁＋誤食處理`,1],["Ingest 示範：新增一筆來源（FDA 百合）→ 更新相關頁面",1],["Ingest：每份來源寫一頁來源摘要，記下和舊內容的差異",1],["index.md／log.md／Lint 報告",1],["Lint：孤兒頁檢查＋LLM 檢查（矛盾、過時、根據不足、資料缺口）",1],["網站發佈（Vercel）：瀏覽、搜尋、問答",1],["主角拉鐵：首頁 3D 導覽員（Three.js 程序化建模，可以拖曳，點了會跳起來說話）",1],["家裡的貓：拉鐵、Mui 個人頁（跟品種頁同一套欄位，還沒寫到的標「待補」）",1],["飲食禁忌每項加上「拉鐵提醒」、問答改由拉鐵回答",1],["Mui 的照片（本人照＋與拉鐵的合照）",1],["補齊拉鐵與 Mui 的待補欄位",0],["問答：串接 LLM API 的後端（Vercel serverless ＋ Agnes AI），鎖定貓的主題",1],["問答不保存任何提問（隱私）",1],["深色模式、手機版選單",1],["每頁對照原始資料逐一核對",.5],["加入 FIFe 等歐洲協會（下一次 ingest）",0]];
  const pct=Math.round(done.reduce((a,[,v])=>a+v,0)/done.length*100);
  $("#app").innerHTML=`<h1>關於專案</h1><p><b>喵基百科 MeowPedia：用 LLM Wiki 打造的貓咪品種與照護知識庫</b><br><span class="muted">「生成式 AI：文字與圖像生成的原理與實務」期末專案</span></p>
- <div class="people"><div class="card author"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdebd9"/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#9cc3e4" stroke-width="1.4"/><circle cx="21" cy="12.5" r="1.7" fill="none" stroke="#9cc3e4" stroke-width="1.2"/><path d="M41 34 51 26.5Q53 26 52.6 28.2L50.5 34l2.1 5.8Q53 42 51 41.5z" fill="#e0682f"/><ellipse cx="32" cy="34" rx="12.5" ry="8.5" fill="#f08a4b"/><path d="M30 26.2q3-5 8-3.4-2.6 2.2-3.3 4.6z" fill="#e0682f"/><path d="M33 40.6q2 4.2 5.6 3.6-1.6-2-1.9-4.2z" fill="#e0682f"/><path d="M34.5 28.5q2.4 5.5 0 11" fill="none" stroke="#e0682f" stroke-width="1.3" stroke-linecap="round"/><circle cx="25.5" cy="32" r="2.6" fill="#fff"/><circle cx="25" cy="32.2" r="1.4" fill="#2b2622"/><circle cx="25.6" cy="31.5" r=".5" fill="#fff"/><path d="M21.2 36.4q1.6 1.2 3.2.2" fill="none" stroke="#a54a1f" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="29" cy="37.4" rx="1.6" ry="1" fill="#f6b38b"/></svg></span><div><span class="tag">作者</span><h4>劉昭緯</h4><p>政大 資科三。設計網站、整理資料，和 LLM 一起維護這份 wiki。</p></div></div><div class="card"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e3eef8"/><circle cx="10.5" cy="15" r="2.2" fill="none" stroke="#9cc3e4" stroke-width="1.3"/><circle cx="15" cy="9.5" r="1.4" fill="none" stroke="#9cc3e4" stroke-width="1.1"/><path d="M47 33 61 21q2.4-1.4 2 1.6L60 33l3 10.4q.4 3-2 1.6z" fill="#3e6fa6"/><path d="M24 15.5q10-8.5 20-3-5.8 1.6-8 5.5z" fill="#3e6fa6"/><path d="M27 50q4 7 11 5.6-3.4-2.4-4-6.6z" fill="#3e6fa6"/><ellipse cx="29" cy="33" rx="21" ry="16" fill="#5a8cc4"/><ellipse cx="27" cy="38.5" rx="15" ry="8" fill="#8fb6de"/><g fill="none" stroke="#3e6fa6" stroke-width="1.3" stroke-linecap="round"><path d="M31 23q3.5 3.4 0 7"/><path d="M37 21.5q3.5 3.4 0 7"/><path d="M37 29.5q3.5 3.4 0 7"/><path d="M43 25q3.5 3.4 0 7"/><path d="M43 33q3.5 3.4 0 7"/><path d="M21 24.5q4 9 0 17.5" stroke-width="1.6"/></g><circle cx="15.5" cy="29.5" r="4" fill="#fff"/><circle cx="15" cy="29.8" r="2.2" fill="#1f2a36"/><circle cx="15.9" cy="28.8" r=".8" fill="#fff"/><path d="M9.6 37q2.4 2 5 .6" fill="none" stroke="#24476e" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="19.5" cy="36" rx="2.2" ry="1.3" fill="#f2a7b0" opacity=".8"/></svg></span><div><span class="tag">資料提供</span><h4>大魚</h4><p>拉鐵和 Mui 的主人，提供兩隻貓的日常紀錄。</p></div></div></div>
+ <div class="people"><div class="card author"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdebd9"/><circle cx="16" cy="19" r="2.6" fill="none" stroke="#b4c3cf" stroke-width="1.4"/><circle cx="21" cy="12.5" r="1.7" fill="none" stroke="#b4c3cf" stroke-width="1.2"/><path d="M41 34 51 26.5Q53 26 52.6 28.2L50.5 34l2.1 5.8Q53 42 51 41.5z" fill="#c98563"/><ellipse cx="32" cy="34" rx="12.5" ry="8.5" fill="#d89a76"/><path d="M30 26.2q3-5 8-3.4-2.6 2.2-3.3 4.6z" fill="#c98563"/><path d="M33 40.6q2 4.2 5.6 3.6-1.6-2-1.9-4.2z" fill="#c98563"/><path d="M34.5 28.5q2.4 5.5 0 11" fill="none" stroke="#c98563" stroke-width="1.3" stroke-linecap="round"/><circle cx="25.5" cy="32" r="2.6" fill="#fff"/><circle cx="25" cy="32.2" r="1.4" fill="#2b2622"/><circle cx="25.6" cy="31.5" r=".5" fill="#fff"/><path d="M21.2 36.4q1.6 1.2 3.2.2" fill="none" stroke="#a54a1f" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="29" cy="37.4" rx="1.6" ry="1" fill="#e8c0a6"/></svg></span><div><span class="tag">作者</span><h4>劉昭緯</h4><p>政大 資科三。設計網站、整理資料，和 LLM 一起維護這份 wiki。</p></div></div><div class="card"><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e3eef8"/><circle cx="10.5" cy="15" r="2.2" fill="none" stroke="#b4c3cf" stroke-width="1.3"/><circle cx="15" cy="9.5" r="1.4" fill="none" stroke="#b4c3cf" stroke-width="1.1"/><path d="M47 33 61 21q2.4-1.4 2 1.6L60 33l3 10.4q.4 3-2 1.6z" fill="#6a8297"/><path d="M24 15.5q10-8.5 20-3-5.8 1.6-8 5.5z" fill="#6a8297"/><path d="M27 50q4 7 11 5.6-3.4-2.4-4-6.6z" fill="#6a8297"/><ellipse cx="29" cy="33" rx="21" ry="16" fill="#8199ad"/><ellipse cx="27" cy="38.5" rx="15" ry="8" fill="#a9bccb"/><g fill="none" stroke="#6a8297" stroke-width="1.3" stroke-linecap="round"><path d="M31 23q3.5 3.4 0 7"/><path d="M37 21.5q3.5 3.4 0 7"/><path d="M37 29.5q3.5 3.4 0 7"/><path d="M43 25q3.5 3.4 0 7"/><path d="M43 33q3.5 3.4 0 7"/><path d="M21 24.5q4 9 0 17.5" stroke-width="1.6"/></g><circle cx="15.5" cy="29.5" r="4" fill="#fff"/><circle cx="15" cy="29.8" r="2.2" fill="#1f2a36"/><circle cx="15.9" cy="28.8" r=".8" fill="#fff"/><path d="M9.6 37q2.4 2 5 .6" fill="none" stroke="#4f6272" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="19.5" cy="36" rx="2.2" ry="1.3" fill="#f2a7b0" opacity=".8"/></svg></span><div><span class="tag">資料提供</span><h4>大魚</h4><p>拉鐵和 Mui 的主人，提供兩隻貓的日常紀錄。</p></div></div></div>
  <h2>GitHub 連結</h2><p><a href="${GH}" target="_blank" rel="noopener">${GH} ↗</a><br><span class="muted">網站原始碼、wiki 的 Markdown 頁面、schema.json 和原始來源都在這裡。</span></p>
  <h2>動機</h2><p>貓咪品種的資料散在各貓協會、維基百科和寵物網站，說法不一，中文資料又少；飼主最常問的「貓可以吃這個嗎？」，答案也東一篇、西一篇。</p>
  <h2>範圍調整</h2><p>原本打算收錄全球 70–100 個品種。依助教建議，第一版縮小成<b>台灣常見的 8 個品種</b>，對照 <b>CFA、TICA</b> 兩個協會，再加上飼主最需要的<b>飲食禁忌</b>；重點放在示範「新增一筆來源後，頁面怎麼跟著更新」。</p>
